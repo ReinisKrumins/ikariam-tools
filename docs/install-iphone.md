@@ -4,7 +4,7 @@ Phone View makes Ikariam fit the iPhone screen. It runs in Safari through a free
 
 You need iOS 15.1 or later and Safari. It does not work in Chrome or other browsers on the iPhone. The steps were checked against Apple's iOS 27 guide in December 2026; on older versions some buttons look a little different.
 
-The pictures are not photos of a real iPhone. Each one says whether it is an illustration or was drawn from the app's own code.
+The pictures in step 6 are real iPhone screenshots with private details covered and the button to tap marked in red. The pictures in the other steps are not photos of a real iPhone; each one says whether it is an illustration or was drawn from the app's own code.
 
 ## 1. Get the Userscripts app
 
@@ -55,35 +55,68 @@ Phone View only runs in Safari, so the icon has to open Safari. Use the Shortcut
 
 **1.** Open the **Shortcuts** app, which comes with the iPhone, and tap **+**.
 
-<img src="images/iphone-6a-new-shortcut.png" width="340" alt="Illustration: the Shortcuts app with the plus button marked">
+<img src="images/iphone-6-01-new.png" width="340" alt="All Shortcuts with the plus button marked">
 
-**2.** Tap the name **New Shortcut**, then **Rename**, and type Ikariam.
+**2.** Tap **Search Actions**.
 
-<img src="images/iphone-6b-name.png" width="340" alt="Illustration: the name menu with Rename marked">
+<img src="images/iphone-6-02-search.png" width="340" alt="A new shortcut with Search Actions marked">
 
-**3.** Tap **Add Action**, search for **Open URLs** and tap it.
+**3.** Type `Open URLs` and tap **Open URLs** in the results.
 
-<img src="images/iphone-6c-open-urls.png" width="340" alt="Illustration: Add Action, the search box and the Open URLs action">
+<img src="images/iphone-6-03-open-urls.png" width="340" alt="Search results with the Open URLs action marked">
 
-**4.** Tap the blue field, enter the address below and tap **Done**. The `x-safari-` at the start makes it open Safari even if another browser is your default.
+**4.** Tap the blue **URL** field.
+
+<img src="images/iphone-6-04-url-field.png" width="340" alt="The Open URLs action with the URL field marked">
+
+**5.** Paste this address. It opens the lobby, where you pick your world:
 
 ```
 x-safari-https://lobby.ikariam.gameforge.com/
 ```
 
-<img src="images/iphone-6d-address.png" width="340" alt="Illustration: the Open URLs action with the lobby address, and Done">
+The `x-safari-` at the start makes it open Safari even if another browser is your default.
 
-**5.** Back in the list, tap **•••** on the shortcut, then **ⓘ**. On some iOS versions you tap the shortcut's name at the top instead.
+<img src="images/iphone-6-07-paste.png" width="340" alt="The Open URLs action with the address filled in; the address is covered in this picture">
 
-<img src="images/iphone-6e-details.png" width="340" alt="Illustration: the three dots on the shortcut, then the info button">
+<details>
+<summary>Use the address of another page instead, such as your world</summary>
 
-**6.** Tap **Add to Home Screen**, then **Add**. You can tap the picture first to choose your own icon.
+Open the page in Safari, open the page menu and tap **Share**.
 
-<img src="images/iphone-6f-add-to-home-screen.png" width="340" alt="Illustration: Add to Home Screen, then Add">
+<img src="images/iphone-6-05-share.png" width="340" alt="The Safari menu with Share marked">
 
-**7.** Tap the new icon on your Home Screen. The game opens in Safari. The first time, the iPhone may ask for permission; allow it.
+Tap **Copy**.
 
-<img src="images/iphone-6g-icon.png" width="340" alt="Illustration: the Ikariam icon on the Home Screen">
+<img src="images/iphone-6-06-copy.png" width="340" alt="The share sheet with Copy marked">
+
+Paste it into the **URL** field, then type `x-safari-` in front, so that it starts with `x-safari-https://`.
+
+</details>
+
+**6.** Tap the name **Open URLs** at the top, then **Rename**.
+
+<img src="images/iphone-6-08-rename.png" width="340" alt="The name menu with Rename marked">
+
+**7.** Type `Ikariam` and confirm.
+
+<img src="images/iphone-6-09-name.png" width="340" alt="The name field with Ikariam typed in">
+
+**8.** Tap the share button at the bottom.
+
+<img src="images/iphone-6-10-share-button.png" width="340" alt="The toolbar at the bottom with the share button marked">
+
+**9.** Tap **Add to Home Screen**.
+
+<img src="images/iphone-6-11-add-to-home-screen.png" width="340" alt="The share sheet with Add to Home Screen marked">
+
+**10.** Tap **Add**. If you want your own icon, pick a picture first with **Choose Photo**.
+
+<img src="images/iphone-6-12-add.png" width="340" alt="The Home Screen page with Add marked">
+
+**11.** Tap the new icon on your Home Screen. The game should open in Safari. The first time, the iPhone may ask for permission; allow it.
+
+<img src="images/iphone-6-13-icon.png" width="340" alt="The Ikariam icon on the Home Screen">
 
 **If the shortcut gives an error:** Apple doesn't document the `x-safari-` address. People report that it works on iOS 15, 17, 18 and 26, but not on iOS 16. If it fails on your iPhone, use `https://lobby.ikariam.gameforge.com/` in the shortcut and make Safari the default browser in Safari's settings.
 
