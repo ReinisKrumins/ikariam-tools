@@ -1,10 +1,12 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.6.0
+// @version      1.6.1
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
+// @updateURL    https://raw.githubusercontent.com/ReinisKrumins/ikariam-tools/main/phone-view/ikariam-phone-view.user.js
+// @downloadURL  https://raw.githubusercontent.com/ReinisKrumins/ikariam-tools/main/phone-view/ikariam-phone-view.user.js
 // @run-at       document-start
 // @inject-into  auto
 // @grant        none
@@ -18,7 +20,7 @@
   if (window.top !== window.self) return;
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.6.0';
+  const VERSION = '1.6.1';
   const rank = VERSION.split('.').reduce((n, x) => n * 1000 + +x, 0);
   let html, oldRunning;
   function early() {

@@ -48,7 +48,13 @@ Log in at [lobby.ikariam.gameforge.com](https://lobby.ikariam.gameforge.com/) in
 
 ## Update to a new version
 
-Open the link from step 4 again. The button now says **Tap to re-install**. Then reload the game and check the version at the bottom of **More**.
+Updates don't install by themselves, and Userscripts doesn't tell you about them. To check for one:
+
+1. Tap the page button in Safari, then **Userscripts**.
+2. Tap the cloud button at the top, then **Check Updates**.
+3. If Phone View is listed, tap **Update**, then reload the game.
+
+The version is at the bottom of **More**. If it is 1.6.0 or older, update once by opening the link from step 4 and tapping **Tap to re-install**. After that, the steps above work.
 
 ## If it doesn't work
 
