@@ -48,27 +48,37 @@ Log in at [lobby.ikariam.gameforge.com](https://lobby.ikariam.gameforge.com/) in
 
 ## 6. Put the game on your Home Screen (optional)
 
-This gives you an icon that opens Ikariam with one tap.
+Use the Shortcuts app for this, not **Add to Home Screen** in Safari's share menu. An icon made in Safari can open the game as a web app, where Userscripts doesn't run, so Phone View won't load. An icon made with Shortcuts opens the game in normal Safari.
 
-**1.** Open [lobby.ikariam.gameforge.com](https://lobby.ikariam.gameforge.com/) in Safari. Save this page and not your city, because a saved game page may stop working when you are logged out. Tap **•••**, then **Share**. In some Safari layouts and on older iOS, the Share button is directly in the toolbar.
+**1.** Open the **Shortcuts** app, which comes with the iPhone, and tap **+**.
 
-<img src="images/iphone-6a-share.png" width="340" alt="Illustration: the lobby page in Safari with the three dots and Share marked">
+<img src="images/iphone-6a-new-shortcut.png" width="340" alt="Illustration: the Shortcuts app with the plus button marked">
 
-**2.** Scroll down the list and tap **Add to Home Screen**.
+**2.** Tap the name **New Shortcut**, then **Rename**, and type Ikariam.
 
-<img src="images/iphone-6b-add-to-home-screen.png" width="340" alt="Illustration: the share list with Add to Home Screen marked">
+<img src="images/iphone-6b-name.png" width="340" alt="Illustration: the name menu with Rename marked">
 
-**3.** Switch **Open as Web App** off, name it Ikariam and tap **Add**. Older iOS versions may not show the switch; then just tap **Add**.
+**3.** Tap **Add Action**, search for **Open URLs** and tap it.
 
-<img src="images/iphone-6c-web-app-off.png" width="340" alt="Illustration: Open as Web App switched off, and the Add button">
+<img src="images/iphone-6c-open-urls.png" width="340" alt="Illustration: Add Action, the search box and the Open URLs action">
 
-**4.** Tap the new icon on your Home Screen and log in.
+**4.** Tap the blue field, enter `https://lobby.ikariam.gameforge.com/` and tap **Done**.
 
-<img src="images/iphone-6d-icon.png" width="340" alt="Illustration: the Ikariam icon on the Home Screen">
+<img src="images/iphone-6d-address.png" width="340" alt="Illustration: the Open URLs action with the lobby address, and Done">
 
-**Open as Web App must be off.** A web app opens outside normal Safari, where Userscripts doesn't run, so you would get the game without Phone View.
+**5.** Back in the list, tap **•••** on the shortcut, then **ⓘ**. On some iOS versions you tap the shortcut's name at the top instead.
 
-The icon opens your default browser. If that isn't Safari, change it in **Settings > Apps > Safari > Default Browser App**.
+<img src="images/iphone-6e-details.png" width="340" alt="Illustration: the three dots on the shortcut, then the info button">
+
+**6.** Tap **Add to Home Screen**, then **Add**. You can tap the picture first to choose your own icon.
+
+<img src="images/iphone-6f-add-to-home-screen.png" width="340" alt="Illustration: Add to Home Screen, then Add">
+
+**7.** Tap the new icon on your Home Screen. The game opens in Safari. The first time, the iPhone may ask for permission; allow it.
+
+<img src="images/iphone-6g-icon.png" width="340" alt="Illustration: the Ikariam icon on the Home Screen">
+
+**Is another browser your default, such as Chrome?** The shortcut then opens the game there, without Phone View. Either make Safari the default in **Settings > Apps > Safari > Default Browser App**, or enter this address in the shortcut instead: `x-safari-https://lobby.ikariam.gameforge.com/`. That address always opens Safari, but Apple doesn't document it, so it may not work on every iOS version.
 
 ## Update to a new version
 
@@ -86,7 +96,7 @@ The version is at the bottom of **More**. If it is 1.6.0 or older, update once b
 | --- | --- |
 | The game looks the same as before | Reload the page. Then check step 3, especially **Other Websites**. |
 | Userscripts is not in the menu | **Allow Extension** is off (step 3), or you are in a private tab. |
-| It works in Safari but not from the Home Screen icon | Delete the icon and add it again with **Open as Web App** off (step 6). |
+| It works in Safari but not from the Home Screen icon | If the icon was made with Safari's **Add to Home Screen**, delete it and make one with the Shortcuts app (step 6). If the game opens in another browser, see the end of step 6. |
 | No "Tap to install" | Check that the code page is open in Safari, then tap the round arrow in the Userscripts window. |
 | A red bar says an old copy is running | In the **Files** app, open **On My iPhone > Userscripts** and delete the older Phone View file. |
 
