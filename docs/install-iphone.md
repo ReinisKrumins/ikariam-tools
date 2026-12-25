@@ -46,6 +46,21 @@ Log in at [lobby.ikariam.gameforge.com](https://lobby.ikariam.gameforge.com/) in
 - **Aa** in a game window changes the text size.
 - **More > Switch to desktop view** brings back the normal page.
 
+## 6. Put the game on your Home Screen (optional)
+
+This gives you an icon that opens Ikariam with one tap.
+
+1. Open [lobby.ikariam.gameforge.com](https://lobby.ikariam.gameforge.com/) in Safari. Save this page and not your city, because a saved game page may stop working when you are logged out.
+2. Tap **•••**, then **Share**. In some Safari layouts and on older iOS, the Share button is directly in the toolbar.
+3. Scroll down and tap **Add to Home Screen**.
+4. Switch **Open as Web App** off, name it Ikariam and tap **Add**. Older iOS versions may not show the switch; then just tap **Add**.
+
+<img src="images/iphone-6-home-screen.png" width="400" alt="Illustration: Share, Add to Home Screen, and Open as Web App switched off">
+
+**Open as Web App must be off.** A web app opens outside normal Safari, where Userscripts doesn't run, so you would get the game without Phone View.
+
+The icon opens your default browser. If that isn't Safari, change it in **Settings > Apps > Safari > Default Browser App**.
+
 ## Update to a new version
 
 Updates don't install by themselves, and Userscripts doesn't tell you about them. To check for one:
@@ -62,6 +77,7 @@ The version is at the bottom of **More**. If it is 1.6.0 or older, update once b
 | --- | --- |
 | The game looks the same as before | Reload the page. Then check step 3, especially **Other Websites**. |
 | Userscripts is not in the menu | **Allow Extension** is off (step 3), or you are in a private tab. |
+| It works in Safari but not from the Home Screen icon | Delete the icon and add it again with **Open as Web App** off (step 6). |
 | No "Tap to install" | Check that the code page is open in Safari, then tap the round arrow in the Userscripts window. |
 | A red bar says an old copy is running | In the **Files** app, open **On My iPhone > Userscripts** and delete the older Phone View file. |
 
