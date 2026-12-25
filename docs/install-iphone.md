@@ -48,7 +48,10 @@ Log in at [lobby.ikariam.gameforge.com](https://lobby.ikariam.gameforge.com/) in
 
 ## 6. Put the game on your Home Screen (optional)
 
-Use the Shortcuts app for this, not **Add to Home Screen** in Safari's share menu. An icon made in Safari can open the game as a web app, where Userscripts doesn't run, so Phone View won't load. An icon made with Shortcuts opens the game in normal Safari.
+Phone View only runs in Safari, so the icon has to open Safari. Use the Shortcuts app for this, because the usual ways can go wrong:
+
+- A normal link or bookmark opens in your default browser. If that is Brave, Chrome or another browser, you get the game without Phone View.
+- An icon made with Safari's own **Add to Home Screen** can open as a web app, where Userscripts doesn't run.
 
 **1.** Open the **Shortcuts** app, which comes with the iPhone, and tap **+**.
 
@@ -62,7 +65,11 @@ Use the Shortcuts app for this, not **Add to Home Screen** in Safari's share men
 
 <img src="images/iphone-6c-open-urls.png" width="340" alt="Illustration: Add Action, the search box and the Open URLs action">
 
-**4.** Tap the blue field, enter `https://lobby.ikariam.gameforge.com/` and tap **Done**.
+**4.** Tap the blue field, enter the address below and tap **Done**. The `x-safari-` at the start makes it open Safari even if another browser is your default.
+
+```
+x-safari-https://lobby.ikariam.gameforge.com/
+```
 
 <img src="images/iphone-6d-address.png" width="340" alt="Illustration: the Open URLs action with the lobby address, and Done">
 
@@ -78,7 +85,7 @@ Use the Shortcuts app for this, not **Add to Home Screen** in Safari's share men
 
 <img src="images/iphone-6g-icon.png" width="340" alt="Illustration: the Ikariam icon on the Home Screen">
 
-**Is another browser your default, such as Chrome?** The shortcut then opens the game there, without Phone View. Either make Safari the default in **Settings > Apps > Safari > Default Browser App**, or enter this address in the shortcut instead: `x-safari-https://lobby.ikariam.gameforge.com/`. That address always opens Safari, but Apple doesn't document it, so it may not work on every iOS version.
+**If the shortcut gives an error:** Apple doesn't document the `x-safari-` address. People report that it works on iOS 15, 17, 18 and 26, but not on iOS 16. If it fails on your iPhone, use `https://lobby.ikariam.gameforge.com/` in the shortcut and make Safari the default browser in Safari's settings.
 
 ## Update to a new version
 
@@ -96,7 +103,7 @@ The version is at the bottom of **More**. If it is 1.6.0 or older, update once b
 | --- | --- |
 | The game looks the same as before | Reload the page. Then check step 3, especially **Other Websites**. |
 | Userscripts is not in the menu | **Allow Extension** is off (step 3), or you are in a private tab. |
-| It works in Safari but not from the Home Screen icon | If the icon was made with Safari's **Add to Home Screen**, delete it and make one with the Shortcuts app (step 6). If the game opens in another browser, see the end of step 6. |
+| It works in Safari but not from the Home Screen icon | If the icon was made with Safari's **Add to Home Screen**, delete it and make one with the Shortcuts app (step 6). If the game opens in another browser, check that the address in the shortcut starts with `x-safari-`. |
 | No "Tap to install" | Check that the code page is open in Safari, then tap the round arrow in the Userscripts window. |
 | A red bar says an old copy is running | In the **Files** app, open **On My iPhone > Userscripts** and delete the older Phone View file. |
 
