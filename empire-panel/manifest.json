@@ -1,9 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Empire Panel for Ikariam",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Your cities in one panel, hourly change and building levels. Upgrades a building only when you click, never plays for you.",
   "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Empire Panel", "default_icon": { "48": "icon48.png", "128": "icon128.png" } },
   "icons": { "48": "icon48.png", "128": "icon128.png" },
   "content_scripts": [
     { "matches": ["https://*.ikariam.gameforge.com/*"], "exclude_matches": ["https://lobby.ikariam.gameforge.com/*"], "js": ["page.js"], "run_at": "document_idle", "world": "MAIN" },

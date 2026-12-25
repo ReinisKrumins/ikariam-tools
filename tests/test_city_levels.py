@@ -11,10 +11,10 @@ pos=[None]*9
 for i,k,n,l,x in B: pos[i]={'building':k,'name':n,**({'level':l} if l else {}),**x}
 city='<div id="locations">'+''.join(f'<div id="position{i}" class="position{i} building {k}""><div class="img_pos"><div class="buildingimg" style="width:90px;height:60px;background:#b5482f"></div></div><a id="js_CityPosition{i}Link" title="{n}" href="?view={k}&amp;cityId=228&amp;position={i}" onclick="openB({i});return false"></a></div>' for i,k,n,l,_ in B)+'</div>'
 js='''<script>
-window.P=[];window.MODE='ok';window.POS=%s;let cur=228;
-window.ikariam={model:{relatedCityData:{city_228:{id:228,name:'Pilsēta',coords:'[1:1]',tradegood:'1',relationship:'ownCity'},city_9:{id:9,name:'Ally',relationship:'deployed'},selectedCity:'city_228'},queueETA:[]},getScreen(){return {data:{id:cur,position:POS}}}};
-function side(i,l,o={}){document.getElementById('sidebarWidget').innerHTML='<li><div id="buildingUpgrade"><ul class="actions"><li class="downgrade"><a class="action_btn" href="?view=buildings_demolition&position='+i+'" onclick="P.push(\\'DOWN\\');return false">-</a></li><li class="upgrade"><a id="js_buildingUpgradeButton" class="action_btn'+(o.off?' disabled':'')+'" href="?action='+(o.act||'UpgradeExistingBuilding')+'&actionRequest=x&cityId='+(o.city||228)+'&position='+i+'&level='+l+'" onclick="P.push(\\'up'+i+'\\');return false">+</a></li></ul></div></li>'}
-function openB(i){L.push('open'+i);if(MODE=='never')return;setTimeout(()=>side(MODE=='wrong'?4:i,POS[i].level,{off:MODE=='off',act:MODE=='act'?'Premium':'',city:MODE=='city'?9:0}),400)}
+window.P=[];window.MODE='ok';window.POS=%s;let cur=228;const COST='<ul class="resources"><li class="wood" title="Koks: 5,000">5k</li><li class="marble">1,500</li><li class="wine">900</li><li class="glass">9,000</li><li class="time">2h 5m</li></ul>';
+window.ikariam={model:{relatedCityData:{city_228:{id:228,name:'Pilsēta',coords:'[1:1]',tradegood:'1',relationship:'ownCity'},city_9:{id:9,name:'Ally',relationship:'deployed'},selectedCity:'city_228'},queueETA:[],currentResources:{resource:3000,1:500,2:1400,3:0,4:0},maxResourcesWithModifier:{resource:8000,1:8000,2:8000,3:8000,4:8000},resourceProduction:1000/3600,tradegoodProduction:50/3600,producedTradegood:'2',wineSpendings:20},getScreen(){return {data:{id:cur,position:POS}}}};
+function side(i,l,o={}){document.getElementById('sidebarWidget').innerHTML='<li><div id="buildingUpgrade"><ul class="actions"><li class="downgrade"><a class="action_btn" href="?view=buildings_demolition&position='+i+'" onclick="P.push(\\'DOWN\\');return false">-</a></li><li class="upgrade"><a id="js_buildingUpgradeButton" class="action_btn'+(o.off?' disabled':'')+'" href="?action='+(o.act||'UpgradeExistingBuilding')+'&actionRequest=x&cityId='+(o.city||228)+'&position='+i+'&level='+l+'" onclick="P.push(\\'up'+i+'\\');return false">+</a></li></ul>'+(o.res||'')+'</div></li>'}
+function openB(i){L.push('open'+i);if(MODE=='never')return;setTimeout(()=>side(MODE=='wrong'?4:i,+POS[i].level+(MODE=='higher'?2:0),{off:MODE=='off',act:MODE=='act'?'Premium':'',city:MODE=='city'?9:0}),400)}
 </script>'''%json.dumps(pos,ensure_ascii=False)
 a=H.index('<div id="locations">'); b=H.index('<script',a); print('cut',b-a)
 from html.parser import HTMLParser
@@ -29,7 +29,7 @@ f=F(); f.feed(H[a:]); ls=H[a:].split('\n'); e=sum(len(x)+1 for x in ls[:f.end[0]
 H=H[:a]+city+H[a+e:]
 H=H.replace('</body>',js+'</body>').replace('id="multiPopup"','id="gone" hidden').replace('</head>','<style>#container{width:100%;height:100%}#worldview{width:1280px!important;height:850px}#worldmap{position:absolute!important;left:-2220px!important;top:-250px!important;margin:0!important}</style></head>',1)
 ALL="[...document.querySelector('#empire-panel-levels').shadowRoot.querySelectorAll('.b')].map(e=>[+e.dataset.pos,e.querySelector('.n').textContent])"
-async def main():
+async def part(which):                                         # each part has its own browser, so they can run side by side
   async with async_playwright() as p:
     ext=str((HERE.parent/'empire-panel').resolve())
     c=await p.chromium.launch_persistent_context(tempfile.mkdtemp(),channel='chromium',headless=True,viewport={'width':1280,'height':900},device_scale_factor=2,args=[f'--disable-extensions-except={ext}',f'--load-extension={ext}'])
@@ -46,27 +46,65 @@ async def main():
       q=await pg.locator(f'#js_CityPosition{i}Link').bounding_box(); await pg.mouse.move(q['x']+q['width']/2-8,q['y']+q['height']/2+4); await pg.wait_for_timeout(450)
     async def press(i): await hover(i); await tip(i).locator('button').click()
     P=lambda:pg.evaluate('P')
-    await fresh(); got=await pg.evaluate(ALL); print(got); assert got==[[0,'8'],[3,'7'],[4,'12'],[5,'5'],[6,'3'],[7,'?']],got
-    assert await lev.locator('.t:visible').count()==0
-    await pg.screenshot(path=str(OUT/'levels-1.png'))
-    await hover(0); assert await tip(0).inner_text()=='▲ Upgrade to 9',await tip(0).inner_text(); assert await lev.locator('.t:visible').count()==1
-    await pg.screenshot(path=str(OUT/'levels-2.png'))
-    for i,w in((3,'cannot be upgraded yet'),(5,'Highest level'),(6,'busy'),(7,'does not show the level')):
-      await hover(i); assert w in await tip(i).inner_text(),(i,await tip(i).inner_text()); assert await tip(i).locator('button').count()==(i in(3,6))
-    await pg.mouse.move(5,5); await pg.wait_for_timeout(500); assert await lev.locator('.t:visible').count()==0
-    assert await P()==[] and not [x for x in await pg.evaluate('L') if 'open' in x],'hovering did something'
-    # one click presses once, even with a double click or an old button of another building still there
-    await pg.evaluate('side(4,12)'); await hover(0); await tip(0).locator('button').dblclick(); await pg.wait_for_timeout(1500)
-    assert await P()==['up0'],await P(); assert (await pg.evaluate('L')).count('open0')==1; assert 'Pressed' in await tip(0).inner_text()
-    # the game starts it: this one shows the time, the others are blocked
-    await pg.evaluate("Object.assign(POS[0],{building:'townHall constructionSite',completed:String(Math.floor(Date.now()/1000+1980))})"); await pg.wait_for_timeout(7000)
-    await hover(0); assert 'Being upgraded: 3' in await tip(0).inner_text(); await pg.screenshot(path=str(OUT/'levels-3.png'))
-    await hover(4); assert 'Another building' in await tip(4).inner_text() and await tip(4).locator('button').count()==0
-    # nothing is pressed when the game says no, or its button is not the right one
-    for m,w,t in(('off','does not allow',1500),('wrong','nothing was pressed',9000),('act','nothing was pressed',9000),('city','nothing was pressed',9000),('never','nothing was pressed',9000)):
-      await fresh(m); await press(0); await pg.wait_for_timeout(t); assert await P()==[],(m,await P()); assert w in await tip(0).inner_text(),(m,await tip(0).inner_text())
-    await fresh(); await press(0); await pg.mouse.click(600,700); await pg.wait_for_timeout(1500); assert await P()==[]; assert 'Stopped' in await tip(0).inner_text()
-    await fresh(); await pg.evaluate("document.querySelector('#empire-panel-levels').shadowRoot.querySelector('button').click()"); await pg.wait_for_timeout(1200); assert await P()==[],'a click by a script counted'
-    await pg.evaluate("ikariam.model.relatedCityData.selectedCity='city_9';cur=9"); await pg.wait_for_timeout(2000); assert await lev.count()==0
-    print('errors',errs); assert not errs; print('OK'); await c.close()
+    if which=='basics':
+      await fresh(); got=await pg.evaluate(ALL); print(got); assert got==[[0,'8'],[3,'7'],[4,'12'],[5,'5'],[6,'3'],[7,'?']],got
+      assert await lev.locator('.t:visible').count()==0
+      await pg.screenshot(path=str(OUT/'levels-1.png'))
+      await hover(0); assert await tip(0).inner_text()=='▲ Upgrade to 9',await tip(0).inner_text(); assert await lev.locator('.t:visible').count()==1
+      await pg.screenshot(path=str(OUT/'levels-2.png'))
+      for i,w in((3,'cannot be upgraded yet'),(5,'Highest level'),(6,'busy'),(7,'does not show the level')):
+        await hover(i); assert w in await tip(i).inner_text(),(i,await tip(i).inner_text()); assert await tip(i).locator('button').count()==(i in(3,6))
+      await pg.mouse.move(5,5); await pg.wait_for_timeout(500); assert await lev.locator('.t:visible').count()==0
+      assert await P()==[] and not [x for x in await pg.evaluate('L') if 'open' in x],'hovering did something'
+      # one click presses once, even with a double click or an old button of another building still there
+      await pg.evaluate('side(4,12)'); await hover(0); await tip(0).locator('button').dblclick(); await pg.wait_for_timeout(1500)
+      assert await P()==['up0'],await P(); assert (await pg.evaluate('L')).count('open0')==1; assert 'Pressed' in await tip(0).inner_text()
+      # the game starts it: this one shows the time, and every building can be added to the game's queue
+      await pg.evaluate("Object.assign(POS[0],{building:'townHall constructionSite',completed:String(Math.floor(Date.now()/1000+1980))})"); await pg.wait_for_timeout(7000)
+      await hover(0); assert 'Being upgraded: 3' in await tip(0).inner_text(); await pg.screenshot(path=str(OUT/'levels-3.png'))
+      assert '+ Add to queue' in await tip(0).inner_text()
+      await hover(4); assert await tip(4).inner_text()=='+ Add to queue',await tip(4).inner_text(); await pg.screenshot(path=str(OUT/'levels-4.png'))
+      await hover(5); assert await tip(5).locator('button').count()==0
+      await pg.evaluate('P.length=0'); await press(4); await pg.wait_for_timeout(1500); assert await P()==['up4'],await P()
+    if which=='queue':
+      BUSY="Object.assign(POS[3],{building:'academy constructionSite',completed:String(Math.floor(Date.now()/1000+1980))})"
+      for m,w,t,n in (('higher','Pressed',1500,1),('off','does not allow',1500,0),('act','different one, nothing was pressed (Premium)',9000,0)):
+        await fresh(m); await pg.evaluate(BUSY); await pg.wait_for_timeout(1700); await press(0); await pg.wait_for_timeout(t); assert await P()==['up0']*n,(m,await P()); assert w in await tip(0).inner_text(),(m,await tip(0).inner_text())
+    if which.startswith('refused'):
+      # nothing is pressed when the game says no, or its button is not the right one
+      cases=(('off','does not allow',1500),('wrong','nothing was pressed',9000),('act','nothing was pressed',9000),('city','nothing was pressed',9000),('never','nothing was pressed',9000),('higher','nothing was pressed',9000))
+      for m,w,t in cases[which=='refused 2'::2]:
+        await fresh(m); await press(0); await pg.wait_for_timeout(t); assert await P()==[],(m,await P()); assert w in await tip(0).inner_text(),(m,await tip(0).inner_text())
+    if which=='refused 1':
+      await fresh(); await press(0); await pg.mouse.click(600,700); await pg.wait_for_timeout(1500); assert await P()==[]; assert 'Stopped' in await tip(0).inner_text()
+      await fresh(); await pg.evaluate("document.querySelector('#empire-panel-levels').shadowRoot.querySelector('button').click()"); await pg.wait_for_timeout(1200); assert await P()==[],'a click by a script counted'
+      await pg.evaluate("ikariam.model.relatedCityData.selectedCity='city_9';cur=9"); await pg.wait_for_timeout(2000); assert await lev.count()==0
+    if which=='times and switches':
+      # the cost is learnt from the open window, then the hover shows how long each missing resource takes
+      await fresh('off'); await hover(3); assert 'I will know the cost' in await tip(3).inner_text()
+      await pg.evaluate("side(3,7,{off:1,res:COST})"); await pg.wait_for_timeout(2000); await hover(3); x=(await tip(3).inner_text()).replace('\n',' '); print(x)
+      for w in ('Missing: 2,000 wood 2h 0min',' wine stock is shrinking','Missing: 100 marble 2h 0min','Missing: 9,000 crystal more than the warehouse holds','This city can’t produce it all'): assert w in x,(w,x)
+      await pg.screenshot(path=str(OUT/'levels-5.png'))
+      await hover(4); assert 'Missing' not in await tip(4).inner_text()
+      await pg.evaluate("side(4,12,{off:1,res:COST.replace(/<li class=.(wine|glass).*?li>/g,'')})"); await pg.wait_for_timeout(2000); await hover(4); x=await tip(4).inner_text(); assert 'Enough in 2h 0min' in x,x
+      # no address in the window: only when a single building fits; a shortened number is not trusted
+      await pg.evaluate("side(6,3,{res:COST});document.querySelectorAll('#buildingUpgrade a').forEach(a=>a.setAttribute('href','#'));document.querySelector('#buildingUpgrade').insertAdjacentHTML('afterbegin','<div class=buildingLevel>Level 3</div>')"); await pg.wait_for_timeout(1700); await hover(6); assert 'Missing' not in await tip(6).inner_text()
+      await pg.evaluate("document.body.insertAdjacentHTML('beforeend','<div id=barracks hidden></div>')"); await pg.wait_for_timeout(1700); await hover(6); assert 'Missing' in await tip(6).inner_text()
+      await pg.evaluate("side(0,8,{res:COST.replace('Koks: 5,000','')})"); await pg.wait_for_timeout(1700); await hover(0); assert 'Missing' not in await tip(0).inner_text()
+      # switches: each one works at once, is remembered, and the toolbar icon brings the settings back when the panel is off
+      pan=pg.locator('#empire-panel-host #p'); gear=pan.locator('header button').nth(0); sw=lambda k:pan.locator(f'input[data-k="{k}"]')
+      await gear.click(); assert await pan.locator('.tog input:checked').count()==13; await pg.screenshot(path=str(OUT/'settings.png'))
+      await sw('upgrade').uncheck(); await hover(4); assert await lev.locator('button').count()==0 and 'Enough in' in await tip(4).inner_text()
+      await sw('wait').uncheck(); assert await lev.locator('small.w').count()==0
+      await sw('levels').uncheck(); assert await lev.count()==0
+      await sw('upgrade').check(); await hover(4); assert await lev.locator('.n:visible').count()==0 and await tip(4).locator('button').is_visible()
+      assert await pg.locator('.empire-panel-rate',has_text='1,000').count()==1; await sw('rates').uncheck(); assert await pg.locator('.empire-panel-rate',has_text='1,000').count()==0
+      await sw('panel').uncheck(); assert await pan.is_visible(); await gear.click(); assert not await pan.is_visible(); await pg.wait_for_timeout(500)
+      await pg.reload(); await pg.wait_for_timeout(3500); assert not await pan.is_visible(); assert await pg.locator('.empire-panel-rate',has_text='1,000').count()==0
+      w=c.service_workers[0]; tab="(async()=>{const [t]=await chrome.tabs.query({active:true});"
+      assert await w.evaluate(tab+"return chrome.action.isEnabled(t.id)})()"); assert not await w.evaluate("chrome.action.isEnabled()")
+      await w.evaluate(tab+"chrome.action.onClicked.dispatch(t)})()"); await pg.wait_for_timeout(400); assert await sw('panel').is_visible() and not await sw('panel').is_checked()
+      await sw('panel').check(); await gear.click(); assert await pan.is_visible()
+    print(which,'errors',errs); assert not errs; await c.close()
+async def main(): await asyncio.gather(*map(part,('basics','queue','refused 1','refused 2','times and switches'))); print('OK')
 asyncio.run(main())

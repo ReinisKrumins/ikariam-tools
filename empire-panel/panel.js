@@ -7,22 +7,28 @@
     lv: { title: 'Mana impērija', visit: 'Atver šo pilsētu, lai redzētu resursus', wine: 'Vīns', forever: 'pietiek', empty: 'beidzies!', build: 'Būvē', idle: 'Nekas netiek būvēts', done: 'pabeigts',
       ago: 'pirms', now: 'tagad', goal: 'Mērķis', note: 'Piezīme', notePh: 'Piemēram: Pils 4. līmenis', missing: 'Trūkst', ready: 'Resursu pietiek!', transport: 'Sūtīt uz šejieni', open: 'Atvērt', edit: 'Mērķis un piezīme',
       settings: 'Iestatījumi', lang: 'Valoda', color: 'Krāsa', warn: 'Brīdināt par vīnu, ja paliek mazāk par (h)', full: 'pilns', order: 'Pilsētu secība', up: 'Uz augšu', down: 'Uz leju', total: 'Kopā', reset: 'Paneli atpakaļ vietā', d: 'd', h: 'h', m: 'min', fold: 'Sakļaut',
-      level: 'līmenis', upTo: 'Uzlabot uz', max: 'Augstākais līmenis', upgrading: 'Tiek uzlabota', other: 'Cita ēka jau tiek uzlabota', poor: 'Spēle rāda, ka uzlabot vēl nevar', busy: 'Ēka ir aizņemta', noLevel: 'Spēle nerāda līmeni',
-      opening: 'Atver ēku…', pressed: 'Spēles poga nospiesta', refused: 'Spēle to tagad neatļauj, skaties ēkas logā', unsure: 'Spēles pogu neatradu, nekas nav nospiests', stopped: 'Apturēts, nekas nav nospiests' },
+      level: 'līmenis', upTo: 'Uzlabot uz', max: 'Augstākais līmenis', upgrading: 'Tiek uzlabota', queue: 'Pievienot rindai', poor: 'Spēle rāda, ka uzlabot vēl nevar', busy: 'Ēka ir aizņemta', noLevel: 'Spēle nerāda līmeni',
+      opening: 'Atver ēku…', pressed: 'Spēles poga nospiesta', refused: 'Spēle to tagad neatļauj, skaties ēkas logā', unsure: 'Spēles pogu neatradu, nekas nav nospiests', strange: 'Spēles poga ir citāda, nekas nav nospiests', stopped: 'Apturēts, nekas nav nospiests',
+      noCost: 'Cenu redzēšu, kad ēka būs atvērta', enoughIn: 'Pietiks pēc', cap: 'neietilpst noliktavā', none: 'netiek ražots', falls: 'krājumi samazinās', never: 'Pilsēta pati nesaražos', show: 'Ko rādīt', icon: 'Ja panelis ir izslēgts, iestatījumus atver ar paplašinājuma ikonu pārlūka rīkjoslā.',
+      sw: ['Panelis', 'Resursi panelī', 'Vīna laiks', 'Brīdinājums par vīnu', 'Būvniecības laiki', 'Mērķi', 'Piezīmes', 'Poga "Sūtīt uz šejieni"', 'Kopsumma', 'Izmaiņa stundā resursu joslā', 'Ēku līmeņi pilsētā', 'Uzlabošanas un rindas poga', 'Cik ilgi jāgaida trūkstošie resursi'] },
     en: { title: 'My empire', visit: 'Open this city once to see its resources', wine: 'Wine', forever: 'enough', empty: 'run out!', build: 'Building', idle: 'Nothing being built', done: 'finished',
       ago: 'ago', now: 'now', goal: 'Goal', note: 'Note', notePh: 'For example: Palace level 4', missing: 'Missing', ready: 'You have enough!', transport: 'Send goods here', open: 'Open', edit: 'Goal and note',
       settings: 'Settings', lang: 'Language', color: 'Colour', warn: 'Warn about wine below (h)', full: 'full', order: 'City order', up: 'Move up', down: 'Move down', total: 'Total', reset: 'Put panel back', d: 'd', h: 'h', m: 'min', fold: 'Fold',
-      level: 'level', upTo: 'Upgrade to', max: 'Highest level', upgrading: 'Being upgraded', other: 'Another building is already being upgraded', poor: 'The game says it cannot be upgraded yet', busy: 'The building is busy', noLevel: 'The game does not show the level',
-      opening: 'Opening the building…', pressed: 'Pressed the game’s button', refused: 'The game does not allow it now, see the building’s window', unsure: 'Did not find the game’s button, nothing was pressed', stopped: 'Stopped, nothing was pressed' },
+      level: 'level', upTo: 'Upgrade to', max: 'Highest level', upgrading: 'Being upgraded', queue: 'Add to queue', poor: 'The game says it cannot be upgraded yet', busy: 'The building is busy', noLevel: 'The game does not show the level',
+      opening: 'Opening the building…', pressed: 'Pressed the game’s button', refused: 'The game does not allow it now, see the building’s window', unsure: 'Did not find the game’s button, nothing was pressed', strange: 'The game’s button is a different one, nothing was pressed', stopped: 'Stopped, nothing was pressed',
+      noCost: 'I will know the cost once the building has been opened', enoughIn: 'Enough in', cap: 'more than the warehouse holds', none: 'not produced here', falls: 'stock is shrinking', never: 'This city can’t produce it all', show: 'What to show', icon: 'When the panel is off, open the settings with the extension’s icon in the browser toolbar.',
+      sw: ['The panel', 'Resources in the panel', 'Wine time', 'Wine warning', 'Building timers', 'Goals', 'Notes', '"Send goods here" button', 'Total', 'Hourly change in the resource bar', 'Building levels in the city', 'Upgrade and queue button', 'Waiting time for missing resources'] },
   };
   const RES = [['wood', 'K', 'Koks', 'Wood'], ['wine', 'V', 'Vīns', 'Wine'], ['marble', 'M', 'Marmors', 'Marble'], ['glass', 'S', 'Stikls', 'Crystal'], ['sulfur', 'Sē', 'Sērs', 'Sulphur']];
+  const SWITCHES = ['panel', 'res', 'wine', 'warn', 'build', 'goals', 'notes', 'send', 'total', 'rates', 'levels', 'upgrade', 'wait'];   // same order as the texts in sw
   const COLORS = { bronze: '#7c4a1b', sea: '#1d5f7a', olive: '#5b6b24', wine: '#7a2440' };
 
   /* ---------- saved data: separate for each game world ---------- */
   const KEY = 'world:' + location.hostname;
-  const state = { cities: [], snap: {}, build: {}, notes: {}, goals: {}, order: [], cfg: { lang: 'auto', color: 'bronze', warn: 12, folded: false, x: null, y: null } };
-  let current = null, queue = [], editing = null, settings = false, saveTimer = 0;
+  const state = { cities: [], snap: {}, build: {}, notes: {}, goals: {}, costs: {}, order: [], cfg: { lang: 'auto', color: 'bronze', warn: 12, folded: false, x: null, y: null } };
+  let loaded = false, fresh = false, current = null, queue = [], editing = null, settings = false, saveTimer = 0;
   const save = () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { chrome.storage.local.set({ [KEY]: state }); } catch (e) { /* extension was reloaded */ } }, 300); };
+  const on = (k) => !(state.cfg.off && state.cfg.off[k]);     // everything is on until you switch it off
   const lang = () => (state.cfg.lang !== 'auto' ? state.cfg.lang : /-lv\./.test(location.hostname) ? 'lv' : 'en');
   const t = (k) => TXT[lang()][k];
   const resName = (i) => RES[i][lang() === 'lv' ? 2 : 3];
@@ -43,6 +49,19 @@
     const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60);
     return d ? d + t('d') + ' ' + h + t('h') : h ? h + t('h') + ' ' + m + t('m') : Math.max(1, m) + ' ' + t('m');
   }
+  // For each resource the city lacks: how long its own production needs for the rest, or why it never gets there.
+  function waits(id, need) {
+    const d = now(id);
+    if (!d || !need) return null;
+    return need.map((x, i) => {
+      const miss = Math.ceil(x - d.res[i]);
+      if (!(miss > 0)) return null;
+      const why = d.max[i] && x > d.max[i] ? 'cap' : d.perHour[i] > 0 ? '' : d.perHour[i] < 0 ? 'falls' : 'none';
+      return { i, miss, why, sec: why ? Infinity : miss / d.perHour[i] * 3600 };
+    }).filter(Boolean);
+  }
+  const waitText = (w) => (w.why ? t(w.why) : span(w.sec));
+  const waitAll = (ws) => { const m = Math.max(...ws.map((w) => w.sec)); return m === Infinity ? t('never') : t('enoughIn') + ' ' + span(m); };
   function builds(c) {
     const s = Date.now() / 1000, seen = [];
     (state.build[c.id] || []).forEach((b) => { if (b.done > s) seen.push({ name: b.name + ' → ' + (b.level + 1), done: b.done }); });
@@ -113,6 +132,7 @@
     .sw { display: flex; gap: 8px; } .sw button { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; } .sw button.on { border-color: #43260b; box-shadow: inset 0 0 0 2px #fbf1d3; }
     .ord { display: flex; align-items: center; gap: 4px; } .ord span { flex: 1; color: #43260b; font-size: 13px; }
     .total { padding: 7px 10px; background: #f0dcaa; } .total .res { margin: 3px 0 0; }
+    .tog { display: flex; align-items: center; gap: 7px; padding: 3px 0; font-size: 13px; color: #43260b; cursor: pointer; } .tog input { width: 15px; height: 15px; margin: 0; flex: none; }
     .hide { display: none; }
   `);
   root.adoptedStyleSheets = [sheet];
@@ -151,26 +171,30 @@
     if (d) { const a = (Date.now() - d.t) / 1000; head.appendChild(el('span', 'dim', a < 90 ? t('now') : lang() === 'lv' ? t('ago') + ' ' + span(a) : span(a) + ' ' + t('ago'))); }
     card.appendChild(head);
     if (d) {
-      card.appendChild(resRow(d.res, d.max, d.perHour));
-      card.appendChild(line(t('wine'), d.wineH === Infinity ? t('forever') : d.res[1] < 1 ? t('empty') : span(d.wineH * 3600), d.wineH < state.cfg.warn ? 'bad' : ''));
+      if (on('res')) card.appendChild(resRow(d.res, d.max, d.perHour));
+      if (on('wine')) card.appendChild(line(t('wine'), d.wineH === Infinity ? t('forever') : d.res[1] < 1 ? t('empty') : span(d.wineH * 3600), on('warn') && d.wineH < state.cfg.warn ? 'bad' : ''));
     } else card.appendChild(el('div', 'dim', t('visit')));
     const bs = builds(c);
-    if (bs.length) bs.forEach((b) => card.appendChild(line(t('build') + (b.name ? ': ' + b.name : ''), span(b.done - Date.now() / 1000))));
+    if (!on('build')) { /* switched off */ } else if (bs.length) bs.forEach((b) => card.appendChild(line(t('build') + (b.name ? ': ' + b.name : ''), span(b.done - Date.now() / 1000))));
     else card.appendChild(line(t('build'), t('idle'), 'dim'));
 
     const g = state.goals[c.id];
-    if (g && g.some((x) => x > 0) && d) {
-      const miss = g.map((x, i) => Math.max(0, x - d.res[i])).map(Math.ceil);
+    if (on('goals') && g && g.some((x) => x > 0) && d) {
+      const miss = g.map((x, i) => Math.max(0, x - d.res[i])).map(Math.ceil), ws = on('wait') ? waits(c.id, g) : [];
+      if (ws.length) {
+        ws.forEach((w) => card.appendChild(line(t('missing') + ': ' + n(w.miss) + ' ' + resName(w.i).toLowerCase(), waitText(w))));
+        if (ws.length > 1) card.appendChild(line(t('goal'), waitAll(ws)));
+      } else
       card.appendChild(line(t('goal'), miss.some((x) => x > 0) ? t('missing') + ': ' + miss.map((x, i) => (x ? n(x) + ' ' + resName(i).toLowerCase() : '')).filter(Boolean).join(', ') : t('ready'), miss.some((x) => x > 0) ? '' : 'good'));
     }
-    if (state.notes[c.id] && editing !== c.id) card.appendChild(el('div', 'note', state.notes[c.id]));
-    const acts = el('div', 'acts'), ed = el('button', 'btn', t('edit'));
+    if (on('notes') && state.notes[c.id] && editing !== c.id) card.appendChild(el('div', 'note', state.notes[c.id]));
+    const acts = el('div', 'acts'), ed = el('button', 'btn', t(on('goals') && on('notes') ? 'edit' : on('goals') ? 'goal' : 'note'));
     ed.setAttribute('aria-expanded', editing === c.id);
     ed.onclick = () => { editing = editing === c.id ? null : c.id; draw(true); };
-    acts.appendChild(ed);
-    if (c.id !== current && transportLink(c.id)) { const tr = el('button', 'btn', t('transport')); tr.onclick = () => { const a = transportLink(c.id); if (a) a.click(); }; acts.appendChild(tr); }
-    card.appendChild(acts);
-    if (editing === c.id) {
+    if (on('goals') || on('notes')) acts.appendChild(ed);
+    if (on('send') && c.id !== current && transportLink(c.id)) { const tr = el('button', 'btn', t('transport')); tr.onclick = () => { const a = transportLink(c.id); if (a) a.click(); }; acts.appendChild(tr); }
+    if (acts.childNodes.length) card.appendChild(acts);
+    if (editing === c.id && (on('goals') || on('notes'))) {
       const f = el('div', 'form'), grid = el('div', 'g');
       RES.forEach((_, i) => {
         const l = el('label', '', resName(i)), x = el('input');
@@ -181,7 +205,7 @@
       const l = el('label', '', t('note')), a = el('textarea');
       a.value = state.notes[c.id] || ''; a.placeholder = t('notePh'); a.maxLength = 600;
       a.oninput = () => { state.notes[c.id] = a.value.trim(); save(); };
-      l.appendChild(a); f.append(grid, l); card.appendChild(f);
+      l.appendChild(a); if (on('goals')) f.append(grid); if (on('notes')) f.append(l); card.appendChild(f);
     }
     return card;
   }
@@ -205,7 +229,15 @@
       l4.appendChild(o);
     });
     const r = el('button', 'btn', t('reset')); r.onclick = () => { state.cfg.x = state.cfg.y = null; save(); place(); };
-    s.append(l1, l2, l3, l4, r);
+    const l0 = el('div'); l0.appendChild(el('div', 'dim', t('show')));
+    SWITCHES.forEach((k, i) => {
+      const l = el('label', 'tog'), x = el('input');
+      x.type = 'checkbox'; x.checked = on(k); x.dataset.k = k;
+      x.onchange = () => { state.cfg.off = Object.assign({}, state.cfg.off, { [k]: !x.checked }); save(); rates(); drawLevels(); };
+      l.append(x, el('span', '', t('sw')[i])); l0.appendChild(l);
+    });
+    l0.appendChild(el('div', 'dim', t('icon')));
+    s.append(l0, l1, l2, l3, l4, r);
     return s;
   }
   function place() {
@@ -218,6 +250,7 @@
   function draw(force) {
     // never redraw under your cursor while you are typing
     if (!force && root.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(root.activeElement.tagName)) return;
+    panel.style.display = on('panel') || settings ? '' : 'none';
     const old = root.querySelector('main'), scroll = old ? old.scrollTop : 0;
     panel.style.setProperty('--c', COLORS[state.cfg.color] || COLORS.bronze);
     const head = el('header'), gear = el('button', '', '⚙'), fold = el('button', '', state.cfg.folded ? '+' : '−');
@@ -233,7 +266,7 @@
         const cs = sorted();
         cs.forEach((c) => m.appendChild(cityCard(c)));
         const all = cs.map((c) => now(c.id)).filter(Boolean);
-        if (all.length > 1) { const tt = el('div', 'total'); tt.append(el('b', '', t('total')), resRow([0, 1, 2, 3, 4].map((i) => all.reduce((a, d) => a + d.res[i], 0)))); m.appendChild(tt); }
+        if (on('total') && all.length > 1) { const tt = el('div', 'total'); tt.append(el('b', '', t('total')), resRow([0, 1, 2, 3, 4].map((i) => all.reduce((a, d) => a + d.res[i], 0)))); m.appendChild(tt); }
       }
       panel.appendChild(m);
       m.scrollTop = scroll;
@@ -251,8 +284,8 @@
 
   /* ---------- hourly change under each amount in the game's own resource bar ---------- */
   const AMOUNTS = ['wood', 'wine', 'marble', 'crystal', 'sulfur'].map((k) => 'js_GlobalMenu_' + k);
-  function rates(fresh) {                                   // fresh: the numbers belong to the city that is open now
-    const d = fresh && current ? now(current) : null;
+  function rates() {                                        // fresh: the numbers belong to the city that is open now
+    const d = on('rates') && fresh && current ? now(current) : null;
     AMOUNTS.forEach((id, i) => {
       const amount = document.getElementById(id), box = amount && amount.closest('li');
       if (!box) return;
@@ -282,6 +315,7 @@
     .n { display: block; min-width: 20px; box-sizing: border-box; padding: 0 5px; text-align: center; border: 1px solid #7c4a1b; border-radius: 10px; background: #fbf1d3; color: #43260b; box-shadow: 0 1px 3px rgba(40,20,0,.5); cursor: default; }
     .n.up { background: #dcebc0; border-color: #45691a; color: #2f4c0e; } .n.top { background: #f3d179; }
     .t { display: none; position: absolute; left: 100%; top: -5px; padding-left: 4px; }
+    .quiet .n { display: none; } .t small.w { display: flex; justify-content: space-between; gap: 10px; }
     .b.open { z-index: 2; } .b.open .t { display: block; }
     .t div { padding: 4px; background: #fbf1d3; color: #43260b; border: 1px solid #7c4a1b; border-radius: 6px; box-shadow: 0 2px 8px rgba(40,20,0,.45); }
     .t small { display: block; padding: 1px 4px; font: 11px/15px Arial, Helvetica, sans-serif; }
@@ -297,46 +331,89 @@
   function markTip() {
     if (lv.box) lv.box.querySelectorAll('.b').forEach((e) => e.classList.toggle('open', +e.dataset.pos === lv.open || !!lv.say && +e.dataset.pos === lv.say.pos));
   }
-  function say(pos, key) {
-    const s = lv.say = { pos, key };
+  function say(pos, key, more) {
+    const s = lv.say = { pos, key, more };
     drawLevels();
-    if (key !== 'opening') setTimeout(() => { if (lv.say === s) { lv.say = null; drawLevels(); } }, 6000);
+    if (key !== 'opening') setTimeout(() => { if (lv.say === s) { lv.say = null; drawLevels(); } }, key === 'strange' ? 20000 : 6000);
   }
   // The game's own upgrade button, only when its address is for exactly this building in this city.
-  function gameButton(b, city) {
+  // While something is being built, the same button adds to the game's queue. The level in it may then be higher, if this building is already in there.
+  function gameButton(b, city, queued) {
     const a = document.querySelector('#buildingUpgrade #js_buildingUpgradeButton, #buildingUpgrade li.upgrade a');
     if (!a) return null;
     let q;
     try { q = new URL(a.getAttribute('href') || '', location.origin + '/').searchParams; } catch (e) { return null; }
-    if (q.get('position') !== String(b.pos) || q.has('cityId') && q.get('cityId') !== city || q.has('level') && q.get('level') !== String(b.level)) return null;
-    return { a, off: a.classList.contains('disabled'), ok: q.get('action') === 'UpgradeExistingBuilding' };
+    if (q.get('position') !== String(b.pos) || q.has('cityId') && q.get('cityId') !== city) return null;
+    if (q.has('level') && !(queued ? +q.get('level') >= b.level : q.get('level') === String(b.level))) return null;
+    return { a, off: a.classList.contains('disabled'), ok: q.get('action') === 'UpgradeExistingBuilding', kind: (q.get('action') || q.get('view') || '?').slice(0, 40) };
+  }
+  // What the next level costs, read from a building's window while you have it open and remembered. The game shows it nowhere else.
+  function learnCost() {
+    const box = document.getElementById('buildingUpgrade'), ul = box && box.querySelector('ul.resources');
+    if (!ul || !current || !lv.list.length) return;
+    const spots = new Set(); let level = null;
+    for (const a of box.querySelectorAll('a[href]')) {
+      let q; try { q = new URL(a.getAttribute('href'), location.origin + '/').searchParams; } catch (e) { continue; }
+      if (!q.has('position')) continue;
+      if (q.has('cityId') && q.get('cityId') !== current) return;
+      spots.add(+q.get('position'));
+      if (q.get('action') === 'UpgradeExistingBuilding' && /^\d+$/.test(q.get('level') || '')) level = +q.get('level');
+    }
+    if (level === null) {
+      const m = /\d+/.exec((box.querySelector('.buildingLevel') || ul).textContent);
+      if (!m || !box.querySelector('.buildingLevel') || box.classList.contains('upgrading')) return;
+      level = +m[0];
+    }
+    let b = null;
+    if (spots.size === 1) b = lv.list.find((x) => spots.has(x.pos));
+    else if (!spots.size) {                                 // no address in the window: only if just one building fits
+      const fit = lv.list.filter((x) => x.level === level && (document.getElementById(x.type) || document.getElementById(x.type + '_c')));
+      if (fit.length === 1) b = fit[0];
+    }
+    if (!b || level < b.level) return;
+    const need = [0, 0, 0, 0, 0]; let found = false;
+    for (const li of ul.children) {
+      const i = ['wood', 'wine', 'marble', 'glass', 'sulfur'].findIndex((k) => li.classList.contains(k) || k === 'glass' && li.classList.contains('crystal'));
+      if (i < 0) continue;
+      const m = [li.title, li.textContent].map((x) => /(\d[\d.,\s]*)([a-z]?)/i.exec(x || '')).find(Boolean);
+      if (!m || m[2]) return;                               // no number, or a shortened one such as 12k
+      need[i] = +m[1].replace(/\D/g, ''); found = true;
+    }
+    if (!found) return;
+    const c = state.costs[current] || (state.costs[current] = {}), was = JSON.stringify(c[b.pos]), v = { level, need };
+    if (was !== JSON.stringify(v)) { c[b.pos] = v; save(); }
+  }
+  function costOf(b) {
+    const c = (state.costs[current] || {})[b.pos];
+    return c && c.level >= b.level + (inWork(b) ? 1 : 0) ? c.need : null;
   }
   // One click on our button: open the building as a click on it would, then press the game's own button once. Never twice, never later.
-  function upgrade(b) {
+  function upgrade(b, queued) {
     const link = document.getElementById('js_CityPosition' + b.pos + 'Link'), city = current;
     if (lv.job || !link || !city) return;
-    const end = (key) => { clearInterval(lv.job); lv.job = null; removeEventListener('pointerdown', stop, true); removeEventListener('keydown', stop, true); say(b.pos, key); };
+    const end = (key, more) => { clearInterval(lv.job); lv.job = null; removeEventListener('pointerdown', stop, true); removeEventListener('keydown', stop, true); say(b.pos, key, more); };
     const stop = (e) => { if (e.target !== lv.host) end('stopped'); };   // you did something else meanwhile; a double click is not that
     const look = () => {
       if (current !== city || document.body.id !== 'city') return end('stopped');
-      const g = gameButton(b, city);
+      const g = gameButton(b, city, queued);
       if (g && g.off) return end('refused');
       if (g && g.ok) { end('pressed'); g.a.click(); return; }
-      if (Date.now() - t0 > 8000) end('unsure');
+      if (Date.now() - t0 > 8000) { if (g) end('strange', ' (' + g.kind + ')'); else end('unsure'); }
     };
     const t0 = Date.now();
     say(b.pos, 'opening');
     lv.job = setInterval(look, 150);
     addEventListener('pointerdown', stop, true); addEventListener('keydown', stop, true);
-    if (!gameButton(b, city)) link.click();
+    if (!gameButton(b, city, queued)) link.click();
   }
   function levels(d) {
     lv.list = d.buildings && d.current && d.buildings.id === d.current && document.body.id === 'city' ? d.buildings.list : [];
+    learnCost();
     drawLevels();
   }
   function drawLevels() {
     const map = document.getElementById('worldmap'), loc = document.getElementById('locations');
-    if (!lv.list.length || !map || !loc) { if (lv.host) lv.host.remove(); lv.key = ''; return; }
+    if (!lv.list.length || !map || !loc || !(on('levels') || on('upgrade') || on('wait'))) { if (lv.host) lv.host.remove(); lv.key = ''; return; }
     if (!lv.host) {
       lv.host = document.createElement('div'); lv.host.id = 'empire-panel-levels';
       const r = lv.host.attachShadow({ mode: 'open' }); r.adoptedStyleSheets = [lvSheet];
@@ -346,33 +423,37 @@
     const spots = lv.list.map((b) => {                      // the middle of the clickable part of the building
       const p = document.getElementById('position' + b.pos), a = document.getElementById('js_CityPosition' + b.pos + 'Link');
       if (!p || !a) return null;
-      return { b, x: p.offsetLeft + a.offsetLeft + a.offsetWidth / 2, y: p.offsetTop + a.offsetTop + a.offsetHeight / 2 };
+      return { b, need: costOf(b), ws: on('wait') && !b.top && waits(current, costOf(b)) || [], x: p.offsetLeft + a.offsetLeft + a.offsetWidth / 2, y: p.offsetTop + a.offsetTop + a.offsetHeight / 2 };
     }).filter(Boolean);
     const any = lv.list.some(inWork), min = Math.floor(Date.now() / 60000);
-    const key = JSON.stringify([lang(), loc.offsetLeft, loc.offsetTop, any && min, lv.say, spots.map((s) => [s, inWork(s.b)])]);
-    if (key === lv.key) return;
+    const key = JSON.stringify([lang(), loc.offsetLeft, loc.offsetTop, any && min, lv.say, state.cfg.off, spots.map((s) => [s.b, s.x, s.y, !!s.need, s.ws.map(waitText), inWork(s.b)])]);
+    if (key === lv.key || lv.box.querySelector('button:active')) return;   // never swap the button while you press it
     lv.key = key;
     lv.host.style.cssText = 'position:absolute;z-index:400;width:0;height:0;left:' + loc.offsetLeft + 'px;top:' + loc.offsetTop + 'px';
-    lv.box.replaceChildren(...spots.map(({ b, x, y }) => {
-      const e = el('div', 'b'), work = inWork(b), left = b.done - Date.now() / 1000;
+    lv.box.replaceChildren(...spots.map(({ b, need, ws, x, y }) => {
+      const e = el('div', 'b' + (on('levels') ? '' : ' quiet')), work = inWork(b), left = b.done - Date.now() / 1000;
       e.dataset.pos = b.pos; e.style.left = Math.round(x + 12) + 'px'; e.style.top = Math.round(y - 16) + 'px';
       const num = el('span', 'n' + (work ? ' up' : b.top ? ' top' : ''), (b.known ? b.level : '?') + (work ? ' ▲' : ''));
       num.setAttribute('aria-label', b.name + ', ' + t('level') + ' ' + (b.known ? b.level : '?'));
-      const tip = el('div', 't'), c = el('div'), note = (k, more) => c.appendChild(el('small', '', t(k) + (more || '')));
-      if (lv.say && lv.say.pos === b.pos) note(lv.say.key);
-      else if (work) note('upgrading', left > 0 ? ': ' + span(left) : '');
+      const tip = el('div', 't'), c = el('div'), both = on('levels') || on('upgrade'), note = (k, more) => both && c.appendChild(el('small', '', t(k) + (more || '')));
+      if (lv.say && lv.say.pos === b.pos) note(lv.say.key, lv.say.more);
       else if (b.top) note('max');
       else if (!b.known) note('noLevel');
-      else if (any) note('other');
       else {
-        const u = el('button', '', '▲ ' + t('upTo') + ' ' + (b.level + 1));
+        if (work) note('upgrading', left > 0 ? ': ' + span(left) : '');
+        const u = el('button', '', any ? '+ ' + t('queue') : '▲ ' + t('upTo') + ' ' + (b.level + 1));
         // without these the game would take the press as a click or a drag on the map
         ['pointerdown', 'mousedown', 'mouseup'].forEach((k) => u.addEventListener(k, (ev) => ev.stopPropagation()));
-        u.addEventListener('click', (ev) => { ev.stopPropagation(); if (ev.isTrusted) upgrade(b); });
-        c.appendChild(u);
-        if (b.busy) note('busy'); else if (b.can === false) note('poor');   // the game's button decides, this may be out of date
+        u.addEventListener('click', (ev) => { ev.stopPropagation(); if (ev.isTrusted) upgrade(b, any); });
+        if (on('upgrade')) c.appendChild(u);
+        if (b.busy && !work) note('busy'); else if (b.can === false && !any && !ws.length) note('poor');   // the game's button decides, this may be out of date
       }
-      tip.appendChild(c); e.append(num, tip);
+      if (!b.top && b.known) {
+        ws.forEach((w) => { const s = c.appendChild(el('small', 'w')); s.append(el('span', '', t('missing') + ': ' + n(w.miss) + ' ' + resName(w.i).toLowerCase()), el('span', '', waitText(w))); });
+        if (ws.length > 1) c.appendChild(el('small', '', waitAll(ws)));
+        if (on('wait') && !need && b.can !== true) c.appendChild(el('small', '', t('noCost')));
+      }
+      e.append(num); if (c.childNodes.length) { tip.appendChild(c); e.append(tip); }
       e.addEventListener('mouseenter', () => openTip(b.pos, 0));
       return e;
     }));
@@ -389,23 +470,28 @@
   addEventListener('message', (e) => {
     if (e.source !== window || e.origin !== location.origin || !e.data || e.data.source !== 'empire-panel') return;
     const d = e.data.data;
-    if (!d || !Array.isArray(d.cities)) return;
+    if (!loaded || !d || !Array.isArray(d.cities)) return;   // first your saved settings, or a save would wipe them
     const before = JSON.stringify([current, state.cities]);
     state.cities = d.cities; current = d.current; queue = d.queue || [];
     if (d.city && d.current) state.snap[d.current] = Object.assign({ t: Date.now() }, d.city);
     if (d.buildings) state.build[d.buildings.id] = d.buildings.list;
     save();
-    rates(!!d.city);
+    fresh = !!d.city; rates();
     levels(d);
     if (before !== JSON.stringify([current, state.cities]) || !drawnCity) { drawnCity = !!d.city; draw(); }
   });
   let drawnCity = false;
+
+  // the toolbar icon opens and closes the settings, also when the panel is switched off
+  chrome.runtime.onMessage.addListener((m) => { if (m === 'empire-panel-settings' && loaded) { settings = !settings || state.cfg.folded; state.cfg.folded = false; draw(true); } });
+  chrome.runtime.sendMessage('empire-panel-here').catch(() => { /* the icon stays grey */ });
 
   // typing in the panel must not trigger the game's keyboard shortcuts
   ['keydown', 'keyup', 'keypress'].forEach((k) => host.addEventListener(k, (e) => e.stopPropagation()));
   addEventListener('resize', place);
   chrome.storage.local.get(KEY).then((s) => {
     const v = s[KEY];
+    loaded = true;
     if (v) { Object.assign(state, v, { cfg: Object.assign(state.cfg, v.cfg), cities: state.cities.length ? state.cities : v.cities || [], snap: Object.assign({}, v.snap, state.snap), build: Object.assign({}, v.build, state.build) }); }
     document.documentElement.appendChild(host);
     draw(true);

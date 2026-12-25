@@ -53,6 +53,7 @@ async def main():
     await k.locator('input').nth(0).fill('5000'); await k.locator('input').nth(2).fill('1000'); await k.locator('textarea').fill('Osta 5'); print('game keys heard',await pg.evaluate('K'))
     await pg.wait_for_timeout(2500); print('still typing:',await k.locator('textarea').input_value())
     await k.get_by_text('Mērķis un piezīme').click(); await pg.screenshot(path=str(OUT/'panel-1.png')); print((await P.inner_text()).replace('\n',' | '))
+    x=(await P.locator('.city').nth(1).inner_text()).replace('\n',' '); assert 'Trūkst: 1,856 koks 10h 18min' in x,x
     await P.locator('.city').nth(1).get_by_text('Sūtīt uz šejieni').click(); print('transport',await pg.evaluate('L.slice(-1)'))
     b=await P.locator('header b').bounding_box(); await pg.mouse.move(b['x']+20,b['y']+10); await pg.mouse.down(); await pg.mouse.move(120,260,steps=5); await pg.mouse.up()
     await P.locator('header button').nth(0).click(); await P.locator('.sw button').nth(1).click(); await P.locator('.ord').nth(1).locator('button').nth(0).click(); await P.locator('select').select_option('en'); await pg.screenshot(path=str(OUT/'panel-2.png'))

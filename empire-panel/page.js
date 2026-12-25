@@ -38,7 +38,7 @@
       const s = ik.getScreen().data;
       if (s && Array.isArray(s.position) && cities.some((c) => c.id === String(s.id))) {
         out.buildings = { id: String(s.id), list: s.position.map((p, i) => ({ p, i })).filter(({ p }) => p && p.building && !/buildingGround/.test(p.building))
-          .map(({ p, i }) => ({ pos: i, name: String(p.name || p.building), level: num(p.level), done: num(p.completed),
+          .map(({ p, i }) => ({ pos: i, type: String(p.building).replace('constructionSite', '').trim().split(/\s+/)[0], name: String(p.name || p.building), level: num(p.level), done: num(p.completed),
             known: /^\d+$/.test(String(p.level)), site: /constructionSite/.test(p.building), can: flag(p.canUpgrade), busy: flag(p.isBusy), top: flag(p.isMaxLevel) })) };
       }
     } catch (e) { /* not a city view */ }
