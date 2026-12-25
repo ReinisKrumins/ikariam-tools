@@ -14,7 +14,7 @@ js='''<script>
 window.P=[];window.MODE='ok';window.POS=%s;let cur=228;
 window.ikariam={model:{relatedCityData:{city_228:{id:228,name:'Pilsēta',coords:'[1:1]',tradegood:'1',relationship:'ownCity'},city_9:{id:9,name:'Ally',relationship:'deployed'},selectedCity:'city_228'},queueETA:[]},getScreen(){return {data:{id:cur,position:POS}}}};
 function side(i,l,o={}){document.getElementById('sidebarWidget').innerHTML='<li><div id="buildingUpgrade"><ul class="actions"><li class="downgrade"><a class="action_btn" href="?view=buildings_demolition&position='+i+'" onclick="P.push(\\'DOWN\\');return false">-</a></li><li class="upgrade"><a id="js_buildingUpgradeButton" class="action_btn'+(o.off?' disabled':'')+'" href="?action='+(o.act||'UpgradeExistingBuilding')+'&actionRequest=x&cityId='+(o.city||228)+'&position='+i+'&level='+l+'" onclick="P.push(\\'up'+i+'\\');return false">+</a></li></ul></div></li>'}
-function openB(i){L.push('open'+i);if(MODE=='never')return;setTimeout(()=>side(MODE=='wrong'?4:i,POS[i].level,{off:MODE=='off',act:MODE=='act'?'Premium':'',city:MODE=='city'?9:0}),400)}
+function openB(i){L.push('open'+i);if(MODE=='never')return;setTimeout(()=>side(MODE=='wrong'?4:i,+POS[i].level+(MODE=='higher'?2:0),{off:MODE=='off',act:MODE=='act'?'Premium':'',city:MODE=='city'?9:0}),400)}
 </script>'''%json.dumps(pos,ensure_ascii=False)
 a=H.index('<div id="locations">'); b=H.index('<script',a); print('cut',b-a)
 from html.parser import HTMLParser
@@ -58,12 +58,18 @@ async def main():
     # one click presses once, even with a double click or an old button of another building still there
     await pg.evaluate('side(4,12)'); await hover(0); await tip(0).locator('button').dblclick(); await pg.wait_for_timeout(1500)
     assert await P()==['up0'],await P(); assert (await pg.evaluate('L')).count('open0')==1; assert 'Pressed' in await tip(0).inner_text()
-    # the game starts it: this one shows the time, the others are blocked
+    # the game starts it: this one shows the time, and every building can be added to the game's queue
     await pg.evaluate("Object.assign(POS[0],{building:'townHall constructionSite',completed:String(Math.floor(Date.now()/1000+1980))})"); await pg.wait_for_timeout(7000)
     await hover(0); assert 'Being upgraded: 3' in await tip(0).inner_text(); await pg.screenshot(path=str(OUT/'levels-3.png'))
-    await hover(4); assert 'Another building' in await tip(4).inner_text() and await tip(4).locator('button').count()==0
+    assert '+ Add to queue' in await tip(0).inner_text()
+    await hover(4); assert await tip(4).inner_text()=='+ Add to queue',await tip(4).inner_text(); await pg.screenshot(path=str(OUT/'levels-4.png'))
+    await hover(5); assert await tip(5).locator('button').count()==0
+    await pg.evaluate('P.length=0'); await press(4); await pg.wait_for_timeout(1500); assert await P()==['up4'],await P()
+    BUSY="Object.assign(POS[3],{building:'academy constructionSite',completed:String(Math.floor(Date.now()/1000+1980))})"
+    for m,w,t,n in (('higher','Pressed',1500,1),('off','does not allow',1500,0),('act','different one, nothing was pressed (Premium)',9000,0)):
+      await fresh(m); await pg.evaluate(BUSY); await pg.wait_for_timeout(1700); await press(0); await pg.wait_for_timeout(t); assert await P()==['up0']*n,(m,await P()); assert w in await tip(0).inner_text(),(m,await tip(0).inner_text())
     # nothing is pressed when the game says no, or its button is not the right one
-    for m,w,t in(('off','does not allow',1500),('wrong','nothing was pressed',9000),('act','nothing was pressed',9000),('city','nothing was pressed',9000),('never','nothing was pressed',9000)):
+    for m,w,t in(('off','does not allow',1500),('wrong','nothing was pressed',9000),('act','nothing was pressed',9000),('city','nothing was pressed',9000),('never','nothing was pressed',9000),('higher','nothing was pressed',9000)):
       await fresh(m); await press(0); await pg.wait_for_timeout(t); assert await P()==[],(m,await P()); assert w in await tip(0).inner_text(),(m,await tip(0).inner_text())
     await fresh(); await press(0); await pg.mouse.click(600,700); await pg.wait_for_timeout(1500); assert await P()==[]; assert 'Stopped' in await tip(0).inner_text()
     await fresh(); await pg.evaluate("document.querySelector('#empire-panel-levels').shadowRoot.querySelector('button').click()"); await pg.wait_for_timeout(1200); assert await P()==[],'a click by a script counted'

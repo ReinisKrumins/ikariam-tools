@@ -7,13 +7,13 @@
     lv: { title: 'Mana impērija', visit: 'Atver šo pilsētu, lai redzētu resursus', wine: 'Vīns', forever: 'pietiek', empty: 'beidzies!', build: 'Būvē', idle: 'Nekas netiek būvēts', done: 'pabeigts',
       ago: 'pirms', now: 'tagad', goal: 'Mērķis', note: 'Piezīme', notePh: 'Piemēram: Pils 4. līmenis', missing: 'Trūkst', ready: 'Resursu pietiek!', transport: 'Sūtīt uz šejieni', open: 'Atvērt', edit: 'Mērķis un piezīme',
       settings: 'Iestatījumi', lang: 'Valoda', color: 'Krāsa', warn: 'Brīdināt par vīnu, ja paliek mazāk par (h)', full: 'pilns', order: 'Pilsētu secība', up: 'Uz augšu', down: 'Uz leju', total: 'Kopā', reset: 'Paneli atpakaļ vietā', d: 'd', h: 'h', m: 'min', fold: 'Sakļaut',
-      level: 'līmenis', upTo: 'Uzlabot uz', max: 'Augstākais līmenis', upgrading: 'Tiek uzlabota', other: 'Cita ēka jau tiek uzlabota', poor: 'Spēle rāda, ka uzlabot vēl nevar', busy: 'Ēka ir aizņemta', noLevel: 'Spēle nerāda līmeni',
-      opening: 'Atver ēku…', pressed: 'Spēles poga nospiesta', refused: 'Spēle to tagad neatļauj, skaties ēkas logā', unsure: 'Spēles pogu neatradu, nekas nav nospiests', stopped: 'Apturēts, nekas nav nospiests' },
+      level: 'līmenis', upTo: 'Uzlabot uz', max: 'Augstākais līmenis', upgrading: 'Tiek uzlabota', queue: 'Pievienot rindai', poor: 'Spēle rāda, ka uzlabot vēl nevar', busy: 'Ēka ir aizņemta', noLevel: 'Spēle nerāda līmeni',
+      opening: 'Atver ēku…', pressed: 'Spēles poga nospiesta', refused: 'Spēle to tagad neatļauj, skaties ēkas logā', unsure: 'Spēles pogu neatradu, nekas nav nospiests', strange: 'Spēles poga ir citāda, nekas nav nospiests', stopped: 'Apturēts, nekas nav nospiests' },
     en: { title: 'My empire', visit: 'Open this city once to see its resources', wine: 'Wine', forever: 'enough', empty: 'run out!', build: 'Building', idle: 'Nothing being built', done: 'finished',
       ago: 'ago', now: 'now', goal: 'Goal', note: 'Note', notePh: 'For example: Palace level 4', missing: 'Missing', ready: 'You have enough!', transport: 'Send goods here', open: 'Open', edit: 'Goal and note',
       settings: 'Settings', lang: 'Language', color: 'Colour', warn: 'Warn about wine below (h)', full: 'full', order: 'City order', up: 'Move up', down: 'Move down', total: 'Total', reset: 'Put panel back', d: 'd', h: 'h', m: 'min', fold: 'Fold',
-      level: 'level', upTo: 'Upgrade to', max: 'Highest level', upgrading: 'Being upgraded', other: 'Another building is already being upgraded', poor: 'The game says it cannot be upgraded yet', busy: 'The building is busy', noLevel: 'The game does not show the level',
-      opening: 'Opening the building…', pressed: 'Pressed the game’s button', refused: 'The game does not allow it now, see the building’s window', unsure: 'Did not find the game’s button, nothing was pressed', stopped: 'Stopped, nothing was pressed' },
+      level: 'level', upTo: 'Upgrade to', max: 'Highest level', upgrading: 'Being upgraded', queue: 'Add to queue', poor: 'The game says it cannot be upgraded yet', busy: 'The building is busy', noLevel: 'The game does not show the level',
+      opening: 'Opening the building…', pressed: 'Pressed the game’s button', refused: 'The game does not allow it now, see the building’s window', unsure: 'Did not find the game’s button, nothing was pressed', strange: 'The game’s button is a different one, nothing was pressed', stopped: 'Stopped, nothing was pressed' },
   };
   const RES = [['wood', 'K', 'Koks', 'Wood'], ['wine', 'V', 'Vīns', 'Wine'], ['marble', 'M', 'Marmors', 'Marble'], ['glass', 'S', 'Stikls', 'Crystal'], ['sulfur', 'Sē', 'Sērs', 'Sulphur']];
   const COLORS = { bronze: '#7c4a1b', sea: '#1d5f7a', olive: '#5b6b24', wine: '#7a2440' };
@@ -297,38 +297,40 @@
   function markTip() {
     if (lv.box) lv.box.querySelectorAll('.b').forEach((e) => e.classList.toggle('open', +e.dataset.pos === lv.open || !!lv.say && +e.dataset.pos === lv.say.pos));
   }
-  function say(pos, key) {
-    const s = lv.say = { pos, key };
+  function say(pos, key, more) {
+    const s = lv.say = { pos, key, more };
     drawLevels();
-    if (key !== 'opening') setTimeout(() => { if (lv.say === s) { lv.say = null; drawLevels(); } }, 6000);
+    if (key !== 'opening') setTimeout(() => { if (lv.say === s) { lv.say = null; drawLevels(); } }, key === 'strange' ? 20000 : 6000);
   }
   // The game's own upgrade button, only when its address is for exactly this building in this city.
-  function gameButton(b, city) {
+  // While something is being built, the same button adds to the game's queue. The level in it may then be higher, if this building is already in there.
+  function gameButton(b, city, queued) {
     const a = document.querySelector('#buildingUpgrade #js_buildingUpgradeButton, #buildingUpgrade li.upgrade a');
     if (!a) return null;
     let q;
     try { q = new URL(a.getAttribute('href') || '', location.origin + '/').searchParams; } catch (e) { return null; }
-    if (q.get('position') !== String(b.pos) || q.has('cityId') && q.get('cityId') !== city || q.has('level') && q.get('level') !== String(b.level)) return null;
-    return { a, off: a.classList.contains('disabled'), ok: q.get('action') === 'UpgradeExistingBuilding' };
+    if (q.get('position') !== String(b.pos) || q.has('cityId') && q.get('cityId') !== city) return null;
+    if (q.has('level') && !(queued ? +q.get('level') >= b.level : q.get('level') === String(b.level))) return null;
+    return { a, off: a.classList.contains('disabled'), ok: q.get('action') === 'UpgradeExistingBuilding', kind: (q.get('action') || q.get('view') || '?').slice(0, 40) };
   }
   // One click on our button: open the building as a click on it would, then press the game's own button once. Never twice, never later.
-  function upgrade(b) {
+  function upgrade(b, queued) {
     const link = document.getElementById('js_CityPosition' + b.pos + 'Link'), city = current;
     if (lv.job || !link || !city) return;
-    const end = (key) => { clearInterval(lv.job); lv.job = null; removeEventListener('pointerdown', stop, true); removeEventListener('keydown', stop, true); say(b.pos, key); };
+    const end = (key, more) => { clearInterval(lv.job); lv.job = null; removeEventListener('pointerdown', stop, true); removeEventListener('keydown', stop, true); say(b.pos, key, more); };
     const stop = (e) => { if (e.target !== lv.host) end('stopped'); };   // you did something else meanwhile; a double click is not that
     const look = () => {
       if (current !== city || document.body.id !== 'city') return end('stopped');
-      const g = gameButton(b, city);
+      const g = gameButton(b, city, queued);
       if (g && g.off) return end('refused');
       if (g && g.ok) { end('pressed'); g.a.click(); return; }
-      if (Date.now() - t0 > 8000) end('unsure');
+      if (Date.now() - t0 > 8000) { if (g) end('strange', ' (' + g.kind + ')'); else end('unsure'); }
     };
     const t0 = Date.now();
     say(b.pos, 'opening');
     lv.job = setInterval(look, 150);
     addEventListener('pointerdown', stop, true); addEventListener('keydown', stop, true);
-    if (!gameButton(b, city)) link.click();
+    if (!gameButton(b, city, queued)) link.click();
   }
   function levels(d) {
     lv.list = d.buildings && d.current && d.buildings.id === d.current && document.body.id === 'city' ? d.buildings.list : [];
@@ -359,18 +361,17 @@
       const num = el('span', 'n' + (work ? ' up' : b.top ? ' top' : ''), (b.known ? b.level : '?') + (work ? ' ▲' : ''));
       num.setAttribute('aria-label', b.name + ', ' + t('level') + ' ' + (b.known ? b.level : '?'));
       const tip = el('div', 't'), c = el('div'), note = (k, more) => c.appendChild(el('small', '', t(k) + (more || '')));
-      if (lv.say && lv.say.pos === b.pos) note(lv.say.key);
-      else if (work) note('upgrading', left > 0 ? ': ' + span(left) : '');
+      if (lv.say && lv.say.pos === b.pos) note(lv.say.key, lv.say.more);
       else if (b.top) note('max');
       else if (!b.known) note('noLevel');
-      else if (any) note('other');
       else {
-        const u = el('button', '', '▲ ' + t('upTo') + ' ' + (b.level + 1));
+        if (work) note('upgrading', left > 0 ? ': ' + span(left) : '');
+        const u = el('button', '', any ? '+ ' + t('queue') : '▲ ' + t('upTo') + ' ' + (b.level + 1));
         // without these the game would take the press as a click or a drag on the map
         ['pointerdown', 'mousedown', 'mouseup'].forEach((k) => u.addEventListener(k, (ev) => ev.stopPropagation()));
-        u.addEventListener('click', (ev) => { ev.stopPropagation(); if (ev.isTrusted) upgrade(b); });
+        u.addEventListener('click', (ev) => { ev.stopPropagation(); if (ev.isTrusted) upgrade(b, any); });
         c.appendChild(u);
-        if (b.busy) note('busy'); else if (b.can === false) note('poor');   // the game's button decides, this may be out of date
+        if (b.busy && !work) note('busy'); else if (b.can === false && !any) note('poor');   // the game's button decides, this may be out of date
       }
       tip.appendChild(c); e.append(num, tip);
       e.addEventListener('mouseenter', () => openTip(b.pos, 0));

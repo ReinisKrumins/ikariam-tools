@@ -3,7 +3,7 @@
 | Folder | What it is | Version |
 | --- | --- | --- |
 | `phone-view/` | Userscript that makes Ikariam fit an iPhone (Safari + the Userscripts app) | 1.7.1 |
-| `empire-panel/` | Brave/Chrome extension: all cities, wine time, building timers, goals, notes, and the hourly gain or loss under each amount in the game's resource bar, and each building's level in the city with an upgrade button on hover | 0.3.0 |
+| `empire-panel/` | Brave/Chrome extension: all cities, wine time, building timers, goals, notes, and the hourly gain or loss under each amount in the game's resource bar, and each building's level in the city with an upgrade button on hover | 0.3.1 |
 | `tools/save-window.js` | Console snippet that saves an open game window and the styling for testing | |
 | `tests/` | Browser tests on a stand-in game page | |
 
@@ -12,7 +12,7 @@
 - **Releasing a new Phone view:** raise the version in both places in the script (`@version` and `VERSION`), then merge to `main`. Use three numbers, such as `1.7.0`. Without a higher `@version`, nobody gets the notice or is offered the update.
 - **Empire Panel:** `brave://extensions` > Developer mode > Load unpacked > `empire-panel`. After a change press the reload arrow there, then reload the game.
 
-- **Upgrade button:** point at a building (or its level) in the city and click the green button. It opens the building and presses the game's own upgrade button once, only if that button is for the same building and city. It never repeats, waits or queues. Gameforge doesn't list approved scripts and its rules forbid bots and automation, so using it is at your own risk.
+- **Upgrade button:** point at a building (or its level) in the city and click the green button. It opens the building and presses the game's own upgrade button once, only if that button is for the same building and city. While something is already being built, the button says "Add to queue" and uses the game's own building queue, if your account has it. The extension has no queue of its own and never repeats a click. Gameforge doesn't list approved scripts and its rules forbid bots and automation, so using it is at your own risk.
 
 ## Tests
 ```
