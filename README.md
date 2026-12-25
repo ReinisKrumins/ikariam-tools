@@ -2,7 +2,7 @@
 
 | Folder | What it is | Version |
 | --- | --- | --- |
-| `phone-view/` | Userscript that makes Ikariam fit an iPhone (Safari + the Userscripts app) | 1.7.0 |
+| `phone-view/` | Userscript that makes Ikariam fit an iPhone (Safari + the Userscripts app) | 1.7.1 |
 | `tools/save-window.js` | Console snippet that saves an open game window and the styling for testing | |
 | `tests/` | Browser tests on a stand-in game page | |
 
