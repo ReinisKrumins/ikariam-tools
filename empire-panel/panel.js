@@ -10,17 +10,17 @@
       level: 'līmenis', upTo: 'Uzlabot uz', max: 'Augstākais līmenis', upgrading: 'Tiek uzlabota', queue: 'Pievienot rindai', poor: 'Spēle rāda, ka uzlabot vēl nevar', busy: 'Ēka ir aizņemta', noLevel: 'Spēle nerāda līmeni',
       opening: 'Atver ēku…', pressed: 'Spēles poga nospiesta', refused: 'Spēle to tagad neatļauj, skaties ēkas logā', unsure: 'Spēles pogu neatradu, nekas nav nospiests', strange: 'Spēles poga ir citāda, nekas nav nospiests', stopped: 'Apturēts, nekas nav nospiests',
       noCost: 'Cenu redzēšu, kad ēka būs atvērta', enoughIn: 'Pietiks pēc', cap: 'neietilpst noliktavā', none: 'netiek ražots', falls: 'krājumi samazinās', never: 'Pilsēta pati nesaražos', show: 'Ko rādīt', icon: 'Ja panelis ir izslēgts, iestatījumus atver ar paplašinājuma ikonu pārlūka rīkjoslā.',
-      sw: ['Panelis', 'Resursi panelī', 'Vīna laiks', 'Brīdinājums par vīnu', 'Būvniecības laiki', 'Mērķi', 'Piezīmes', 'Poga "Sūtīt uz šejieni"', 'Kopsumma', 'Izmaiņa stundā resursu joslā', 'Ēku līmeņi pilsētā', 'Uzlabošanas un rindas poga', 'Cik ilgi jāgaida trūkstošie resursi'] },
+      sw: ['Panelis', 'Resursi panelī', 'Vīna laiks', 'Brīdinājums par vīnu', 'Būvniecības laiki', 'Mērķi', 'Piezīmes', 'Poga "Sūtīt uz šejieni"', 'Kopsumma', 'Izmaiņa stundā resursu joslā', 'Ēku līmeņi pilsētā', 'Uzlabošanas un rindas poga', 'Cik ilgi jāgaida trūkstošie resursi', 'Gaidīšanas laiks arī ēkas logā'] },
     en: { title: 'My empire', visit: 'Open this city once to see its resources', wine: 'Wine', forever: 'enough', empty: 'run out!', build: 'Building', idle: 'Nothing being built', done: 'finished',
       ago: 'ago', now: 'now', goal: 'Goal', note: 'Note', notePh: 'For example: Palace level 4', missing: 'Missing', ready: 'You have enough!', transport: 'Send goods here', open: 'Open', edit: 'Goal and note',
       settings: 'Settings', lang: 'Language', color: 'Colour', warn: 'Warn about wine below (h)', full: 'full', order: 'City order', up: 'Move up', down: 'Move down', total: 'Total', reset: 'Put panel back', d: 'd', h: 'h', m: 'min', fold: 'Fold',
       level: 'level', upTo: 'Upgrade to', max: 'Highest level', upgrading: 'Being upgraded', queue: 'Add to queue', poor: 'The game says it cannot be upgraded yet', busy: 'The building is busy', noLevel: 'The game does not show the level',
       opening: 'Opening the building…', pressed: 'Pressed the game’s button', refused: 'The game does not allow it now, see the building’s window', unsure: 'Did not find the game’s button, nothing was pressed', strange: 'The game’s button is a different one, nothing was pressed', stopped: 'Stopped, nothing was pressed',
       noCost: 'I will know the cost once the building has been opened', enoughIn: 'Enough in', cap: 'more than the warehouse holds', none: 'not produced here', falls: 'stock is shrinking', never: 'This city can’t produce it all', show: 'What to show', icon: 'When the panel is off, open the settings with the extension’s icon in the browser toolbar.',
-      sw: ['The panel', 'Resources in the panel', 'Wine time', 'Wine warning', 'Building timers', 'Goals', 'Notes', '"Send goods here" button', 'Total', 'Hourly change in the resource bar', 'Building levels in the city', 'Upgrade and queue button', 'Waiting time for missing resources'] },
+      sw: ['The panel', 'Resources in the panel', 'Wine time', 'Wine warning', 'Building timers', 'Goals', 'Notes', '"Send goods here" button', 'Total', 'Hourly change in the resource bar', 'Building levels in the city', 'Upgrade and queue button', 'Waiting time for missing resources', 'Waiting time also in the building’s window'] },
   };
   const RES = [['wood', 'K', 'Koks', 'Wood'], ['wine', 'V', 'Vīns', 'Wine'], ['marble', 'M', 'Marmors', 'Marble'], ['glass', 'S', 'Stikls', 'Crystal'], ['sulfur', 'Sē', 'Sērs', 'Sulphur']];
-  const SWITCHES = ['panel', 'res', 'wine', 'warn', 'build', 'goals', 'notes', 'send', 'total', 'rates', 'levels', 'upgrade', 'wait'];   // same order as the texts in sw
+  const SWITCHES = ['panel', 'res', 'wine', 'warn', 'build', 'goals', 'notes', 'send', 'total', 'rates', 'levels', 'upgrade', 'wait', 'side'];   // same order as the texts in sw
   const COLORS = { bronze: '#7c4a1b', sea: '#1d5f7a', olive: '#5b6b24', wine: '#7a2440' };
 
   /* ---------- saved data: separate for each game world ---------- */
@@ -233,7 +233,7 @@
     SWITCHES.forEach((k, i) => {
       const l = el('label', 'tog'), x = el('input');
       x.type = 'checkbox'; x.checked = on(k); x.dataset.k = k;
-      x.onchange = () => { state.cfg.off = Object.assign({}, state.cfg.off, { [k]: !x.checked }); save(); rates(); drawLevels(); };
+      x.onchange = () => { state.cfg.off = Object.assign({}, state.cfg.off, { [k]: !x.checked }); save(); rates(); drawLevels(); drawSide(); };
       l.append(x, el('span', '', t('sw')[i])); l0.appendChild(l);
     });
     l0.appendChild(el('div', 'dim', t('icon')));
@@ -371,18 +371,49 @@
       if (fit.length === 1) b = fit[0];
     }
     if (!b || level < b.level) return;
+    const need = readNeed(ul);
+    if (!need) return;
+    const c = state.costs[current] || (state.costs[current] = {}), was = JSON.stringify(c[b.pos]), v = { level, need };
+    if (was !== JSON.stringify(v)) { c[b.pos] = v; save(); }
+  }
+  function readNeed(ul) {                                   // the costs listed in the window, null if they can't be read for sure
     const need = [0, 0, 0, 0, 0]; let found = false;
     for (const li of ul.children) {
       const i = ['wood', 'wine', 'marble', 'glass', 'sulfur'].findIndex((k) => li.classList.contains(k) || k === 'glass' && li.classList.contains('crystal'));
       if (i < 0) continue;
       const m = [li.title, li.textContent].map((x) => /(\d[\d.,\s]*)([a-z]?)/i.exec(x || '')).find(Boolean);
-      if (!m || m[2]) return;                               // no number, or a shortened one such as 12k
+      if (!m || m[2]) return null;                               // no number, or a shortened one such as 12k
       need[i] = +m[1].replace(/\D/g, ''); found = true;
     }
-    if (!found) return;
-    const c = state.costs[current] || (state.costs[current] = {}), was = JSON.stringify(c[b.pos]), v = { level, need };
-    if (was !== JSON.stringify(v)) { c[b.pos] = v; save(); }
+    return found ? need : null;
   }
+  function waitRows(box, ws) {
+    ws.forEach((w) => { const s = box.appendChild(el('small', 'w')); s.append(el('span', '', t('missing') + ': ' + n(w.miss) + ' ' + resName(w.i).toLowerCase()), el('span', '', waitText(w))); });
+    if (ws.length > 1) box.appendChild(el('small', '', waitAll(ws)));
+  }
+  // The same lines under the costs in the left column of an open building window.
+  const sideSheet = new CSSStyleSheet();
+  sideSheet.replaceSync(`
+    :host { all: initial; }
+    small { display: block; font: 11px/15px Arial, Helvetica, sans-serif; color: #43260b; text-align: left; }
+    small.w { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; } small.w span + span { margin-left: auto; font-weight: bold; }
+  `);
+  const side = { host: null, key: '' };
+  function drawSide() {
+    const box = document.getElementById('buildingUpgrade'), ul = box && box.querySelector('ul.resources');
+    // an open window of another city: these are not its resources
+    const other = box && [...box.querySelectorAll('a[href*="cityId="]')].some((a) => (/[?&]cityId=(\d+)/.exec(a.getAttribute('href')) || [])[1] !== current);
+    const ws = loaded && on('side') && ul && current && fresh && !other && waits(current, readNeed(ul)) || [];
+    if (!ws.length) { if (side.host) side.host.remove(); side.key = ''; return; }
+    if (!side.host) { side.host = document.createElement('div'); side.host.id = 'empire-panel-side'; side.host.style.cssText = 'display:block;clear:both;box-sizing:border-box;padding:2px 10px 6px';   // inline, or the game's own reset wins
+      side.host.attachShadow({ mode: 'open' }).adoptedStyleSheets = [sideSheet]; }
+    if (box.nextSibling !== side.host) box.after(side.host);
+    const key = JSON.stringify([lang(), ws.map((w) => [w.i, w.miss, waitText(w)])]);
+    if (key === side.key) return;
+    side.key = key;
+    side.host.shadowRoot.replaceChildren(); waitRows(side.host.shadowRoot, ws);
+  }
+  setInterval(drawSide, 400);                               // the game swaps the window's content without telling
   function costOf(b) {
     const c = (state.costs[current] || {})[b.pos];
     return c && c.level >= b.level + (inWork(b) ? 1 : 0) ? c.need : null;
@@ -449,8 +480,7 @@
         if (b.busy && !work) note('busy'); else if (b.can === false && !any && !ws.length) note('poor');   // the game's button decides, this may be out of date
       }
       if (!b.top && b.known) {
-        ws.forEach((w) => { const s = c.appendChild(el('small', 'w')); s.append(el('span', '', t('missing') + ': ' + n(w.miss) + ' ' + resName(w.i).toLowerCase()), el('span', '', waitText(w))); });
-        if (ws.length > 1) c.appendChild(el('small', '', waitAll(ws)));
+        waitRows(c, ws);
         if (on('wait') && !need && b.can !== true) c.appendChild(el('small', '', t('noCost')));
       }
       e.append(num); if (c.childNodes.length) { tip.appendChild(c); e.append(tip); }

@@ -79,6 +79,23 @@ async def part(which):                                         # each part has i
       await fresh(); await press(0); await pg.mouse.click(600,700); await pg.wait_for_timeout(1500); assert await P()==[]; assert 'Stopped' in await tip(0).inner_text()
       await fresh(); await pg.evaluate("document.querySelector('#empire-panel-levels').shadowRoot.querySelector('button').click()"); await pg.wait_for_timeout(1200); assert await P()==[],'a click by a script counted'
       await pg.evaluate("ikariam.model.relatedCityData.selectedCity='city_9';cur=9"); await pg.wait_for_timeout(2000); assert await lev.count()==0
+    if which=='window':
+      # the same lines under the costs in the window's left column; they follow the window, the city and the switch
+      sd=pg.locator('#empire-panel-side'); txt="document.querySelector('#empire-panel-side')?.shadowRoot.textContent||''"
+      await fresh(); await pg.wait_for_timeout(1700); assert await sd.count()==0
+      box="JSON.stringify([...document.querySelectorAll('#buildingUpgrade, #buildingUpgrade *')].map(e=>e.getBoundingClientRect()))"
+      await pg.evaluate("side(3,7,{off:1,res:COST})"); before=await pg.evaluate(box); await pg.wait_for_timeout(900); x=await pg.evaluate(txt); print(x)
+      assert before==await pg.evaluate(box),'the column moved'
+      for w in ('Missing: 2,000 wood2h 0min','wine'+'stock is shrinking','Missing: 100 marble2h 0min','crystalmore than the warehouse holds','This city can’t produce it all'): assert w in x,(w,x)
+      a=await pg.locator('#buildingUpgrade').bounding_box(); b=await sd.bounding_box(); assert b['y']>=a['y']+a['height']-1 and b['width']<=a['width']+1,(a,b)
+      await hover(3); await pg.wait_for_timeout(1700); await pg.screenshot(path=str(OUT/'window.png')); assert (await tip(3).inner_text()).split('\n')[1:][0]=='Missing: 2,000 wood'
+      await pg.evaluate("side(4,12,{res:'<ul class=resources><li class=marble>1,450</li></ul>'})"); await pg.wait_for_timeout(700); x=await pg.evaluate(txt); assert x=='Missing: 50 marble1h 0min',x
+      await pg.evaluate("side(4,12,{res:'<ul class=resources><li class=marble>50</li></ul>'})"); await pg.wait_for_timeout(700); assert await sd.count()==0
+      await pg.evaluate("side(3,7,{city:9,res:COST})"); await pg.wait_for_timeout(700); assert await sd.count()==0,'another city'
+      await pg.evaluate("side(3,7,{res:COST})"); await pg.wait_for_timeout(700); assert await sd.count()==1
+      pan=pg.locator('#empire-panel-host #p'); await pan.locator('header button').nth(0).click(); await pan.locator('input[data-k="side"]').uncheck(); assert await sd.count()==0
+      await pan.locator('input[data-k="wait"]').uncheck(); await pan.locator('input[data-k="side"]').check(); assert await sd.count()==1
+      await pg.evaluate("document.getElementById('sidebarWidget').innerHTML=''"); await pg.wait_for_timeout(700); assert await sd.count()==0
     if which=='times and switches':
       # the cost is learnt from the open window, then the hover shows how long each missing resource takes
       await fresh('off'); await hover(3); assert 'I will know the cost' in await tip(3).inner_text()
@@ -93,7 +110,7 @@ async def part(which):                                         # each part has i
       await pg.evaluate("side(0,8,{res:COST.replace('Koks: 5,000','')})"); await pg.wait_for_timeout(1700); await hover(0); assert 'Missing' not in await tip(0).inner_text()
       # switches: each one works at once, is remembered, and the toolbar icon brings the settings back when the panel is off
       pan=pg.locator('#empire-panel-host #p'); gear=pan.locator('header button').nth(0); sw=lambda k:pan.locator(f'input[data-k="{k}"]')
-      await gear.click(); assert await pan.locator('.tog input:checked').count()==13; await pg.screenshot(path=str(OUT/'settings.png'))
+      await gear.click(); assert await pan.locator('.tog input:checked').count()==14; await pg.screenshot(path=str(OUT/'settings.png'))
       await sw('upgrade').uncheck(); await hover(4); assert await lev.locator('button').count()==0 and 'Enough in' in await tip(4).inner_text()
       await sw('wait').uncheck(); assert await lev.locator('small.w').count()==0
       await sw('levels').uncheck(); assert await lev.count()==0
@@ -106,5 +123,5 @@ async def part(which):                                         # each part has i
       await w.evaluate(tab+"chrome.action.onClicked.dispatch(t)})()"); await pg.wait_for_timeout(400); assert await sw('panel').is_visible() and not await sw('panel').is_checked()
       await sw('panel').check(); await gear.click(); assert await pan.is_visible()
     print(which,'errors',errs); assert not errs; await c.close()
-async def main(): await asyncio.gather(*map(part,('basics','queue','refused 1','refused 2','times and switches'))); print('OK')
+async def main(): await asyncio.gather(*map(part,('basics','queue','refused 1','refused 2','window','times and switches'))); print('OK')
 asyncio.run(main())
