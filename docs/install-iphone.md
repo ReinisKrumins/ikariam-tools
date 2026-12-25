@@ -50,12 +50,21 @@ Log in at [lobby.ikariam.gameforge.com](https://lobby.ikariam.gameforge.com/) in
 
 This gives you an icon that opens Ikariam with one tap.
 
-1. Open [lobby.ikariam.gameforge.com](https://lobby.ikariam.gameforge.com/) in Safari. Save this page and not your city, because a saved game page may stop working when you are logged out.
-2. Tap **•••**, then **Share**. In some Safari layouts and on older iOS, the Share button is directly in the toolbar.
-3. Scroll down and tap **Add to Home Screen**.
-4. Switch **Open as Web App** off, name it Ikariam and tap **Add**. Older iOS versions may not show the switch; then just tap **Add**.
+**1.** Open [lobby.ikariam.gameforge.com](https://lobby.ikariam.gameforge.com/) in Safari. Save this page and not your city, because a saved game page may stop working when you are logged out. Tap **•••**, then **Share**. In some Safari layouts and on older iOS, the Share button is directly in the toolbar.
 
-<img src="images/iphone-6-home-screen.png" width="400" alt="Illustration: Share, Add to Home Screen, and Open as Web App switched off">
+<img src="images/iphone-6a-share.png" width="340" alt="Illustration: the lobby page in Safari with the three dots and Share marked">
+
+**2.** Scroll down the list and tap **Add to Home Screen**.
+
+<img src="images/iphone-6b-add-to-home-screen.png" width="340" alt="Illustration: the share list with Add to Home Screen marked">
+
+**3.** Switch **Open as Web App** off, name it Ikariam and tap **Add**. Older iOS versions may not show the switch; then just tap **Add**.
+
+<img src="images/iphone-6c-web-app-off.png" width="340" alt="Illustration: Open as Web App switched off, and the Add button">
+
+**4.** Tap the new icon on your Home Screen and log in.
+
+<img src="images/iphone-6d-icon.png" width="340" alt="Illustration: the Ikariam icon on the Home Screen">
 
 **Open as Web App must be off.** A web app opens outside normal Safari, where Userscripts doesn't run, so you would get the game without Phone View.
 
