@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Empire Panel for Ikariam",
-  "version": "0.1.0",
-  "description": "Your cities in one panel: resources, wine time, building timers, goals and notes. Shows information only, never plays for you.",
+  "version": "0.3.0",
+  "description": "Your cities in one panel, hourly change and building levels. Upgrades a building only when you click, never plays for you.",
   "permissions": ["storage"],
   "icons": { "48": "icon48.png", "128": "icon128.png" },
   "content_scripts": [
