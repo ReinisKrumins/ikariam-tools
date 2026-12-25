@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.6.1
-// @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you.
+// @version      1.7.0
+// @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
 // @updateURL    https://raw.githubusercontent.com/ReinisKrumins/ikariam-tools/main/phone-view/ikariam-phone-view.user.js
@@ -14,13 +14,15 @@
 
 (function () {
   'use strict';
-  // Only rearranges what the game already shows. It makes no requests of its own,
+  // Only rearranges what the game already shows. It sends the game no requests of its own,
   // has no timers that act in the game, and every action comes from your tap.
+  // Its one request goes to GitHub, at most once a day per game world: it reads this file's
+  // newest version number (see "new version?" below) and never installs anything itself.
 
   if (window.top !== window.self) return;
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.6.1';
+  const VERSION = '1.7.0';
   const rank = VERSION.split('.').reduce((n, x) => n * 1000 + +x, 0);
   let html, oldRunning;
   function early() {
@@ -70,6 +72,7 @@
     cityMenu: 'Pilsētas izvēlne', gameMenu: 'Spēles izvēlne', view: 'Skats', desktop: 'Pārslēgt uz datora skatu', phone: 'Telefona skats',
     diag: 'Kopēt diagnostiku', copied: 'Nokopēts', close: 'Aizvērt', prev: 'Iepriekšējā pilsēta', next: 'Nākamā pilsēta',
     size: 'Teksta izmērs', none: 'Šeit nekā nav',
+    newer: 'Pieejama jauna Phone View versija', how: 'Kā atjaunināt',
   } : {
     city: 'City', island: 'Island', world: 'World', advisors: 'Advisors', more: 'More',
     buildings: 'Buildings', cities: 'My cities', trade: 'Cities and trade', military: 'Military',
@@ -77,6 +80,7 @@
     cityMenu: 'City menu', gameMenu: 'Game menu', view: 'View', desktop: 'Switch to desktop view', phone: 'Phone view',
     diag: 'Copy diagnostics', copied: 'Copied', close: 'Close', prev: 'Previous city', next: 'Next city',
     size: 'Text size', none: 'Nothing here',
+    newer: 'New Phone View version', how: 'How to update',
   };
 
   /* ---------- small helpers ---------- */
@@ -238,6 +242,10 @@ html.ipv-win #ipv-aa { display:block; }
 #ipv-sheet .item small { font-size:13px; font-weight:600; color:#a3261b; }
 #ipv-sheet .item.on { background:#efd39a; }
 #ipv-sheet p { margin:0; padding:18px 16px; }
+#ipv-new { position:fixed; left:calc(var(--ipv-l,0px) + 8px); right:calc(env(safe-area-inset-right,0px) + 8px); bottom:calc(var(--ipv-bot,58px) + 50px); z-index:2147482400; max-width:440px; margin:0 auto; display:flex; align-items:center; background:#fdf7dd; color:#4a2a0c; border:1px solid #b98947; border-radius:10px; box-shadow:0 2px 14px rgba(60,30,0,.45); font-size:15px; line-height:1.3; }
+#ipv-new span { flex:1; min-width:0; padding:8px 4px 8px 14px; }
+#ipv-new a { padding:14px 10px; color:#1d5f8a; font-weight:700; }
+#ipv-new button { width:46px; height:48px; display:flex; align-items:center; justify-content:center; flex:none; }
 
 /* phone held sideways: one line on top, buttons down the left side, drawer on the right */
 html.ipv-land #ipv-top { display:flex; align-items:center; height:38px; padding:0 env(safe-area-inset-right,0) 0 env(safe-area-inset-left,0); overflow:hidden; }
@@ -470,6 +478,7 @@ html.ipv-land #ipv-sheet .item { min-height:44px; }
     b.appendChild(mk('h4', '', T.view));
     item(b, T.desktop, () => { store.set('off', '1'); location.reload(); });
     item(b, T.diag, diagnostics);
+    if (newer()) item(b, T.how, () => window.open(GUIDE, '_blank', 'noopener,noreferrer'), newer());
     b.appendChild(mk('p', '', 'Ikariam Phone View ' + VERSION));
   }
 
@@ -843,6 +852,45 @@ html.ipv-land #ipv-sheet .item { min-height:44px; }
     };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
   }
+
+  /* ---------- new version? ---------- */
+  // Reads the version number of the published script and shows a notice. Nothing is downloaded to run,
+  // and no game or player data is sent. If the page or the network blocks it, nothing happens.
+  const REPO = 'ReinisKrumins/ikariam-tools';
+  const LATEST = 'https://raw.githubusercontent.com/' + REPO + '/main/phone-view/ikariam-phone-view.user.js';
+  const GUIDE = 'https://github.com/' + REPO + '/blob/main/docs/install-iphone.md#update-to-a-new-version';
+  const DAY = 864e5;
+  // the newest version seen, if it is newer than this one
+  function newer() {
+    const v = store.get('latest', '');
+    if (!/^\d+\.\d+\.\d+$/.test(v)) return '';
+    const a = v.split('.'), b = VERSION.split('.'), i = a.findIndex((x, n) => +x !== +b[n]);
+    return i >= 0 && +a[i] > +b[i] ? v : '';
+  }
+  function notice() {
+    const v = newer(), old = $('#ipv-new');
+    if (old) old.remove();
+    if (!v || store.get('skip', '') === v) return;
+    const n = mk('div', 'ipv-ui'); n.id = 'ipv-new';
+    n.setAttribute('role', 'status');
+    const a = mk('a', '', T.how);
+    a.href = GUIDE; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    n.append(mk('span', '', T.newer + ': ' + v), a, iconBtn('ipv-newx', 'close', T.close, () => { store.set('skip', v); n.remove(); }));
+    document.body.appendChild(n);
+  }
+  async function lookup() {
+    const now = Date.now();
+    if (document.hidden || Math.abs(now - store.get('checked', 0)) < DAY) return;
+    store.set('checked', now);                       // before asking, so a failure also waits a day
+    if (+store.get('checked', 0) !== now) return;    // nothing can be saved here: it would ask on every page
+    try {
+      const r = await fetch(LATEST, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+      const m = r.ok && /^\/\/ @version\s+(\d+\.\d+\.\d+)\s*$/m.exec(await r.text());
+      if (m) { store.set('latest', m[1]); notice(); }
+    } catch (e) { /* offline or blocked */ }
+  }
+  document.addEventListener('visibilitychange', lookup);
+  notice(); lookup();
 
   /* ---------- keep up with the game ---------- */
   let q = 0;
