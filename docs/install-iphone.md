@@ -122,13 +122,17 @@ Paste it into the **URL** field, then type `x-safari-` in front, so that it star
 
 ## Update to a new version
 
-Updates don't install by themselves, and Userscripts doesn't tell you about them. To check for one:
+When there is a new version, Phone View shows a small notice above the bottom buttons. Tap **How to update** to come to this page, or the cross to hide the notice until the next version. **More** also shows **How to update** while a newer version is out.
+
+Updates don't install by themselves. To update, or to check without waiting for the notice:
 
 1. Tap the page button in Safari, then **Userscripts**.
 2. Tap the cloud button at the top, then **Check Updates**.
 3. If Phone View is listed, tap **Update**, then reload the game.
 
-The version is at the bottom of **More**. If it is 1.6.0 or older, update once by opening the link from step 4 and tapping **Tap to re-install**. After that, the steps above work.
+The version is at the bottom of **More**. If it is 1.6.0 or older, update once by opening the link from step 4 and tapping **Tap to re-install**. After that, the steps above work. The notice comes with version 1.7.0, so on older versions you have to check by yourself once.
+
+To find out about new versions, Phone View reads its own page on GitHub at most once a day for each game world you play. It sends nothing about you or your cities. As with any web request, GitHub can see your internet address and which game server's page it came from. If GitHub can't be reached, nothing is shown.
 
 ## If it doesn't work
 
