@@ -138,7 +138,7 @@ To find out about new versions, Phone View reads its own page on GitHub at most 
 
 | Problem | What to do |
 | --- | --- |
-| The game looks the same as before | Reload the page. Then check step 3, especially **Other Websites**. |
+| The game looks the same as before | Reload the page. If that doesn't help, open the Userscripts window on the game page: tapping **Ikariam Phone View** there switches it on or off, so it's easy to switch off by accident. Switch it on and reload the game. Then check step 3, especially **Other Websites**. |
 | Userscripts is not in the menu | **Allow Extension** is off (step 3), or you are in a private tab. |
 | It works in Safari but not from the Home Screen icon | If the icon was made with Safari's **Add to Home Screen**, delete it and make one with the Shortcuts app (step 6). If the game opens in another browser, check that the address in the shortcut starts with `x-safari-`. |
 | No "Tap to install" | Check that the code page is open in Safari, then tap the round arrow in the Userscripts window. |
