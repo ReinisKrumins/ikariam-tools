@@ -8,7 +8,7 @@
 | `tests/` | Browser tests on a stand-in game page | |
 
 ## Install
-- **Phone view:** save `ikariam-phone-view.user.js` in the Userscripts folder on the iPhone, replace the old file, reload. The version is shown at the bottom of Vairāk.
+- **Phone view:** follow the [iPhone guide with pictures](docs/install-iphone.md). To update, open the install link in it again. The version is shown at the bottom of More (Vairāk).
 - **Empire Panel:** `brave://extensions` > Developer mode > Load unpacked > `empire-panel`. After a change press the reload arrow there, then reload the game.
 
 ## Tests
