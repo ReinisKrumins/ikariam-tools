@@ -5,6 +5,11 @@
   const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
   const KEYS = ['resource', '1', '2', '3', '4'];              // wood, wine, marble, crystal, sulphur
   let lastId = null;
+  // The game's own tooltip on the wine amount shows what the tavern uses per hour. Prefer that number, so ours is the same.
+  function wineUse(m) {
+    const e = document.getElementById('js_GlobalMenu_WineConsumption'), x = e ? e.textContent.trim() : '';
+    return /^\d[\d.,\s]*$/.test(x) ? num(x.replace(/\D/g, '')) : num(m.wineSpendings);
+  }
 
   function read() {
     const ik = window.ikariam, m = ik && ik.model, rel = m && m.relatedCityData;
@@ -22,7 +27,7 @@
         out.city = {
           res: KEYS.map((k) => num(cur[k])), max: KEYS.map((k) => num(max && max[k])),
           wood: num(m.resourceProduction) * 3600, good: num(m.tradegoodProduction) * 3600,   // the game counts per second
-          goodType: num(m.producedTradegood), wineUse: num(m.wineSpendings),                 // per hour
+          goodType: num(m.producedTradegood), wineUse: wineUse(m),                            // per hour
         };
       }
       lastId = out.current;

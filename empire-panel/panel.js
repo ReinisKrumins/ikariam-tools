@@ -6,10 +6,10 @@
   const TXT = {
     lv: { title: 'Mana impērija', visit: 'Atver šo pilsētu, lai redzētu resursus', wine: 'Vīns', forever: 'pietiek', empty: 'beidzies!', build: 'Būvē', idle: 'Nekas netiek būvēts', done: 'pabeigts',
       ago: 'pirms', now: 'tagad', goal: 'Mērķis', note: 'Piezīme', notePh: 'Piemēram: Pils 4. līmenis', missing: 'Trūkst', ready: 'Resursu pietiek!', transport: 'Sūtīt uz šejieni', open: 'Atvērt', edit: 'Mērķis un piezīme',
-      settings: 'Iestatījumi', lang: 'Valoda', color: 'Krāsa', warn: 'Brīdināt par vīnu, ja paliek mazāk par (h)', order: 'Pilsētu secība', up: 'Uz augšu', down: 'Uz leju', total: 'Kopā', reset: 'Paneli atpakaļ vietā', d: 'd', h: 'h', m: 'min', fold: 'Sakļaut' },
+      settings: 'Iestatījumi', lang: 'Valoda', color: 'Krāsa', warn: 'Brīdināt par vīnu, ja paliek mazāk par (h)', full: 'pilns', order: 'Pilsētu secība', up: 'Uz augšu', down: 'Uz leju', total: 'Kopā', reset: 'Paneli atpakaļ vietā', d: 'd', h: 'h', m: 'min', fold: 'Sakļaut' },
     en: { title: 'My empire', visit: 'Open this city once to see its resources', wine: 'Wine', forever: 'enough', empty: 'run out!', build: 'Building', idle: 'Nothing being built', done: 'finished',
       ago: 'ago', now: 'now', goal: 'Goal', note: 'Note', notePh: 'For example: Palace level 4', missing: 'Missing', ready: 'You have enough!', transport: 'Send goods here', open: 'Open', edit: 'Goal and note',
-      settings: 'Settings', lang: 'Language', color: 'Colour', warn: 'Warn about wine below (h)', order: 'City order', up: 'Move up', down: 'Move down', total: 'Total', reset: 'Put panel back', d: 'd', h: 'h', m: 'min', fold: 'Fold' },
+      settings: 'Settings', lang: 'Language', color: 'Colour', warn: 'Warn about wine below (h)', full: 'full', order: 'City order', up: 'Move up', down: 'Move down', total: 'Total', reset: 'Put panel back', d: 'd', h: 'h', m: 'min', fold: 'Fold' },
   };
   const RES = [['wood', 'K', 'Koks', 'Wood'], ['wine', 'V', 'Vīns', 'Wine'], ['marble', 'M', 'Marmors', 'Marble'], ['glass', 'S', 'Stikls', 'Crystal'], ['sulfur', 'Sē', 'Sērs', 'Sulphur']];
   const COLORS = { bronze: '#7c4a1b', sea: '#1d5f7a', olive: '#5b6b24', wine: '#7a2440' };
@@ -245,6 +245,30 @@
     addEventListener('pointermove', move, true); addEventListener('pointerup', up, true);
   }
 
+  /* ---------- hourly change under each amount in the game's own resource bar ---------- */
+  const AMOUNTS = ['wood', 'wine', 'marble', 'crystal', 'sulfur'].map((k) => 'js_GlobalMenu_' + k);
+  function rates(fresh) {                                   // fresh: the numbers belong to the city that is open now
+    const d = fresh && current ? now(current) : null;
+    AMOUNTS.forEach((id, i) => {
+      const amount = document.getElementById(id), box = amount && amount.closest('li');
+      if (!box) return;
+      let tag = box.querySelector('.empire-panel-rate');
+      const v = d ? Math.round(d.perHour[i]) : 0, full = v > 0 && d.max[i] > 0 && d.res[i] >= d.max[i];   // a full warehouse gains nothing
+      const text = !v ? '' : full ? t('full') : (v > 0 ? '+' : '−') + n(Math.abs(v));
+      if (!tag) {
+        if (!text) return;
+        tag = el('span', 'empire-panel-rate');
+        // takes no room and no clicks, so the bar, its tooltips and its buttons stay as they were
+        tag.style.cssText = 'position:absolute;pointer-events:none;white-space:nowrap;font:bold 11px/12px Arial,Helvetica,sans-serif';
+        box.prepend(tag);
+      }
+      if (tag.textContent !== text) tag.textContent = text;
+      tag.style.color = full ? '#7b5c36' : v > 0 ? '#3a6b12' : '#b0201a';
+      const a = amount.getBoundingClientRect(), b = box.getBoundingClientRect();
+      tag.style.left = Math.round(a.left - b.left) + 'px'; tag.style.top = Math.round(a.bottom - b.top) + 'px';
+    });
+  }
+
   /* ---------- data from page.js ---------- */
   addEventListener('message', (e) => {
     if (e.source !== window || e.origin !== location.origin || !e.data || e.data.source !== 'empire-panel') return;
@@ -255,6 +279,7 @@
     if (d.city && d.current) state.snap[d.current] = Object.assign({ t: Date.now() }, d.city);
     if (d.buildings) state.build[d.buildings.id] = d.buildings.list;
     save();
+    rates(!!d.city);
     if (before !== JSON.stringify([current, state.cities]) || !drawnCity) { drawnCity = !!d.city; draw(); }
   });
   let drawnCity = false;
