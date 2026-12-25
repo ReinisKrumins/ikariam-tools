@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.7.0
+// @version      1.7.1
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -22,7 +22,7 @@
   if (window.top !== window.self) return;
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.7.0';
+  const VERSION = '1.7.1';
   const rank = VERSION.split('.').reduce((n, x) => n * 1000 + +x, 0);
   let html, oldRunning;
   function early() {
@@ -825,7 +825,7 @@ html.ipv-land #ipv-sheet .item { min-height:44px; }
   /* ---------- report for fixing layout problems: names and sizes only, no texts ---------- */
   function diagnostics() {
     const out = ['Ikariam Phone View ' + VERSION, 'view=' + document.body.id, 'screen=' + innerWidth + 'x' + innerHeight, 'classes=' + root.className,
-      'cam=' + [cam.s, cam.x, cam.y].map((n) => n.toFixed(2)).join(','), 'cities=' + cities().length, 'box=' + JSON.stringify(cam.box),
+      'cam=' + [cam.s, cam.x, cam.y].map((n) => n.toFixed(2)).join(','), 'cities=' + cities().length, 'latest=' + (store.get('latest', '') || 'unknown'), 'box=' + JSON.stringify(cam.box),
       'missing=' + ['header', 'js_cityLink', 'js_islandLink', 'js_worldMapLink', 'js_citySelectContainer', 'js_viewCityMenu', 'GF_toolbar', 'scrollcover', 'worldmap', 'sidebar', 'js_GlobalMenu_wood', 'js_GlobalMenu_cities'].filter((i) => !document.getElementById(i)).join(' ')];
     const walk = (e, d) => {
       for (const c of e.children) {
