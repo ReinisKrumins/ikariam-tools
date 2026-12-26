@@ -1,6 +1,7 @@
 {
   "name": "ikariam-tools",
   "private": true,
+  "license": "MIT",
   "description": "Formatting and code checks for Phone View. The script itself needs none of this.",
   "scripts": {
     "format": "prettier --write .",

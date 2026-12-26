@@ -55,3 +55,7 @@ python tests/test_window_fit.py
 3. Merge to `main`.
 
 From 1.7.0, Phone View looks on GitHub once a day and shows a notice when `main` has a higher `@version`. People then update by hand in the Userscripts app. Without a higher number nobody gets the notice or is offered the update.
+
+## Licence
+
+[MIT](LICENSE). It doesn't cover other people's work shown in the guide's pictures, such as Apple's screens and the Userscripts app.
