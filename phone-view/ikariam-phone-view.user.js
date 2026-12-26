@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.7.1
+// @version      1.7.2
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -22,7 +22,7 @@
   if (window.top !== window.self) return;
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.7.1';
+  const VERSION = '1.7.2';
   const rank = VERSION.split('.').reduce((n, x) => n * 1000 + +x, 0);
   let html, oldRunning;
   function early() {
@@ -160,7 +160,7 @@ html.ipv .mainContent .contentBox01h:not(.ipv-whole) { background:none !importan
 html.ipv .mainContent .contentBox01h:not(.ipv-whole) > .header { background:#efd3a0 !important; height:auto !important; min-height:0 !important; margin:0 !important; padding:7px 8px !important; line-height:18px !important; }
 html.ipv .mainContent .contentBox01h:not(.ipv-whole) > .content { background:none !important; padding:4px 6px !important; }
 html.ipv .mainContent .contentBox01h:not(.ipv-whole) > .footer { display:none !important; }
-html.ipv .mainContent .buildingDescription { height:auto !important; }
+html.ipv .mainContent .buildingDescription { height:auto !important; display:flow-root !important; }   /* the frame goes around its floating lists too */
 /* The building picture on a window's corner: the game draws it as .templateView::before (40px building)
    and ::after (50px frame), 145px below the window's own origin. Both go into the title bar. */
 html.ipv #container .templateView::before, html.ipv #container .templateView::after { position:fixed !important; right:auto !important; bottom:auto !important; margin:0 !important; transform:scale(.64) !important; transform-origin:0 0 !important; pointer-events:none !important; }
@@ -524,13 +524,29 @@ html.ipv-land #ipv-sheet .item { min-height:44px; }
       put(h, 'transform-origin', '0 0'); put(h, 'transform', 'scale(' + f.toFixed(4) + ')');
       put(h, 'margin-right', -Math.ceil(w * (1 - f)) + 'px'); put(h, 'margin-bottom', -Math.floor(tall * (1 - f)) + 'px');
     };
+    const innerRight = (e) => {
+      const cs = getComputedStyle(e);
+      return e.getBoundingClientRect().right - (parseFloat(cs.paddingRight) + parseFloat(cs.borderRightWidth)) / k;
+    };
+    // Pictures in the cells (units, ships) can keep a table too wide even with narrow cells: its last
+    // columns would be cut off, so the whole table is made smaller. Much too wide ones scroll instead.
+    const shrinkTable = (t, edge) => {
+      const r = t.getBoundingClientRect(), f = (edge - r.left) / r.width;
+      if (!(f > 0.4 && f < 0.998)) return;
+      const w = t.offsetWidth, h = t.offsetHeight;
+      rows.add(t);
+      put(t, 'max-width', 'none'); put(t, 'width', w + 'px');
+      put(t, 'transform-origin', '0 0'); put(t, 'transform', 'scale(' + f.toFixed(4) + ')');
+      put(t, 'margin-right', -Math.ceil(w * (1 - f)) + 'px'); put(t, 'margin-bottom', -Math.floor(h * (1 - f)) + 'px');
+    };
     const walk = (p) => {
       for (const c of p.children) {
         if (/^(SCRIPT|STYLE|OPTION|SVG)$/i.test(c.tagName) ) continue;
         if (rows.has(c)) continue;
         const r = c.getBoundingClientRect();
         if (/slider/i.test(c.id + ' ' + c.getAttribute('class'))) { if (r.width && r.right > limit + 1.5) shrinkRow(c); continue; }
-        if (r.width && r.right > limit + 1.5) {
+        const edge = c.tagName === 'TABLE' ? Math.min(limit, innerRight(p)) : limit;
+        if (r.width && r.right > edge + 1.5) {
           const cs = getComputedStyle(c), tag = c.tagName;
           if (tag === 'TABLE') {
             put(c, 'width', '100%'); put(c, 'min-width', '0'); put(c, 'max-width', '100%'); put(c, 'table-layout', 'auto'); put(c, 'margin-left', '0'); put(c, 'margin-right', '0');
@@ -538,6 +554,7 @@ html.ipv-land #ipv-sheet .item { min-height:44px; }
               put(d, 'width', 'auto'); put(d, 'min-width', '0');
               if (d.tagName !== 'COL') { put(d, 'white-space', 'normal'); put(d, 'padding-left', '3px'); put(d, 'padding-right', '3px'); }
             });
+            shrinkTable(c, edge);
           } else if (/^(TR|TBODY|THEAD|TFOOT|TD|TH|COL|COLGROUP|CAPTION)$/.test(tag)) {
             // follows its table
           } else if (cs.position === 'absolute' || cs.position === 'fixed') {
