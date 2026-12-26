@@ -1,0 +1,16 @@
+{
+  "name": "ikariam-tools",
+  "private": true,
+  "description": "Formatting and code checks for Phone View. The script itself needs none of this.",
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "eslint .",
+    "check": "prettier --check . && eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "prettier": "3.10.3"
+  }
+}

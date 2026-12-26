@@ -1,21 +1,57 @@
 # Ikariam tools
 
-| Folder | What it is | Version |
-| --- | --- | --- |
-| `phone-view/` | Userscript that makes Ikariam fit an iPhone (Safari + the Userscripts app) | 1.7.2 |
-| `tools/save-window.js` | Console snippet that saves an open game window and the styling for testing | |
-| `tests/` | Browser tests on a stand-in game page | |
+**Phone View** is a userscript that makes the browser game Ikariam fit an iPhone. It runs in Safari through the free Userscripts app: bars that fit the screen, a map you drag and pinch, and game windows as wide as the phone. It only changes the layout and never plays for you.
 
-## Install
-- **Phone view:** follow the [iPhone guide with pictures](docs/install-iphone.md). From 1.7.0 it looks on GitHub once a day and shows a notice when there is a newer version; people then update by hand in the Userscripts app. The version is shown at the bottom of More (Vairāk).
-- **Releasing a new Phone view:** raise the version in both places in the script (`@version` and `VERSION`), then merge to `main`. Use three numbers, such as `1.7.0`. Without a higher `@version`, nobody gets the notice or is offered the update.
+<img src="docs/images/iphone-5-result.png" width="640" alt="Phone View on a sample page: the city view, and the More menu with the version at the bottom">
 
-## Tests
+**[Install it on an iPhone](docs/install-iphone.md)**, step by step with pictures. The same page explains how to update and what to do when something doesn't work.
+
+This is a fan project. It isn't made or approved by Gameforge.
+
+## What is in this repository
+
+| Path | What it is |
+| --- | --- |
+| `phone-view/ikariam-phone-view.user.js` | Phone View itself. Phones install and update from this file on `main` |
+| `docs/` | The iPhone guide and its pictures |
+| `tests/` | Browser tests on stand-in game pages |
+| `tools/save-window.js` | Console snippet that saves an open game window and the game's styling for testing |
+| `CHANGELOG.md` | What changed in each version |
+| `STYLE.md` | How the code is written |
+
+## Work on it
+
+You need Node 22 or later and Python 3.11 or later.
+
 ```
-pip install playwright
+npm install
+pip install playwright ruff
 playwright install chromium
+```
+
+Before each pull request, lay out and check the code:
+
+```
+npm run format
+npm run lint
+ruff format tests
+ruff check tests
+```
+
+Then run the tests. They save screenshots in `tests/out`:
+
+```
 python tests/test_phone_view.py
 python tests/test_phone_view_update.py
 python tests/test_window_fit.py
 ```
-`test_phone_view_update.py` and `test_window_fit.py` need no fixtures. They print results and save screenshots in `tests/out`. `tests/fixtures` holds the game's own styling and a saved piece of a real page, so git ignores it: don't publish it.
+
+`test_phone_view.py` needs `tests/fixtures/game-page.html`, a stand-in page with the game's own styling. It isn't in git and must not be published. The other two need no extra files. To use a Chromium you already have, put its path in the environment variable `CHROMIUM`.
+
+## Release a new version
+
+1. Raise the version in both places in the script, `@version` and `VERSION`. Use three numbers, such as `1.7.0`.
+2. Add the version to `CHANGELOG.md`.
+3. Merge to `main`.
+
+From 1.7.0, Phone View looks on GitHub once a day and shows a notice when `main` has a higher `@version`. People then update by hand in the Userscripts app. Without a higher number nobody gets the notice or is offered the update.

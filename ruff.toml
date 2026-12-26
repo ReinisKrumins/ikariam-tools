@@ -1,0 +1,10 @@
+# The Python tests are formatted the same way as the JavaScript: ruff format tests
+line-length = 100
+target-version = "py311"
+extend-exclude = ["tests/fixtures", "tests/out"]
+
+[format]
+quote-style = "single"
+
+[lint]
+select = ["E9", "E401", "F"]

@@ -2,3 +2,4 @@ tests/out/
 tests/fixtures/
 __pycache__/
 *.zip
+node_modules/

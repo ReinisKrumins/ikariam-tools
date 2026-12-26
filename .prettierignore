@@ -1,0 +1,7 @@
+# Written by hand or by other tools
+*.md
+package-lock.json
+
+# Not in git
+tests/fixtures/
+tests/out/
