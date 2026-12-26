@@ -1,4 +1,5 @@
 """Unit tables stay inside their box on a phone, and frames go around their lists. Needs no fixtures."""
+
 import asyncio
 import os
 from pathlib import Path
@@ -18,28 +19,42 @@ PAGE = f"""<!DOCTYPE html><html><head><style>
 <table class="table01" id="small"><tr>{CELLS * 3}</tr></table></div></div>
 </div></div></div></div></div></body></html>"""
 MEASURE = """() => {
-  const box = (s) => document.querySelector(s).getBoundingClientRect();
+  const box = (selector) => document.querySelector(selector).getBoundingClientRect();
   return { wide: box('#wide').right, small: box('#small').width / box('#small td').width, content: box('.content').right,
     list: box('.stats li:last-child').bottom, frame: box('.buildingDescription').bottom };
 }"""
 
 
+async def answer(route):
+    if route.request.resource_type == 'document':
+        await route.fulfill(body=PAGE, content_type='text/html')
+    else:
+        await route.fulfill(status=404, body='')
+
+
 async def main():
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None)
+    async with async_playwright() as playwright:
+        browser = await playwright.chromium.launch(
+            executable_path=os.environ.get('CHROMIUM') or None
+        )
 
         async def check(width, height):
-            page = await browser.new_page(viewport={'width': width, 'height': height}, is_mobile=True, has_touch=True)
+            page = await browser.new_page(
+                viewport={'width': width, 'height': height}, is_mobile=True, has_touch=True
+            )
             await page.add_init_script(SCRIPT.read_text(encoding='utf-8'))
-            await page.route('**/*', lambda r: r.fulfill(body=PAGE, content_type='text/html') if r.request.resource_type == 'document' else r.fulfill(status=404, body=''))
+            await page.route('**/*', answer)
             await page.goto('https://s1-en.ikariam.gameforge.com/')
             await page.wait_for_timeout(900)
-            m = await page.evaluate(MEASURE)
-            assert m['wide'] <= m['content'] + 1, ('table cut off', width, m)
-            assert m['list'] <= m['frame'], ('list outside its frame', width, m)
+            sizes = await page.evaluate(MEASURE)
+            assert sizes['wide'] <= sizes['content'] + 1, ('table cut off', width, sizes)
+            assert sizes['list'] <= sizes['frame'], ('list outside its frame', width, sizes)
 
-        await asyncio.gather(*(check(*s) for s in ((430, 739), (375, 630), (320, 560), (844, 340))))
+        await asyncio.gather(
+            *(check(*screen) for screen in ((430, 739), (375, 630), (320, 560), (844, 340)))
+        )
         await browser.close()
     print('OK')
+
 
 asyncio.run(main())
