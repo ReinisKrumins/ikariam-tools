@@ -48,7 +48,7 @@ async def check_menus(page, save_picture):
     assert menu, 'the More menu is empty'
     print('menu', menu)
     assert not await page.evaluate(ITEMS_WITHOUT_PICTURE), 'entries without a picture'
-    await page.tap('#ipv-sheet .item >> nth=0')
+    await page.tap('#ipv-sheet .item:has-text("Transportēt")')
     await page.wait_for_timeout(300)
     await save_picture(3)
     print('transport panel', await page.evaluate(READ_TRANSPORTS))

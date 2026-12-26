@@ -4,7 +4,8 @@ The newest version is at the top. [How to update](docs/install-iphone.md#update-
 
 ## 1.11.0 (27 December 2026)
 
-- **More** opens the inventory, the trade ships, the finances, the alliance chat and the events that are running. On the phone there was no way to open them.
+- **More** opens what the phone had no way to open: the inventory, the trade ships, the finances, the alliance chat, your friends, the shop, the events that are running, the switch for the seasonal look, and the rules and legal pages.
+- **More > Go to coordinates** on the island and the world map: type X and Y, or pick one of your islands.
 - With a Plus account, **Advisors** also lists the four overviews.
 
 ## 1.10.1 (27 December 2026)
