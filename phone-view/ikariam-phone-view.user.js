@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.8.0
+// @version      1.8.1
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -25,7 +25,7 @@
   const isLatvian = /-lv\./.test(location.hostname);
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.8.0';
+  const VERSION = '1.8.1';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -444,11 +444,11 @@ html.ipv .mainContent .buildingDescription {
 /* two offers under each other need the room of two */
 html.ipv .mainContent .contentBox01h:not(.ipv-whole) :is(.premiumOfferBox, .premiumOffer) {
   height: auto !important;
-  display: flow-root !important;
 }
-/* a box shrunk as one picture goes around its floating parts, or they push the next box aside */
-html.ipv .mainContent .ipv-whole {
-  display: flow-root !important;
+/* Boxes go around their floating parts, or those push the next box aside. This rule must be weak
+   (:where, no !important): the game hides boxes with display: none, and they have to stay hidden. */
+:where(html.ipv .mainContent :is(.ipv-whole, .contentBox01h div.premiumOfferBox, .contentBox01h div.premiumOffer)) {
+  display: flow-root;
 }
 /* in the barbarian village the advertisement gets the size of the village on the island */
 html.ipv .mainContent .ihh-banner-link {

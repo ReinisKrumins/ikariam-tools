@@ -2,6 +2,10 @@
 
 The newest version is at the top. [How to update](docs/install-iphone.md#update-to-a-new-version).
 
+## 1.8.1 (26 December 2026)
+
+- The town hall no longer shows the boxes for cancelling an upgrade and renaming the city before you open them.
+
 ## 1.8.0 (26 December 2026)
 
 - Boxes in game windows no longer cover the box below them, for example in the sawmill, mine, shipyard, transport, plunder and defend windows.
