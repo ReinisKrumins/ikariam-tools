@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.10.0
+// @version      1.10.1
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -24,7 +24,7 @@
   }
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.10.0';
+  const VERSION = '1.10.1';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -1411,8 +1411,16 @@ html.ipv .mainContent .contentBox01h:not(.ipv-whole) :is(.premiumOfferBox, .prem
 }
 /* Boxes go around their floating parts, or those push the next box aside. This rule must be weak
    (:where, no !important): the game hides boxes with display: none, and they have to stay hidden. */
-:where(html.ipv .mainContent :is(.ipv-whole, .contentBox01h div.premiumOfferBox, .contentBox01h div.premiumOffer)) {
+:where(html.ipv .mainContent :is(.contentBox01h, .ipv-whole, div.premiumOfferBox, div.premiumOffer)) {
   display: flow-root;
+}
+/* The folder buttons of the messages take two rows on a phone. Whatever is above the list gets as high
+   as they are, and the list starts under them. */
+html.ipv .mainContent :has(.filterEntry) {
+  height: auto !important;
+}
+:where(html.ipv .mainContent) .contentBox01h {
+  clear: both;
 }
 /* in the barbarian village the advertisement gets the size of the village on the island */
 html.ipv .mainContent .ihh-banner-link {

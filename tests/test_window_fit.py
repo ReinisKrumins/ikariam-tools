@@ -7,6 +7,7 @@ from playwright.async_api import async_playwright
 
 SCRIPT = Path(__file__).parent.parent / 'phone-view/ikariam-phone-view.user.js'
 CELLS = '<td><div style="width:50px;height:50px;margin:auto"></div></td>'
+FOLDER = '<a class="filterEntry" style="float:left;width:166px;height:28px">Inbox</a>'
 PAGE = f"""<!DOCTYPE html><html><head><style>
 .content {{ overflow:hidden }} .stats li {{ float:left; width:296px; height:38px }}
 .table01 {{ table-layout:fixed }} td {{ border:2px solid #ccc; padding:4px 5px; width:63px }}
@@ -17,6 +18,7 @@ PAGE = f"""<!DOCTYPE html><html><head><style>
 <div class="buildingDescription"><p>Text</p><ul class="stats"><li>Land</li><li>Sea</li></ul></div>
 <div class="contentBox01h"><h3 class="header">Units</h3><div class="content"><table class="table01" id="wide"><tr>{CELLS * 9}</tr></table>
 <table class="table01" id="small"><tr>{CELLS * 3}</tr></table></div></div>
+<div class="contentBox01h" id="folders"><h3 class="header">Messages</h3><div style="height:20px">{FOLDER * 4}</div></div>
 <div class="contentBox01h" id="shrunk"><h3 class="header">Workers</h3><div class="content">
 <div class="slider" id="slider" style="width:560px;height:30px"></div><div id="late" style="height:20px"></div>
 <div id="floating" style="float:left;width:660px;height:120px"></div></div></div>
@@ -28,7 +30,7 @@ PAGE = f"""<!DOCTYPE html><html><head><style>
 </div></div></div></div></div></body></html>"""
 MEASURE = """() => {
   const box = (selector) => document.querySelector(selector).getBoundingClientRect();
-  return { wide: box('#wide').right, small: box('#small').width / box('#small td').width, content: box('.content').right,
+  return { folders: box('#folders'), folder: box('.filterEntry:last-child').bottom, wide: box('#wide').right, small: box('#small').width / box('#small td').width, content: box('.content').right,
     shrunk: box('#shrunk'), floating: box('#floating').bottom, next: box('#next'), nextContent: box('#nextContent').right,
     bar: box('#bar'), time: box('#time'), list: box('.stats li:last-child').bottom, frame: box('.buildingDescription').bottom };
 }"""
@@ -76,6 +78,8 @@ async def main():
             await page.wait_for_timeout(600)
             sizes = await page.evaluate(MEASURE)
             check_boxes(sizes, width)
+            assert sizes['folder'] <= sizes['folders']['bottom'], ('buttons outside', width, sizes)
+            assert sizes['folder'] <= sizes['shrunk']['top'], ('buttons covered', width, sizes)
             # the game fills in the rest of a box later
             await page.evaluate("document.querySelector('#late').style.height = '200px'")
             await page.wait_for_timeout(600)
