@@ -841,14 +841,50 @@ html.ipv #popupMessage > .popupMessage {
   font-weight: 600;
   position: relative;
 }
+#ipv-nav .nav-picture {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* object-position and clip-path cut the drawing out of the game's cream button */
+#ipv-nav img {
+  flex: none;
+  object-fit: none;
+}
+#ipv-nav .nav-city {
+  width: 56px;
+  height: 37px;
+  object-position: -14px 0;
+  clip-path: polygon(0 100%, 0 82%, 5% 80%, 5% 40%, 34% 40%, 38% 24%, 46% 16%, 47% 0, 63% 0, 63% 14%, 56% 16%, 64% 26%, 66% 40%, 95% 40%, 95% 80%, 100% 82%, 100% 100%);
+  transform: scale(0.86);
+}
+#ipv-nav .nav-island {
+  width: 68px;
+  height: 34px;
+  object-position: -8px -3px;
+  clip-path: polygon(0 53%, 32% 18%, 50% 2%, 68% 18%, 100% 53%, 50% 100%);
+  transform: scale(0.9);
+}
+#ipv-nav .nav-world {
+  width: 32px;
+  height: 32px;
+  object-position: -28px -3px;
+  border-radius: 50%;
+}
+#ipv-nav .nav-advisors {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
 #ipv-nav button[aria-current='true'] {
   background: #efd39a;
 }
 .ipv-dot::after {
   content: '';
   position: absolute;
-  top: 7px;
-  left: calc(50% + 11px);
+  top: 4px;
+  left: calc(50% + 13px);
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -1235,6 +1271,27 @@ html.ipv-land #ipv-sheet .item {
       topBar.appendChild(row);
     });
 
+    // The game's own button pictures. City, island and world are cut out of larger buttons by the
+    // styles above. The game has nothing for "more", so that one keeps its symbol.
+    const NAV_PICTURES = {
+      city: 'layout/btn_city.png',
+      island: 'layout/btn_island.jpg',
+      world: 'layout/btn_world.jpg',
+      advisors: 'minimized/tradeAdvisor.png',
+    };
+    function makeNavPicture(name) {
+      const holder = make('span', 'nav-picture');
+      if (!NAV_PICTURES[name]) {
+        holder.appendChild(icon(ICONS[name]));
+        return holder;
+      }
+      const image = make('img', 'nav-' + name);
+      image.alt = '';
+      image.onerror = () => image.replaceWith(icon(ICONS[name]));
+      image.src = '/cdn/all/both/' + NAV_PICTURES[name];
+      holder.appendChild(image);
+      return holder;
+    }
     const navBar = make('nav', 'ipv-ui');
     navBar.id = 'ipv-nav';
     const navButtons = {};
@@ -1246,7 +1303,7 @@ html.ipv-land #ipv-sheet .item {
       ['more', openMoreSheet],
     ].forEach(([name, action]) => {
       const button = (navButtons[name] = make('button'));
-      button.append(icon(ICONS[name]), make('span', '', texts[name]));
+      button.append(makeNavPicture(name), make('span', '', texts[name]));
       button.onclick = action;
       navBar.appendChild(button);
     });
