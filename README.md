@@ -2,11 +2,11 @@
 
 **Phone View** is a userscript that makes the browser game Ikariam fit an iPhone. It runs in Safari through the free Userscripts app: bars that fit the screen, a map you drag and pinch, and game windows as wide as the phone. It only changes the layout and never plays for you.
 
-<img src="docs/images/iphone-5-result.png" width="640" alt="Phone View on a sample page: the city view, and the More menu with the version at the bottom">
+<img src="docs/images/iphone-5-result.png" width="800" alt="Phone View in the game: the city view, the warehouse window, and the More menu with the version at the bottom">
 
 **[Install it on an iPhone](docs/install-iphone.md)**, step by step with pictures. The same page explains how to update and what to do when something doesn't work.
 
-This is a fan project. It isn't made or approved by Gameforge.
+This is a fan project. It isn't made or approved by Gameforge. The game graphics in the pictures belong to Gameforge and are not covered by the licence of this repository.
 
 ## What is in this repository
 
