@@ -4,7 +4,7 @@ Phone View makes Ikariam fit the iPhone screen. It runs in Safari through a free
 
 You need iOS 15.1 or later and Safari. It does not work in Chrome or other browsers on the iPhone. The steps were checked against Apple's iOS 27 guide in December 2026; on older versions some buttons look a little different.
 
-The pictures in step 6 are real iPhone screenshots with private details covered and the button to tap marked in red. The pictures in the other steps are not photos of a real iPhone; each one says whether it is an illustration or was drawn from the app's own code.
+The pictures in step 6 are real iPhone screenshots with private details covered and the button to tap marked in red. The pictures in the other steps are not photos of a real iPhone; each one says whether it is an illustration or was drawn from the app's own code. The picture in step 5 shows real game pages in a computer's browser at iPhone size, with invented names and numbers.
 
 ## 1. Get the Userscripts app
 
@@ -40,7 +40,7 @@ If you would rather not allow every website, leave **Other Websites** on **Ask**
 
 Log in at [lobby.ikariam.gameforge.com](https://lobby.ikariam.gameforge.com/) in Safari and enter your world. The lobby itself looks the same as before; the new bars appear inside the game. If they don't, reload the page.
 
-<img src="images/iphone-5-result.png" width="640" alt="Phone View on a sample page: the city view, and the More menu with the version at the bottom">
+<img src="images/iphone-5-result.png" width="800" alt="Phone View in the game: the city view, the warehouse window, and the More menu with the version at the bottom">
 
 - Drag the map with one finger and zoom with two.
 - **Aa** in a game window changes the text size.
