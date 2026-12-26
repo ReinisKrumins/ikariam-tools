@@ -2,7 +2,7 @@
 
 | Folder | What it is | Version |
 | --- | --- | --- |
-| `phone-view/` | Userscript that makes Ikariam fit an iPhone (Safari + the Userscripts app) | 1.7.1 |
+| `phone-view/` | Userscript that makes Ikariam fit an iPhone (Safari + the Userscripts app) | 1.7.2 |
 | `tools/save-window.js` | Console snippet that saves an open game window and the styling for testing | |
 | `tests/` | Browser tests on a stand-in game page | |
 
@@ -16,5 +16,6 @@ pip install playwright
 playwright install chromium
 python tests/test_phone_view.py
 python tests/test_phone_view_update.py
+python tests/test_window_fit.py
 ```
-`test_phone_view_update.py` needs no fixtures. They print results and save screenshots in `tests/out`. `tests/fixtures` holds the game's own styling and a saved piece of a real page, so git ignores it: don't publish it.
+`test_phone_view_update.py` and `test_window_fit.py` need no fixtures. They print results and save screenshots in `tests/out`. `tests/fixtures` holds the game's own styling and a saved piece of a real page, so git ignores it: don't publish it.
