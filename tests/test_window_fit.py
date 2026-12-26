@@ -1,4 +1,4 @@
-"""Unit tables stay inside their box on a phone, and frames go around their lists. Needs no fixtures."""
+"""Tables and boxes of game windows fit on a phone and do not cover each other. Needs no fixtures."""
 
 import asyncio
 import os
@@ -17,11 +17,18 @@ PAGE = f"""<!DOCTYPE html><html><head><style>
 <div class="buildingDescription"><p>Text</p><ul class="stats"><li>Land</li><li>Sea</li></ul></div>
 <div class="contentBox01h"><h3 class="header">Units</h3><div class="content"><table class="table01" id="wide"><tr>{CELLS * 9}</tr></table>
 <table class="table01" id="small"><tr>{CELLS * 3}</tr></table></div></div>
+<div class="contentBox01h" id="shrunk"><h3 class="header">Workers</h3><div class="content">
+<div class="slider" id="slider" style="width:560px;height:30px"></div><div id="late" style="height:20px"></div>
+<div id="floating" style="float:left;width:660px;height:120px"></div></div></div>
+<div class="contentBox01h" id="next"><h3 class="header">Production</h3><div class="content" id="nextContent">
+<table id="bars" style="width:680px"><tr><td>Amphitheatre</td><td>12</td><td class="bar_cell" id="bar" style="width:340px"></td><td id="time">4h</td></tr></table>
+</div></div>
 </div></div></div></div></div></body></html>"""
 MEASURE = """() => {
   const box = (selector) => document.querySelector(selector).getBoundingClientRect();
   return { wide: box('#wide').right, small: box('#small').width / box('#small td').width, content: box('.content').right,
-    list: box('.stats li:last-child').bottom, frame: box('.buildingDescription').bottom };
+    shrunk: box('#shrunk'), floating: box('#floating').bottom, next: box('#next'), nextContent: box('#nextContent').right,
+    bar: box('#bar'), time: box('#time'), list: box('.stats li:last-child').bottom, frame: box('.buildingDescription').bottom };
 }"""
 
 
@@ -30,6 +37,17 @@ async def answer(route):
         await route.fulfill(body=PAGE, content_type='text/html')
     else:
         await route.fulfill(status=404, body='')
+
+
+def check_boxes(sizes, width):
+    shrunk, following = sizes['shrunk'], sizes['next']
+    assert shrunk['right'] <= width + 1, ('box cut off', width, sizes)
+    assert sizes['floating'] <= following['top'] + 1, ('box covers the next one', width, sizes)
+    assert shrunk['bottom'] <= following['top'] + 1, ('box covers the next one', width, sizes)
+    assert following['top'] - shrunk['bottom'] < 40, ('empty space under a box', width, sizes)
+    assert following['left'] < shrunk['left'] + 60, ('box pushed aside', width, sizes)
+    assert sizes['bar']['width'] > following['width'] * 0.25, ('bar too short', width, sizes)
+    assert sizes['time']['right'] <= sizes['nextContent'] + 1, ('time cut off', width, sizes)
 
 
 async def main():
@@ -49,6 +67,11 @@ async def main():
             sizes = await page.evaluate(MEASURE)
             assert sizes['wide'] <= sizes['content'] + 1, ('table cut off', width, sizes)
             assert sizes['list'] <= sizes['frame'], ('list outside its frame', width, sizes)
+            check_boxes(sizes, width)
+            # the game fills in the rest of a box later
+            await page.evaluate("document.querySelector('#late').style.height = '200px'")
+            await page.wait_for_timeout(600)
+            check_boxes(await page.evaluate(MEASURE), width)
 
         await asyncio.gather(
             *(check(*screen) for screen in ((430, 739), (375, 630), (320, 560), (844, 340)))
