@@ -21,7 +21,7 @@ These tools are only for working on the code. Phone View has no build step: the 
 - Keep `@grant none`. With any other grant the Userscripts app runs the script outside the game's page.
 - It only rearranges what the game shows. It never sends the game a request of its own and never acts without a tap.
 - Prettier leaves the styles inside the script alone. Write one property per line, like the ones around it.
-- Texts the player sees go in `texts`, in Latvian and in English.
+- Texts the player sees go in `TEXTS`, in every language there. `tests/test_languages.py` finds what is missing or doesn't fit.
 
 ## Names
 

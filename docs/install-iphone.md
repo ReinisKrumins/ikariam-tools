@@ -44,6 +44,7 @@ Log in at [lobby.ikariam.gameforge.com](https://lobby.ikariam.gameforge.com/) in
 
 - Drag the map with one finger and zoom with two.
 - **Aa** in a game window changes the text size.
+- **More > Language** sets the language of the Phone View buttons. Without a choice they follow the game.
 - **More > Switch to desktop view** brings back the normal page.
 
 ## 6. Put the game on your Home Screen (optional)

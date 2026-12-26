@@ -2,6 +2,11 @@
 
 The newest version is at the top. [How to update](docs/install-iphone.md#update-to-a-new-version).
 
+## 1.10.0 (27 December 2026)
+
+- Phone View's own words are in all 27 languages that Ikariam's servers use. Before, there were only Latvian and English.
+- They follow the language chosen in the game's options, not only the server. **More > Language** sets another one.
+
 ## 1.9.0 (27 December 2026)
 
 - The lists that slide up show pictures: the game's own for the advisors, the city menu and the buildings, and drawn symbols for the rest.

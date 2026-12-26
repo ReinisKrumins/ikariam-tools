@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.9.0
+// @version      1.10.0
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -22,10 +22,9 @@
   if (window.top !== window.self) {
     return;
   }
-  const isLatvian = /-lv\./.test(location.hostname);
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.9.0';
+  const VERSION = '1.10.0';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -70,22 +69,1014 @@
     setTimeout(start, 0);
   }
 
+  // Phone View's own words, one group per language. English is used when a language is missing.
+  const TEXTS = {
+    // Arabic
+    ar: {
+      ownName: 'العربية',
+      language: 'اللغة',
+      automatic: 'تلقائي',
+      city: 'المدينة',
+      island: 'الجزيرة',
+      world: 'العالم',
+      advisors: 'المستشارون',
+      more: 'المزيد',
+      buildings: 'المباني',
+      cities: 'مدني',
+      trade: 'المدن والتجارة',
+      military: 'الجيش',
+      research: 'الأبحاث',
+      diplomacy: 'الدبلوماسية',
+      news: 'جديد',
+      info: 'معلومات وإجراءات',
+      cityMenu: 'قائمة المدينة',
+      gameMenu: 'قائمة اللعبة',
+      view: 'العرض',
+      desktop: 'التبديل إلى عرض الكمبيوتر',
+      phone: 'عرض الهاتف',
+      diag: 'نسخ بيانات التشخيص',
+      copied: 'تم النسخ',
+      close: 'إغلاق',
+      prev: 'المدينة السابقة',
+      next: 'المدينة التالية',
+      size: 'حجم النص',
+      none: 'لا يوجد شيء هنا',
+      newer: 'يتوفر إصدار جديد من Phone View',
+      how: 'كيفية التحديث',
+      oldCopy:
+        'تعمل نسخة قديمة من Ikariam Phone View. احذفها من مجلد Userscripts وأعد تحميل الصفحة.',
+    },
+    // Bulgarian
+    bg: {
+      ownName: 'Български',
+      language: 'Език',
+      automatic: 'Автоматично',
+      city: 'Град',
+      island: 'Остров',
+      world: 'Свят',
+      advisors: 'Съветници',
+      more: 'Още',
+      buildings: 'Сгради',
+      cities: 'Моите градове',
+      trade: 'Градове и търговия',
+      military: 'Военни',
+      research: 'Изследвания',
+      diplomacy: 'Дипломация',
+      news: 'Ново',
+      info: 'Информация и действия',
+      cityMenu: 'Меню на града',
+      gameMenu: 'Меню на играта',
+      view: 'Изглед',
+      desktop: 'Към изглед за компютър',
+      phone: 'Изглед за телефон',
+      diag: 'Копиране на диагностика',
+      copied: 'Копирано',
+      close: 'Затваряне',
+      prev: 'Предишен град',
+      next: 'Следващ град',
+      size: 'Размер на текста',
+      none: 'Тук няма нищо',
+      newer: 'Нова версия на Phone View',
+      how: 'Как да обновя',
+      oldCopy:
+        'Работи старо копие на Ikariam Phone View. Изтрий го от папката Userscripts и презареди страницата.',
+    },
+    // Czech
+    cs: {
+      ownName: 'Čeština',
+      language: 'Jazyk',
+      automatic: 'Automaticky',
+      city: 'Město',
+      island: 'Ostrov',
+      world: 'Svět',
+      advisors: 'Poradci',
+      more: 'Více',
+      buildings: 'Budovy',
+      cities: 'Moje města',
+      trade: 'Města a obchod',
+      military: 'Vojsko',
+      research: 'Výzkum',
+      diplomacy: 'Diplomacie',
+      news: 'Novinky',
+      info: 'Informace a akce',
+      cityMenu: 'Nabídka města',
+      gameMenu: 'Nabídka hry',
+      view: 'Zobrazení',
+      desktop: 'Přepnout na zobrazení pro počítač',
+      phone: 'Zobrazení pro telefon',
+      diag: 'Kopírovat diagnostiku',
+      copied: 'Zkopírováno',
+      close: 'Zavřít',
+      prev: 'Předchozí město',
+      next: 'Další město',
+      size: 'Velikost textu',
+      none: 'Nic tu není',
+      newer: 'Nová verze Phone View',
+      how: 'Jak aktualizovat',
+      oldCopy:
+        'Běží stará kopie Ikariam Phone View. Smaž ji ze složky Userscripts a načti stránku znovu.',
+    },
+    // Danish
+    da: {
+      ownName: 'Dansk',
+      language: 'Sprog',
+      automatic: 'Automatisk',
+      city: 'By',
+      island: 'Ø',
+      world: 'Verden',
+      advisors: 'Rådgivere',
+      more: 'Mere',
+      buildings: 'Bygninger',
+      cities: 'Mine byer',
+      trade: 'Byer og handel',
+      military: 'Militær',
+      research: 'Forskning',
+      diplomacy: 'Diplomati',
+      news: 'Nyt',
+      info: 'Info og handlinger',
+      cityMenu: 'Bymenu',
+      gameMenu: 'Spilmenu',
+      view: 'Visning',
+      desktop: 'Skift til computervisning',
+      phone: 'Telefonvisning',
+      diag: 'Kopiér diagnostik',
+      copied: 'Kopieret',
+      close: 'Luk',
+      prev: 'Forrige by',
+      next: 'Næste by',
+      size: 'Tekststørrelse',
+      none: 'Her er intet',
+      newer: 'Ny version af Phone View',
+      how: 'Sådan opdaterer du',
+      oldCopy:
+        'En gammel kopi af Ikariam Phone View kører. Slet den fra Userscripts-mappen, og genindlæs siden.',
+    },
+    // German
+    de: {
+      ownName: 'Deutsch',
+      language: 'Sprache',
+      automatic: 'Automatisch',
+      city: 'Stadt',
+      island: 'Insel',
+      world: 'Welt',
+      advisors: 'Berater',
+      more: 'Mehr',
+      buildings: 'Gebäude',
+      cities: 'Meine Städte',
+      trade: 'Städte und Handel',
+      military: 'Militär',
+      research: 'Forschung',
+      diplomacy: 'Diplomatie',
+      news: 'Neu',
+      info: 'Infos und Aktionen',
+      cityMenu: 'Stadtmenü',
+      gameMenu: 'Spielmenü',
+      view: 'Ansicht',
+      desktop: 'Zur Computeransicht wechseln',
+      phone: 'Handyansicht',
+      diag: 'Diagnose kopieren',
+      copied: 'Kopiert',
+      close: 'Schließen',
+      prev: 'Vorherige Stadt',
+      next: 'Nächste Stadt',
+      size: 'Textgröße',
+      none: 'Hier ist nichts',
+      newer: 'Neue Version von Phone View',
+      how: 'So aktualisierst du',
+      oldCopy:
+        'Eine alte Kopie von Ikariam Phone View läuft. Lösche sie aus dem Userscripts-Ordner und lade die Seite neu.',
+    },
+    // Greek
+    el: {
+      ownName: 'Ελληνικά',
+      language: 'Γλώσσα',
+      automatic: 'Αυτόματα',
+      city: 'Πόλη',
+      island: 'Νησί',
+      world: 'Κόσμος',
+      advisors: 'Σύμβουλοι',
+      more: 'Άλλα',
+      buildings: 'Κτίρια',
+      cities: 'Οι πόλεις μου',
+      trade: 'Πόλεις και εμπόριο',
+      military: 'Στρατός',
+      research: 'Έρευνα',
+      diplomacy: 'Διπλωματία',
+      news: 'Νέα',
+      info: 'Πληροφορίες και ενέργειες',
+      cityMenu: 'Μενού πόλης',
+      gameMenu: 'Μενού παιχνιδιού',
+      view: 'Προβολή',
+      desktop: 'Μετάβαση σε προβολή υπολογιστή',
+      phone: 'Προβολή κινητού',
+      diag: 'Αντιγραφή διαγνωστικών',
+      copied: 'Αντιγράφηκε',
+      close: 'Κλείσιμο',
+      prev: 'Προηγούμενη πόλη',
+      next: 'Επόμενη πόλη',
+      size: 'Μέγεθος κειμένου',
+      none: 'Δεν υπάρχει τίποτα εδώ',
+      newer: 'Νέα έκδοση του Phone View',
+      how: 'Πώς να ενημερώσεις',
+      oldCopy:
+        'Εκτελείται ένα παλιό αντίγραφο του Ikariam Phone View. Διάγραψέ το από τον φάκελο Userscripts και φόρτωσε ξανά τη σελίδα.',
+    },
+    // English
+    en: {
+      ownName: 'English',
+      language: 'Language',
+      automatic: 'Automatic',
+      city: 'City',
+      island: 'Island',
+      world: 'World',
+      advisors: 'Advisors',
+      more: 'More',
+      buildings: 'Buildings',
+      cities: 'My cities',
+      trade: 'Cities and trade',
+      military: 'Military',
+      research: 'Research',
+      diplomacy: 'Diplomacy',
+      news: 'News',
+      info: 'Info and actions',
+      cityMenu: 'City menu',
+      gameMenu: 'Game menu',
+      view: 'View',
+      desktop: 'Switch to desktop view',
+      phone: 'Phone view',
+      diag: 'Copy diagnostics',
+      copied: 'Copied',
+      close: 'Close',
+      prev: 'Previous city',
+      next: 'Next city',
+      size: 'Text size',
+      none: 'Nothing here',
+      newer: 'New Phone View version',
+      how: 'How to update',
+      oldCopy:
+        'An old copy of Ikariam Phone View is running. Delete it from the Userscripts folder and reload.',
+    },
+    // Spanish
+    es: {
+      ownName: 'Español',
+      language: 'Idioma',
+      automatic: 'Automático',
+      city: 'Ciudad',
+      island: 'Isla',
+      world: 'Mundo',
+      advisors: 'Consejeros',
+      more: 'Más',
+      buildings: 'Edificios',
+      cities: 'Mis ciudades',
+      trade: 'Ciudades y comercio',
+      military: 'Ejército',
+      research: 'Investigación',
+      diplomacy: 'Diplomacia',
+      news: 'Novedades',
+      info: 'Información y acciones',
+      cityMenu: 'Menú de la ciudad',
+      gameMenu: 'Menú del juego',
+      view: 'Vista',
+      desktop: 'Cambiar a la vista de ordenador',
+      phone: 'Vista de teléfono',
+      diag: 'Copiar diagnóstico',
+      copied: 'Copiado',
+      close: 'Cerrar',
+      prev: 'Ciudad anterior',
+      next: 'Ciudad siguiente',
+      size: 'Tamaño del texto',
+      none: 'Aquí no hay nada',
+      newer: 'Nueva versión de Phone View',
+      how: 'Cómo actualizar',
+      oldCopy:
+        'Se está ejecutando una copia antigua de Ikariam Phone View. Bórrala de la carpeta de Userscripts y recarga la página.',
+    },
+    // Finnish
+    fi: {
+      ownName: 'Suomi',
+      language: 'Kieli',
+      automatic: 'Automaattinen',
+      city: 'Kaupunki',
+      island: 'Saari',
+      world: 'Maailma',
+      advisors: 'Neuvojat',
+      more: 'Lisää',
+      buildings: 'Rakennukset',
+      cities: 'Omat kaupungit',
+      trade: 'Kaupungit ja kauppa',
+      military: 'Armeija',
+      research: 'Tutkimus',
+      diplomacy: 'Diplomatia',
+      news: 'Uutta',
+      info: 'Tiedot ja toiminnot',
+      cityMenu: 'Kaupunkivalikko',
+      gameMenu: 'Pelivalikko',
+      view: 'Näkymä',
+      desktop: 'Vaihda tietokonenäkymään',
+      phone: 'Puhelinnäkymä',
+      diag: 'Kopioi vianmääritystiedot',
+      copied: 'Kopioitu',
+      close: 'Sulje',
+      prev: 'Edellinen kaupunki',
+      next: 'Seuraava kaupunki',
+      size: 'Tekstin koko',
+      none: 'Täällä ei ole mitään',
+      newer: 'Uusi Phone View -versio',
+      how: 'Näin päivität',
+      oldCopy:
+        "Ikariam Phone View'n vanha kopio on käynnissä. Poista se Userscripts-kansiosta ja lataa sivu uudelleen.",
+    },
+    // French
+    fr: {
+      ownName: 'Français',
+      language: 'Langue',
+      automatic: 'Automatique',
+      city: 'Ville',
+      island: 'Île',
+      world: 'Monde',
+      advisors: 'Conseillers',
+      more: 'Plus',
+      buildings: 'Bâtiments',
+      cities: 'Mes villes',
+      trade: 'Villes et commerce',
+      military: 'Armée',
+      research: 'Recherche',
+      diplomacy: 'Diplomatie',
+      news: 'Nouveau',
+      info: 'Infos et actions',
+      cityMenu: 'Menu de la ville',
+      gameMenu: 'Menu du jeu',
+      view: 'Affichage',
+      desktop: 'Passer à la vue ordinateur',
+      phone: 'Vue téléphone',
+      diag: 'Copier le diagnostic',
+      copied: 'Copié',
+      close: 'Fermer',
+      prev: 'Ville précédente',
+      next: 'Ville suivante',
+      size: 'Taille du texte',
+      none: 'Rien ici',
+      newer: 'Nouvelle version de Phone View',
+      how: 'Comment mettre à jour',
+      oldCopy:
+        "Une ancienne copie d'Ikariam Phone View est active. Supprime-la du dossier Userscripts et recharge la page.",
+    },
+    // Hebrew
+    he: {
+      ownName: 'עברית',
+      language: 'שפה',
+      automatic: 'אוטומטי',
+      city: 'עיר',
+      island: 'אי',
+      world: 'עולם',
+      advisors: 'יועצים',
+      more: 'עוד',
+      buildings: 'מבנים',
+      cities: 'הערים שלי',
+      trade: 'ערים ומסחר',
+      military: 'צבא',
+      research: 'מחקר',
+      diplomacy: 'דיפלומטיה',
+      news: 'חדש',
+      info: 'מידע ופעולות',
+      cityMenu: 'תפריט העיר',
+      gameMenu: 'תפריט המשחק',
+      view: 'תצוגה',
+      desktop: 'מעבר לתצוגת מחשב',
+      phone: 'תצוגת טלפון',
+      diag: 'העתקת נתוני אבחון',
+      copied: 'הועתק',
+      close: 'סגירה',
+      prev: 'העיר הקודמת',
+      next: 'העיר הבאה',
+      size: 'גודל הטקסט',
+      none: 'אין כאן כלום',
+      newer: 'גרסה חדשה של Phone View',
+      how: 'איך מעדכנים',
+      oldCopy:
+        'עותק ישן של Ikariam Phone View פועל. יש למחוק אותו מתיקיית Userscripts ולטעון את הדף מחדש.',
+    },
+    // Hungarian
+    hu: {
+      ownName: 'Magyar',
+      language: 'Nyelv',
+      automatic: 'Automatikus',
+      city: 'Város',
+      island: 'Sziget',
+      world: 'Világ',
+      advisors: 'Tanácsadók',
+      more: 'Több',
+      buildings: 'Épületek',
+      cities: 'Városaim',
+      trade: 'Városok és kereskedelem',
+      military: 'Hadsereg',
+      research: 'Kutatás',
+      diplomacy: 'Diplomácia',
+      news: 'Újdonság',
+      info: 'Infók és műveletek',
+      cityMenu: 'Városmenü',
+      gameMenu: 'Játékmenü',
+      view: 'Nézet',
+      desktop: 'Váltás asztali nézetre',
+      phone: 'Telefonos nézet',
+      diag: 'Diagnosztika másolása',
+      copied: 'Másolva',
+      close: 'Bezárás',
+      prev: 'Előző város',
+      next: 'Következő város',
+      size: 'Szövegméret',
+      none: 'Itt nincs semmi',
+      newer: 'Új Phone View-verzió',
+      how: 'A frissítés menete',
+      oldCopy:
+        'Az Ikariam Phone View régi példánya fut. Töröld a Userscripts mappából, és töltsd újra az oldalt.',
+    },
+    // Italian
+    it: {
+      ownName: 'Italiano',
+      language: 'Lingua',
+      automatic: 'Automatica',
+      city: 'Città',
+      island: 'Isola',
+      world: 'Mondo',
+      advisors: 'Consiglieri',
+      more: 'Altro',
+      buildings: 'Edifici',
+      cities: 'Le mie città',
+      trade: 'Città e commercio',
+      military: 'Esercito',
+      research: 'Ricerca',
+      diplomacy: 'Diplomazia',
+      news: 'Novità',
+      info: 'Informazioni e azioni',
+      cityMenu: 'Menu della città',
+      gameMenu: 'Menu del gioco',
+      view: 'Vista',
+      desktop: 'Passa alla vista computer',
+      phone: 'Vista telefono',
+      diag: 'Copia diagnostica',
+      copied: 'Copiato',
+      close: 'Chiudi',
+      prev: 'Città precedente',
+      next: 'Città successiva',
+      size: 'Dimensione del testo',
+      none: "Qui non c'è niente",
+      newer: 'Nuova versione di Phone View',
+      how: 'Come aggiornare',
+      oldCopy:
+        'È in esecuzione una vecchia copia di Ikariam Phone View. Eliminala dalla cartella Userscripts e ricarica la pagina.',
+    },
+    // Lithuanian
+    lt: {
+      ownName: 'Lietuvių',
+      language: 'Kalba',
+      automatic: 'Automatiškai',
+      city: 'Miestas',
+      island: 'Sala',
+      world: 'Pasaulis',
+      advisors: 'Patarėjai',
+      more: 'Daugiau',
+      buildings: 'Pastatai',
+      cities: 'Mano miestai',
+      trade: 'Miestai ir prekyba',
+      military: 'Kariuomenė',
+      research: 'Tyrimai',
+      diplomacy: 'Diplomatija',
+      news: 'Naujienos',
+      info: 'Informacija ir veiksmai',
+      cityMenu: 'Miesto meniu',
+      gameMenu: 'Žaidimo meniu',
+      view: 'Rodinys',
+      desktop: 'Perjungti į kompiuterio rodinį',
+      phone: 'Telefono rodinys',
+      diag: 'Kopijuoti diagnostiką',
+      copied: 'Nukopijuota',
+      close: 'Uždaryti',
+      prev: 'Ankstesnis miestas',
+      next: 'Kitas miestas',
+      size: 'Teksto dydis',
+      none: 'Čia nieko nėra',
+      newer: 'Nauja Phone View versija',
+      how: 'Kaip atnaujinti',
+      oldCopy:
+        'Veikia sena Ikariam Phone View kopija. Ištrink ją iš Userscripts aplanko ir įkelk puslapį iš naujo.',
+    },
+    // Latvian
+    lv: {
+      ownName: 'Latviešu',
+      language: 'Valoda',
+      automatic: 'Automātiski',
+      city: 'Pilsēta',
+      island: 'Sala',
+      world: 'Pasaule',
+      advisors: 'Padomnieki',
+      more: 'Vairāk',
+      buildings: 'Ēkas',
+      cities: 'Manas pilsētas',
+      trade: 'Pilsētas un tirdzniecība',
+      military: 'Militārais',
+      research: 'Pētniecība',
+      diplomacy: 'Diplomātija',
+      news: 'Jaunumi',
+      info: 'Info un darbības',
+      cityMenu: 'Pilsētas izvēlne',
+      gameMenu: 'Spēles izvēlne',
+      view: 'Skats',
+      desktop: 'Pārslēgt uz datora skatu',
+      phone: 'Telefona skats',
+      diag: 'Kopēt diagnostiku',
+      copied: 'Nokopēts',
+      close: 'Aizvērt',
+      prev: 'Iepriekšējā pilsēta',
+      next: 'Nākamā pilsēta',
+      size: 'Teksta izmērs',
+      none: 'Šeit nekā nav',
+      newer: 'Pieejama jauna Phone View versija',
+      how: 'Kā atjaunināt',
+      oldCopy:
+        'Darbojas veca Ikariam Phone View kopija. Izdzēs to Userscripts mapē un pārlādē lapu.',
+    },
+    // Dutch
+    nl: {
+      ownName: 'Nederlands',
+      language: 'Taal',
+      automatic: 'Automatisch',
+      city: 'Stad',
+      island: 'Eiland',
+      world: 'Wereld',
+      advisors: 'Adviseurs',
+      more: 'Meer',
+      buildings: 'Gebouwen',
+      cities: 'Mijn steden',
+      trade: 'Steden en handel',
+      military: 'Leger',
+      research: 'Onderzoek',
+      diplomacy: 'Diplomatie',
+      news: 'Nieuw',
+      info: 'Info en acties',
+      cityMenu: 'Stadsmenu',
+      gameMenu: 'Spelmenu',
+      view: 'Weergave',
+      desktop: 'Naar computerweergave',
+      phone: 'Telefoonweergave',
+      diag: 'Diagnose kopiëren',
+      copied: 'Gekopieerd',
+      close: 'Sluiten',
+      prev: 'Vorige stad',
+      next: 'Volgende stad',
+      size: 'Tekstgrootte',
+      none: 'Hier is niets',
+      newer: 'Nieuwe versie van Phone View',
+      how: 'Zo werk je bij',
+      oldCopy:
+        'Er draait een oude kopie van Ikariam Phone View. Verwijder die uit de map Userscripts en laad de pagina opnieuw.',
+    },
+    // Norwegian
+    no: {
+      ownName: 'Norsk',
+      language: 'Språk',
+      automatic: 'Automatisk',
+      city: 'By',
+      island: 'Øy',
+      world: 'Verden',
+      advisors: 'Rådgivere',
+      more: 'Mer',
+      buildings: 'Bygninger',
+      cities: 'Mine byer',
+      trade: 'Byer og handel',
+      military: 'Militær',
+      research: 'Forskning',
+      diplomacy: 'Diplomati',
+      news: 'Nytt',
+      info: 'Info og handlinger',
+      cityMenu: 'Bymeny',
+      gameMenu: 'Spillmeny',
+      view: 'Visning',
+      desktop: 'Bytt til datamaskinvisning',
+      phone: 'Telefonvisning',
+      diag: 'Kopier diagnostikk',
+      copied: 'Kopiert',
+      close: 'Lukk',
+      prev: 'Forrige by',
+      next: 'Neste by',
+      size: 'Tekststørrelse',
+      none: 'Ingenting her',
+      newer: 'Ny versjon av Phone View',
+      how: 'Slik oppdaterer du',
+      oldCopy:
+        'En gammel kopi av Ikariam Phone View kjører. Slett den fra Userscripts-mappen og last siden på nytt.',
+    },
+    // Polish
+    pl: {
+      ownName: 'Polski',
+      language: 'Język',
+      automatic: 'Automatycznie',
+      city: 'Miasto',
+      island: 'Wyspa',
+      world: 'Świat',
+      advisors: 'Doradcy',
+      more: 'Więcej',
+      buildings: 'Budynki',
+      cities: 'Moje miasta',
+      trade: 'Miasta i handel',
+      military: 'Wojsko',
+      research: 'Badania',
+      diplomacy: 'Dyplomacja',
+      news: 'Nowości',
+      info: 'Informacje i działania',
+      cityMenu: 'Menu miasta',
+      gameMenu: 'Menu gry',
+      view: 'Widok',
+      desktop: 'Przełącz na widok komputerowy',
+      phone: 'Widok telefonu',
+      diag: 'Kopiuj diagnostykę',
+      copied: 'Skopiowano',
+      close: 'Zamknij',
+      prev: 'Poprzednie miasto',
+      next: 'Następne miasto',
+      size: 'Rozmiar tekstu',
+      none: 'Nic tu nie ma',
+      newer: 'Nowa wersja Phone View',
+      how: 'Jak zaktualizować',
+      oldCopy:
+        'Działa stara kopia Ikariam Phone View. Usuń ją z folderu Userscripts i odśwież stronę.',
+    },
+    // Portuguese
+    pt: {
+      ownName: 'Português',
+      language: 'Idioma',
+      automatic: 'Automático',
+      city: 'Cidade',
+      island: 'Ilha',
+      world: 'Mundo',
+      advisors: 'Conselheiros',
+      more: 'Mais',
+      buildings: 'Edifícios',
+      cities: 'Minhas cidades',
+      trade: 'Cidades e comércio',
+      military: 'Exército',
+      research: 'Pesquisa',
+      diplomacy: 'Diplomacia',
+      news: 'Novidades',
+      info: 'Informações e ações',
+      cityMenu: 'Menu da cidade',
+      gameMenu: 'Menu do jogo',
+      view: 'Visualização',
+      desktop: 'Mudar para a versão de computador',
+      phone: 'Versão para celular',
+      diag: 'Copiar diagnóstico',
+      copied: 'Copiado',
+      close: 'Fechar',
+      prev: 'Cidade anterior',
+      next: 'Próxima cidade',
+      size: 'Tamanho do texto',
+      none: 'Não há nada aqui',
+      newer: 'Nova versão do Phone View',
+      how: 'Como atualizar',
+      oldCopy:
+        'Uma cópia antiga do Ikariam Phone View está em execução. Apague-a da pasta Userscripts e recarregue a página.',
+    },
+    // Romanian
+    ro: {
+      ownName: 'Română',
+      language: 'Limbă',
+      automatic: 'Automat',
+      city: 'Oraș',
+      island: 'Insulă',
+      world: 'Lume',
+      advisors: 'Consilieri',
+      more: 'Mai mult',
+      buildings: 'Clădiri',
+      cities: 'Orașele mele',
+      trade: 'Orașe și comerț',
+      military: 'Armată',
+      research: 'Cercetare',
+      diplomacy: 'Diplomație',
+      news: 'Noutăți',
+      info: 'Informații și acțiuni',
+      cityMenu: 'Meniul orașului',
+      gameMenu: 'Meniul jocului',
+      view: 'Vizualizare',
+      desktop: 'Comută la versiunea pentru computer',
+      phone: 'Versiunea pentru telefon',
+      diag: 'Copiază diagnosticul',
+      copied: 'Copiat',
+      close: 'Închide',
+      prev: 'Orașul anterior',
+      next: 'Orașul următor',
+      size: 'Mărimea textului',
+      none: 'Nu este nimic aici',
+      newer: 'Versiune nouă de Phone View',
+      how: 'Cum actualizezi',
+      oldCopy:
+        'Rulează o copie veche a Ikariam Phone View. Șterge-o din dosarul Userscripts și reîncarcă pagina.',
+    },
+    // Russian
+    ru: {
+      ownName: 'Русский',
+      language: 'Язык',
+      automatic: 'Автоматически',
+      city: 'Город',
+      island: 'Остров',
+      world: 'Мир',
+      advisors: 'Советники',
+      more: 'Ещё',
+      buildings: 'Здания',
+      cities: 'Мои города',
+      trade: 'Города и торговля',
+      military: 'Армия',
+      research: 'Исследования',
+      diplomacy: 'Дипломатия',
+      news: 'Новое',
+      info: 'Информация и действия',
+      cityMenu: 'Меню города',
+      gameMenu: 'Меню игры',
+      view: 'Вид',
+      desktop: 'Перейти к виду для компьютера',
+      phone: 'Вид для телефона',
+      diag: 'Скопировать диагностику',
+      copied: 'Скопировано',
+      close: 'Закрыть',
+      prev: 'Предыдущий город',
+      next: 'Следующий город',
+      size: 'Размер текста',
+      none: 'Здесь ничего нет',
+      newer: 'Новая версия Phone View',
+      how: 'Как обновить',
+      oldCopy:
+        'Работает старая копия Ikariam Phone View. Удалите её из папки Userscripts и перезагрузите страницу.',
+    },
+    // Slovak
+    sk: {
+      ownName: 'Slovenčina',
+      language: 'Jazyk',
+      automatic: 'Automaticky',
+      city: 'Mesto',
+      island: 'Ostrov',
+      world: 'Svet',
+      advisors: 'Poradcovia',
+      more: 'Viac',
+      buildings: 'Budovy',
+      cities: 'Moje mestá',
+      trade: 'Mestá a obchod',
+      military: 'Vojsko',
+      research: 'Výskum',
+      diplomacy: 'Diplomacia',
+      news: 'Novinky',
+      info: 'Informácie a akcie',
+      cityMenu: 'Ponuka mesta',
+      gameMenu: 'Ponuka hry',
+      view: 'Zobrazenie',
+      desktop: 'Prepnúť na zobrazenie pre počítač',
+      phone: 'Zobrazenie pre telefón',
+      diag: 'Kopírovať diagnostiku',
+      copied: 'Skopírované',
+      close: 'Zavrieť',
+      prev: 'Predchádzajúce mesto',
+      next: 'Ďalšie mesto',
+      size: 'Veľkosť textu',
+      none: 'Nič tu nie je',
+      newer: 'Nová verzia Phone View',
+      how: 'Ako aktualizovať',
+      oldCopy:
+        'Beží stará kópia Ikariam Phone View. Odstráň ju z priečinka Userscripts a načítaj stránku znova.',
+    },
+    // Slovenian
+    sl: {
+      ownName: 'Slovenščina',
+      language: 'Jezik',
+      automatic: 'Samodejno',
+      city: 'Mesto',
+      island: 'Otok',
+      world: 'Svet',
+      advisors: 'Svetovalci',
+      more: 'Več',
+      buildings: 'Zgradbe',
+      cities: 'Moja mesta',
+      trade: 'Mesta in trgovina',
+      military: 'Vojska',
+      research: 'Raziskave',
+      diplomacy: 'Diplomacija',
+      news: 'Novosti',
+      info: 'Informacije in dejanja',
+      cityMenu: 'Meni mesta',
+      gameMenu: 'Meni igre',
+      view: 'Pogled',
+      desktop: 'Preklopi na računalniški pogled',
+      phone: 'Telefonski pogled',
+      diag: 'Kopiraj diagnostiko',
+      copied: 'Kopirano',
+      close: 'Zapri',
+      prev: 'Prejšnje mesto',
+      next: 'Naslednje mesto',
+      size: 'Velikost besedila',
+      none: 'Tukaj ni ničesar',
+      newer: 'Nova različica Phone View',
+      how: 'Kako posodobiti',
+      oldCopy:
+        'Deluje stara kopija Ikariam Phone View. Izbriši jo iz mape Userscripts in znova naloži stran.',
+    },
+    // Serbian
+    sr: {
+      ownName: 'Srpski',
+      language: 'Jezik',
+      automatic: 'Automatski',
+      city: 'Grad',
+      island: 'Ostrvo',
+      world: 'Svet',
+      advisors: 'Savetnici',
+      more: 'Više',
+      buildings: 'Zgrade',
+      cities: 'Moji gradovi',
+      trade: 'Gradovi i trgovina',
+      military: 'Vojska',
+      research: 'Istraživanje',
+      diplomacy: 'Diplomatija',
+      news: 'Novosti',
+      info: 'Informacije i radnje',
+      cityMenu: 'Meni grada',
+      gameMenu: 'Meni igre',
+      view: 'Prikaz',
+      desktop: 'Pređi na prikaz za računar',
+      phone: 'Prikaz za telefon',
+      diag: 'Kopiraj dijagnostiku',
+      copied: 'Kopirano',
+      close: 'Zatvori',
+      prev: 'Prethodni grad',
+      next: 'Sledeći grad',
+      size: 'Veličina teksta',
+      none: 'Ovde nema ničega',
+      newer: 'Nova verzija Phone View',
+      how: 'Kako ažurirati',
+      oldCopy:
+        'Radi stara kopija Ikariam Phone View. Obriši je iz fascikle Userscripts i ponovo učitaj stranicu.',
+    },
+    // Swedish
+    sv: {
+      ownName: 'Svenska',
+      language: 'Språk',
+      automatic: 'Automatiskt',
+      city: 'Stad',
+      island: 'Ö',
+      world: 'Värld',
+      advisors: 'Rådgivare',
+      more: 'Mer',
+      buildings: 'Byggnader',
+      cities: 'Mina städer',
+      trade: 'Städer och handel',
+      military: 'Militär',
+      research: 'Forskning',
+      diplomacy: 'Diplomati',
+      news: 'Nytt',
+      info: 'Info och åtgärder',
+      cityMenu: 'Stadsmeny',
+      gameMenu: 'Spelmeny',
+      view: 'Visning',
+      desktop: 'Byt till datorvy',
+      phone: 'Telefonvy',
+      diag: 'Kopiera diagnostik',
+      copied: 'Kopierat',
+      close: 'Stäng',
+      prev: 'Föregående stad',
+      next: 'Nästa stad',
+      size: 'Textstorlek',
+      none: 'Här finns inget',
+      newer: 'Ny version av Phone View',
+      how: 'Så uppdaterar du',
+      oldCopy:
+        'En gammal kopia av Ikariam Phone View körs. Ta bort den från mappen Userscripts och ladda om sidan.',
+    },
+    // Turkish
+    tr: {
+      ownName: 'Türkçe',
+      language: 'Dil',
+      automatic: 'Otomatik',
+      city: 'Şehir',
+      island: 'Ada',
+      world: 'Dünya',
+      advisors: 'Danışmanlar',
+      more: 'Diğer',
+      buildings: 'Binalar',
+      cities: 'Şehirlerim',
+      trade: 'Şehirler ve ticaret',
+      military: 'Ordu',
+      research: 'Araştırma',
+      diplomacy: 'Diplomasi',
+      news: 'Yenilikler',
+      info: 'Bilgi ve işlemler',
+      cityMenu: 'Şehir menüsü',
+      gameMenu: 'Oyun menüsü',
+      view: 'Görünüm',
+      desktop: 'Bilgisayar görünümüne geç',
+      phone: 'Telefon görünümü',
+      diag: 'Tanılama bilgilerini kopyala',
+      copied: 'Kopyalandı',
+      close: 'Kapat',
+      prev: 'Önceki şehir',
+      next: 'Sonraki şehir',
+      size: 'Yazı boyutu',
+      none: 'Burada bir şey yok',
+      newer: 'Yeni Phone View sürümü',
+      how: 'Nasıl güncellenir',
+      oldCopy:
+        "Ikariam Phone View'ün eski bir kopyası çalışıyor. Onu Userscripts klasöründen sil ve sayfayı yenile.",
+    },
+    // Traditional Chinese
+    zh: {
+      ownName: '繁體中文',
+      language: '語言',
+      automatic: '自動',
+      city: '城市',
+      island: '島嶼',
+      world: '世界',
+      advisors: '顧問',
+      more: '更多',
+      buildings: '建築',
+      cities: '我的城市',
+      trade: '城市與貿易',
+      military: '軍事',
+      research: '研究',
+      diplomacy: '外交',
+      news: '新消息',
+      info: '資訊與操作',
+      cityMenu: '城市選單',
+      gameMenu: '遊戲選單',
+      view: '檢視',
+      desktop: '切換到電腦版',
+      phone: '手機版',
+      diag: '複製診斷資訊',
+      copied: '已複製',
+      close: '關閉',
+      prev: '上一個城市',
+      next: '下一個城市',
+      size: '文字大小',
+      none: '這裡沒有內容',
+      newer: 'Phone View 有新版本',
+      how: '如何更新',
+      oldCopy:
+        '舊版的 Ikariam Phone View 正在執行。請從 Userscripts 資料夾刪除它，然後重新載入頁面。',
+    },
+  };
+  // Gameforge names some languages after a country.
+  const LANGUAGE_OF_CODE = {
+    ae: 'ar',
+    br: 'pt',
+    cz: 'cs',
+    dk: 'da',
+    gr: 'el',
+    il: 'he',
+    se: 'sv',
+    si: 'sl',
+    tw: 'zh',
+    us: 'en',
+    yu: 'sr',
+  };
+  // The game's word for "help" in its top menu. Players can choose another language than the
+  // server's in the game's options, and the word changes with it. Only the Latvian one was read
+  // from a real page; an unknown word is no problem, the next clue is used then.
+  const LANGUAGES_OF_HELP = {
+    help: ['en', 'nl'],
+    hilfe: ['de'],
+    palīdzība: ['lv'],
+    aide: ['fr'],
+    ayuda: ['es'],
+    aiuto: ['it'],
+    ajuda: ['pt'],
+    ajutor: ['ro'],
+    hjælp: ['da'],
+    hjelp: ['no'],
+    hjälp: ['sv'],
+    pagalba: ['lt'],
+    pomoc: ['pl', 'cs', 'sk'],
+    pomoč: ['sl'],
+    pomoć: ['sr'],
+    помощь: ['ru'],
+    помощ: ['bg'],
+    βοήθεια: ['el'],
+    yardım: ['tr'],
+  };
+  const readCode = (pattern, text) => {
+    const match = pattern.exec(text || '');
+    return match ? LANGUAGE_OF_CODE[match[1]] || match[1] : '';
+  };
+  // Which language the game is shown in: by a word on the page, then by its styles, which have
+  // names such as compiled-lv-city.css, then by the server's address.
+  function detectLanguage() {
+    const styleLanguage = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+      .map((styleLink) => readCode(/compiled-([a-z]{2})-/, styleLink.getAttribute('href')))
+      .find((code) => TEXTS[code]);
+    const serverLanguage = readCode(/-([a-z]{2})\./, location.hostname);
+    const helpLink = document.querySelector('#GF_toolbar .ikhelp a');
+    const helpWord = helpLink ? helpLink.textContent.trim().toLowerCase() : '';
+    const possible = LANGUAGES_OF_HELP[helpWord] || [];
+    const likely = [styleLanguage, serverLanguage].filter((code) => TEXTS[code]);
+    return likely.find((code) => possible.includes(code)) || possible[0] || likely[0] || 'en';
+  }
+
   function main() {
     if (!document.getElementById('worldview')) {
       return; // login or error page
     }
-    if (isOldCopyRunning) {
-      const warning = document.createElement('div');
-      warning.style.cssText =
-        'position:fixed;left:0;right:0;top:0;z-index:2147483646;padding:14px;background:#a3261b;color:#fff;font:600 16px sans-serif';
-      warning.textContent = isLatvian
-        ? 'Darbojas veca Ikariam Phone View kopija. Izdzēs to Userscripts mapē un pārlādē lapu.'
-        : 'An old copy of Ikariam Phone View is running. Delete it from the Userscripts folder and reload.';
-      warning.onclick = () => warning.remove();
-      document.body.appendChild(warning);
-      return;
-    }
-
     /* ---------- settings ---------- */
     const store = {
       get(name, fallback) {
@@ -104,65 +1095,23 @@
         }
       },
     };
-    const texts = isLatvian
-      ? {
-          city: 'Pilsēta',
-          island: 'Sala',
-          world: 'Pasaule',
-          advisors: 'Padomnieki',
-          more: 'Vairāk',
-          buildings: 'Ēkas',
-          cities: 'Manas pilsētas',
-          trade: 'Pilsētas un tirdzniecība',
-          military: 'Militārais',
-          research: 'Pētniecība',
-          diplomacy: 'Diplomātija',
-          news: 'Jaunumi',
-          info: 'Info un darbības',
-          cityMenu: 'Pilsētas izvēlne',
-          gameMenu: 'Spēles izvēlne',
-          view: 'Skats',
-          desktop: 'Pārslēgt uz datora skatu',
-          phone: 'Telefona skats',
-          diag: 'Kopēt diagnostiku',
-          copied: 'Nokopēts',
-          close: 'Aizvērt',
-          prev: 'Iepriekšējā pilsēta',
-          next: 'Nākamā pilsēta',
-          size: 'Teksta izmērs',
-          none: 'Šeit nekā nav',
-          newer: 'Pieejama jauna Phone View versija',
-          how: 'Kā atjaunināt',
-        }
-      : {
-          city: 'City',
-          island: 'Island',
-          world: 'World',
-          advisors: 'Advisors',
-          more: 'More',
-          buildings: 'Buildings',
-          cities: 'My cities',
-          trade: 'Cities and trade',
-          military: 'Military',
-          research: 'Research',
-          diplomacy: 'Diplomacy',
-          news: 'News',
-          info: 'Info and actions',
-          cityMenu: 'City menu',
-          gameMenu: 'Game menu',
-          view: 'View',
-          desktop: 'Switch to desktop view',
-          phone: 'Phone view',
-          diag: 'Copy diagnostics',
-          copied: 'Copied',
-          close: 'Close',
-          prev: 'Previous city',
-          next: 'Next city',
-          size: 'Text size',
-          none: 'Nothing here',
-          newer: 'New Phone View version',
-          how: 'How to update',
-        };
+
+    // chosen under More > Language; empty means the language of the game
+    const chosenLanguage = TEXTS[store.get('language', '')] ? store.get('language', '') : '';
+    const language = chosenLanguage || detectLanguage();
+    const texts = TEXTS[language];
+    // Arabic and Hebrew: our lists and texts run from right to left. The bars keep their order.
+    const textDirection = language === 'ar' || language === 'he' ? 'rtl' : 'ltr';
+
+    if (isOldCopyRunning) {
+      const warning = document.createElement('div');
+      warning.style.cssText =
+        'position:fixed;left:0;right:0;top:0;z-index:2147483646;padding:14px;background:#a3261b;color:#fff;font:600 16px sans-serif';
+      warning.textContent = texts.oldCopy;
+      warning.onclick = () => warning.remove();
+      document.body.appendChild(warning);
+      return;
+    }
 
     /* ---------- small helpers ---------- */
     const find = (selector, parent) => (parent || document).querySelector(selector);
@@ -714,6 +1663,12 @@ html.ipv #popupMessage > .popupMessage {
   box-sizing: border-box;
   font-family: -apple-system, system-ui, sans-serif;
 }
+.ipv-ui {
+  direction: ltr;
+}
+.ipv-ui[dir='rtl'] {
+  direction: rtl;
+}
 .ipv-ui button {
   appearance: none;
   -webkit-appearance: none;
@@ -841,6 +1796,11 @@ html.ipv #popupMessage > .popupMessage {
   font-weight: 600;
   position: relative;
 }
+@media (max-width: 359px) {
+  #ipv-nav button {
+    font-size: 10px;
+  }
+}
 #ipv-nav .nav-picture {
   height: 32px;
   display: flex;
@@ -928,6 +1888,7 @@ html.ipv-win #ipv-aa {
 #ipv-sheet {
   position: fixed;
   inset: 0;
+  text-align: start;
   z-index: 2147482700;
   background: rgba(40, 20, 0, 0.5);
   display: flex;
@@ -951,7 +1912,7 @@ html.ipv-win #ipv-aa {
   color: #fff6dc;
   font-weight: 700;
   font-size: 17px;
-  padding-left: 16px;
+  padding-inline-start: 16px;
 }
 #ipv-sheet .head span {
   flex: 1;
@@ -979,8 +1940,9 @@ html.ipv-win #ipv-aa {
   position: relative;
   width: 100%;
   min-height: 50px;
-  padding: 4px 16px 4px 12px;
-  text-align: left;
+  padding-block: 4px;
+  padding-inline: 12px 16px;
+  text-align: start;
   font-size: 16px;
   font-weight: 600;
   display: flex;
@@ -1417,6 +2379,7 @@ html.ipv-land #ipv-sheet .item {
       closeSheet();
       const sheet = make('div', 'ipv-ui');
       sheet.id = 'ipv-sheet';
+      sheet.dir = textDirection;
       sheet.setAttribute('role', 'dialog');
       sheet.setAttribute('aria-label', title);
       const card = make('div', 'card');
@@ -1567,6 +2530,25 @@ html.ipv-land #ipv-sheet .item {
       );
       return copyPicture(find('.image', menuItem)) || icon(ICONS[entry ? entry[1] : 'other']);
     }
+    function openLanguageSheet() {
+      const body = openSheet(texts.language);
+      const addLanguage = (code, name) =>
+        addItem(
+          body,
+          icon(ICONS.world),
+          name,
+          () => {
+            store.set('language', code);
+            location.reload();
+          },
+          '',
+          code === chosenLanguage,
+        );
+      addLanguage('', texts.automatic);
+      Object.keys(TEXTS)
+        .sort((a, b) => TEXTS[a].ownName.localeCompare(TEXTS[b].ownName))
+        .forEach((code) => addLanguage(code, TEXTS[code].ownName));
+    }
     function openMoreSheet() {
       const body = openSheet(texts.more);
       const addMenu = (title, selector) => {
@@ -1604,6 +2586,13 @@ html.ipv-land #ipv-sheet .item {
         store.set('off', '1');
         location.reload();
       });
+      addItem(
+        body,
+        icon(ICONS.world),
+        texts.language,
+        openLanguageSheet,
+        chosenLanguage ? texts.ownName : texts.automatic,
+      );
       addItem(body, icon(ICONS.copy), texts.diag, copyDiagnostics);
       if (findNewerVersion()) {
         addItem(
@@ -2478,6 +3467,12 @@ html.ipv-land #ipv-sheet .item {
         'classes=' + root.className,
         'cam=' + [camera.scale, camera.x, camera.y].map((value) => value.toFixed(2)).join(','),
         'cities=' + findCities().length,
+        'language=' + language + ' chosen=' + (chosenLanguage || 'no'),
+        'help=' + cleanText((find('#GF_toolbar .ikhelp') || {}).textContent),
+        'styles=' +
+          findAll('link[rel="stylesheet"]')
+            .map((link) => (link.getAttribute('href') || '').split('/').pop().slice(0, 40))
+            .join(' '),
         'latest=' + (store.get('latest', '') || 'unknown'),
         'box=' + JSON.stringify(camera.box),
         'missing=' +
@@ -2555,6 +3550,7 @@ html.ipv-land #ipv-sheet .item {
       }
       const notice = make('div', 'ipv-ui');
       notice.id = 'ipv-new';
+      notice.dir = textDirection;
       notice.setAttribute('role', 'status');
       const link = make('a', '', texts.how);
       link.href = GUIDE;
