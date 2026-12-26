@@ -2,6 +2,10 @@
 
 The newest version is at the top. [How to update](docs/install-iphone.md#update-to-a-new-version).
 
+## 1.9.0 (27 December 2026)
+
+- The lists that slide up show pictures: the game's own for the advisors, the city menu and the buildings, and drawn symbols for the rest.
+
 ## 1.8.1 (26 December 2026)
 
 - The town hall no longer shows the boxes for cancelling an upgrade and renaming the city before you open them.

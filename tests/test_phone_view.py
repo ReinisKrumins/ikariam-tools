@@ -19,6 +19,11 @@ UPRIGHT = {'width': 396, 'height': 716}
 SIDEWAYS = {'width': 859, 'height': 295}
 # L is the stand-in page's list of what the game was asked to do.
 READ_MENU = "[...document.querySelectorAll('#ipv-sheet .item')].map((item) => item.innerText)"
+ITEMS_WITHOUT_PICTURE = """
+    [...document.querySelectorAll('#ipv-sheet .item')]
+      .filter((item) => !item.querySelector('.picture > *'))
+      .map((item) => item.innerText)
+"""
 READ_TRANSPORTS = "[document.getElementById('js_transportPanel').style.display, L.splice(0)]"
 OPEN_WINDOW = "document.getElementById('js_transportPanel').style.display = 'none'; openAc()"
 SHOW_NOTES = """
@@ -42,6 +47,7 @@ async def check_menus(page, save_picture):
     menu = await page.evaluate(READ_MENU)
     assert menu, 'the More menu is empty'
     print('menu', menu)
+    assert not await page.evaluate(ITEMS_WITHOUT_PICTURE), 'entries without a picture'
     await page.tap('#ipv-sheet .item >> nth=0')
     await page.wait_for_timeout(300)
     await save_picture(3)

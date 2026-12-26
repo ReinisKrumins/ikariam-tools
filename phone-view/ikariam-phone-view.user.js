@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.8.1
+// @version      1.9.0
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -25,7 +25,7 @@
   const isLatvian = /-lv\./.test(location.hostname);
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.8.1';
+  const VERSION = '1.9.0';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -231,6 +231,21 @@
       ship: 'M3 16h18l-3 5H6zM12 3v13M12 4q7 4 6 9h-6M12 7q-5 2-6 6h6',
       close: 'M6 6l12 12M18 6L6 18',
       down: 'M6 9l6 6 6-6',
+      player: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21q1-7 8-7t8 7',
+      help: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3q-1 .5-1 1.7M12 17v.01',
+      ambrosia: 'M8 3h8M9 3v5q-4 2-4 7 0 6 7 6t7-6q0-5-4-7V3M5.5 14h13',
+      highscore: 'M7 4h10v6a5 5 0 0 1-10 0zM7 6H4q0 5 4 5M17 6h3q0 5-4 5M12 15v5M8 20h8',
+      options:
+        'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4M9 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4',
+      notes: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',
+      forum: 'M4 5h16v11h-9l-5 4v-4H4zM8 10h8',
+      logout: 'M13 4H5v16h8M10 12h11M17 8l4 4-4 4',
+      version: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v6M12 7.5v.01',
+      serverTime: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 3',
+      desktop: 'M3 4h18v12H3zM12 16v4M8 20h8',
+      copy: 'M9 8h11v13H9zM15 8V3H4v13h5',
+      update: 'M12 4v11M7 11l5 5 5-5M4 20h16',
+      other: 'M12 4l8 8-8 8-8-8z',
     };
 
     /* ---------- desktop view: only a button to come back ---------- */
@@ -928,7 +943,7 @@ html.ipv-win #ipv-aa {
   position: relative;
   width: 100%;
   min-height: 50px;
-  padding: 10px 16px;
+  padding: 4px 16px 4px 12px;
   text-align: left;
   font-size: 16px;
   font-weight: 600;
@@ -937,6 +952,23 @@ html.ipv-win #ipv-aa {
   justify-content: space-between;
   gap: 12px;
   border-bottom: 1px solid #ead9ae;
+}
+#ipv-sheet .item .label {
+  flex: 1;
+  min-width: 0;
+}
+#ipv-sheet .item .picture {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7c4a1b;
+}
+#ipv-sheet .item .picture > span {
+  flex: none;
+  background-repeat: no-repeat;
 }
 #ipv-sheet .item small {
   font-size: 13px;
@@ -1353,9 +1385,33 @@ html.ipv-land #ipv-sheet .item {
         sheet.remove();
       }
     }
-    function addItem(body, text, action, note, isCurrent) {
+    const PICTURE_SIZE = 44;
+    // Shows the picture that the game has on one of its own elements, small enough for a list.
+    // Many of them are one part of a larger picture, so size and position are copied as well.
+    // Returns nothing when the game shows no picture there.
+    function copyPicture(element) {
+      const style = element && getComputedStyle(element);
+      const width = style ? parseFloat(style.width) : 0;
+      const height = style ? parseFloat(style.height) : 0;
+      if (!width || !height || style.backgroundImage === 'none') {
+        return null;
+      }
+      const picture = make('span');
+      picture.style.width = width + 'px';
+      picture.style.height = height + 'px';
+      picture.style.backgroundImage = style.backgroundImage;
+      picture.style.backgroundPosition = style.backgroundPosition;
+      picture.style.backgroundSize = style.backgroundSize;
+      const scale = Math.min(1, PICTURE_SIZE / width, PICTURE_SIZE / height);
+      picture.style.transform = `scale(${scale.toFixed(4)})`;
+      return picture;
+    }
+    function addItem(body, picture, text, action, note, isCurrent) {
       const button = make('button', 'item' + (isCurrent ? ' on' : ''));
-      button.appendChild(make('span', '', text));
+      const pictureBox = make('span', 'picture');
+      pictureBox.setAttribute('aria-hidden', 'true');
+      pictureBox.appendChild(picture);
+      button.append(pictureBox, make('span', 'label', text));
       if (note) {
         button.appendChild(make('small', '', note));
       }
@@ -1372,6 +1428,7 @@ html.ipv-land #ipv-sheet .item {
       cityItems.forEach((cityItem, index) =>
         addItem(
           body,
+          icon(ICONS.city),
           cleanText(cityItem.textContent),
           () => {
             if (index !== current) {
@@ -1400,7 +1457,8 @@ html.ipv-land #ipv-sheet .item {
           continue;
         }
         buildingCount++;
-        addItem(body, text, () => press(link));
+        const image = document.getElementById('js_CityPosition' + position + 'Img');
+        addItem(body, copyPicture(image) || icon(ICONS.city), text, () => press(link));
       }
       if (!buildingCount) {
         body.appendChild(make('p', '', texts.none));
@@ -1421,9 +1479,36 @@ html.ipv-land #ipv-sheet .item {
       ADVISORS.forEach(([textName, advisor]) => {
         const link = document.getElementById('js_GlobalMenu_' + advisor);
         if (link) {
-          addItem(body, texts[textName], () => press(link), hasNews(advisor) ? texts.news : '');
+          addItem(
+            body,
+            copyPicture(link) || icon(ICONS.advisors),
+            texts[textName],
+            () => press(link),
+            hasNews(advisor) ? texts.news : '',
+          );
         }
       });
+    }
+    // The game's top menu has only words, so its entries get a drawn symbol,
+    // chosen by the entry's class or, when it has none, by the page it opens.
+    const TOOLBAR_ICONS = [
+      ['.avatarName', 'player'],
+      ['.ikhelp', 'help'],
+      ['.premium', 'ambrosia'],
+      ['.highscore', 'highscore'],
+      ['.options', 'options'],
+      ['.notes', 'notes'],
+      ['.forum', 'forum'],
+      ['.logout', 'logout'],
+      ['.version', 'version'],
+      ['.serverTime', 'serverTime'],
+      ['a[href*="view=avatarDetails"]', 'player'],
+    ];
+    function makeMenuPicture(menuItem) {
+      const entry = TOOLBAR_ICONS.find(
+        ([selector]) => menuItem.matches(selector) || find(selector, menuItem),
+      );
+      return copyPicture(find('.image', menuItem)) || icon(ICONS[entry ? entry[1] : 'other']);
     }
     function openMoreSheet() {
       const body = openSheet(texts.more);
@@ -1445,25 +1530,28 @@ html.ipv-land #ipv-sheet .item {
             cleanText(link.title || menuItem.title);
           if (text && text.length < 60 && !seen.has(text)) {
             seen.add(text);
-            found.push([text, find('[onclick]', menuItem) || link]);
+            found.push([makeMenuPicture(menuItem), text, find('[onclick]', menuItem) || link]);
           }
         });
         if (found.length) {
           body.appendChild(make('h4', '', title));
         }
-        found.forEach(([text, target]) => addItem(body, text, () => press(target)));
+        found.forEach(([picture, text, target]) =>
+          addItem(body, picture, text, () => press(target)),
+        );
       };
       addMenu(texts.cityMenu, '#js_viewCityMenu li');
       addMenu(texts.gameMenu, '#GF_toolbar li');
       body.appendChild(make('h4', '', texts.view));
-      addItem(body, texts.desktop, () => {
+      addItem(body, icon(ICONS.desktop), texts.desktop, () => {
         store.set('off', '1');
         location.reload();
       });
-      addItem(body, texts.diag, copyDiagnostics);
+      addItem(body, icon(ICONS.copy), texts.diag, copyDiagnostics);
       if (findNewerVersion()) {
         addItem(
           body,
+          icon(ICONS.update),
           texts.how,
           () => window.open(GUIDE, '_blank', 'noopener,noreferrer'),
           findNewerVersion(),
