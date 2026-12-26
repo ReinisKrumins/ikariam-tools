@@ -10,7 +10,7 @@ CELLS = '<td><div style="width:50px;height:50px;margin:auto"></div></td>'
 PAGE = f"""<!DOCTYPE html><html><head><style>
 .content {{ overflow:hidden }} .stats li {{ float:left; width:296px; height:38px }}
 .table01 {{ table-layout:fixed }} td {{ border:2px solid #ccc; padding:4px 5px; width:63px }}
-.buildingDescription {{ border:3px solid #a63 }}
+.buildingDescription {{ border:3px solid #a63 }} .invisible {{ display:none }}
 </style></head><body id="city"><div id="container"><div id="worldview"></div>
 <div class="templateView" id="units_c"><div class="mainContentBox" id="units"><div class="mainHeader"><h3>Units</h3></div>
 <div class="mainContentScroll"><div class="mainContent">
@@ -20,6 +20,8 @@ PAGE = f"""<!DOCTYPE html><html><head><style>
 <div class="contentBox01h" id="shrunk"><h3 class="header">Workers</h3><div class="content">
 <div class="slider" id="slider" style="width:560px;height:30px"></div><div id="late" style="height:20px"></div>
 <div id="floating" style="float:left;width:660px;height:120px"></div></div></div>
+<div class="contentBox01h" id="closed"><h3 class="header">Rename</h3><div class="content">
+<div class="slider" style="width:560px;height:30px"></div></div></div>
 <div class="contentBox01h" id="next"><h3 class="header">Production</h3><div class="content" id="nextContent">
 <table id="bars" style="width:680px"><tr><td>Amphitheatre</td><td>12</td><td class="bar_cell" id="bar" style="width:340px"></td><td id="time">4h</td></tr></table>
 </div></div>
@@ -67,6 +69,12 @@ async def main():
             sizes = await page.evaluate(MEASURE)
             assert sizes['wide'] <= sizes['content'] + 1, ('table cut off', width, sizes)
             assert sizes['list'] <= sizes['frame'], ('list outside its frame', width, sizes)
+            closed = page.locator('#closed')
+            assert await closed.is_visible()
+            await closed.evaluate("box => box.classList.add('invisible')")
+            assert not await closed.is_visible(), ('hidden box is shown', width)
+            await page.wait_for_timeout(600)
+            sizes = await page.evaluate(MEASURE)
             check_boxes(sizes, width)
             # the game fills in the rest of a box later
             await page.evaluate("document.querySelector('#late').style.height = '200px'")
