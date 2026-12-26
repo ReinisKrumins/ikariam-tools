@@ -2,6 +2,13 @@
 
 The newest version is at the top. [How to update](docs/install-iphone.md#update-to-a-new-version).
 
+## 1.8.0 (26 December 2026)
+
+- Boxes in game windows no longer cover the box below them, for example in the sawmill, mine, shipyard, transport, plunder and defend windows.
+- Windows that were tiny or cut off at the right now fit: town hall, research and military advisors, pirate fortress, shrine, inventory, barbarian village, building plot, colony and battle report.
+- The time that a bonus still runs no longer covers the numbers in the production buildings.
+- The two offers in the warehouse no longer cover the table below them.
+
 ## 1.7.2 (26 December 2026)
 
 - Unit tables that are too wide are made smaller, so no columns are cut off.

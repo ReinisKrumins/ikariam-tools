@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.7.2
+// @version      1.8.0
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -25,7 +25,7 @@
   const isLatvian = /-lv\./.test(location.hostname);
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.7.2';
+  const VERSION = '1.8.0';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -441,6 +441,41 @@ html.ipv .mainContent .buildingDescription {
   height: auto !important;
   display: flow-root !important;
 } /* the frame goes around its floating lists too */
+/* two offers under each other need the room of two */
+html.ipv .mainContent .contentBox01h:not(.ipv-whole) :is(.premiumOfferBox, .premiumOffer) {
+  height: auto !important;
+  display: flow-root !important;
+}
+/* a box shrunk as one picture goes around its floating parts, or they push the next box aside */
+html.ipv .mainContent .ipv-whole {
+  display: flow-root !important;
+}
+/* in the barbarian village the advertisement gets the size of the village on the island */
+html.ipv .mainContent .ihh-banner-link {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+}
+/* the battle report's text version */
+html.ipv #militaryReportExport .mainContent .contentBox02h {
+  width: auto !important;
+  background: none !important;
+  border: 1px solid #cfa566 !important;
+}
+html.ipv #militaryReportExport .mainContent .contentBox02h > :is(.header, .content) {
+  width: auto !important;
+  background: none !important;
+}
+html.ipv #militaryReportExport .mainContent .contentBox02h > .header {
+  background: #efd3a0 !important;
+}
+html.ipv #militaryReportExport .mainContent textarea {
+  width: calc(var(--ipv-w, 480px) * 0.88) !important;
+  box-sizing: border-box !important;
+}
+html.ipv #militaryReportExport .mainContent .contentBox02h > .footer {
+  display: none !important;
+}
 /* The building picture on a window's corner: the game draws it as .templateView::before (40px building)
    and ::after (50px frame), 145px below the window's own origin. Both go into the title bar. */
 html.ipv #container .templateView::before,
@@ -1457,7 +1492,8 @@ html.ipv-land #ipv-sheet .item {
     // The game gives its pictures, columns and tables fixed desktop widths. Whatever sticks out past
     // the right edge is narrowed, or moved under its neighbour when too little room is left beside it.
     let changedStyles = [];
-    let scaledElements = new Set();
+    // how much smaller each scaled element is drawn, and the gap that is left under it
+    let scaledElements = new Map();
     function setStyle(element, property, value) {
       changedStyles.push([
         element,
@@ -1480,8 +1516,33 @@ html.ipv-land #ipv-sheet .item {
       }
       changedStyles = [];
       findAll('.ipv-whole').forEach((element) => element.classList.remove('ipv-whole'));
-      scaledElements = new Set();
+      resizeWatcher.disconnect();
+      scaledElements = new Map();
     }
+    // Draws an element smaller, together with everything in it, and takes back the room it no longer needs.
+    function scaleElement(element, width, scale, gap) {
+      scaledElements.set(element, { scale, gap });
+      setStyle(element, 'transform-origin', '0 0');
+      setStyle(element, 'transform', 'scale(' + scale.toFixed(4) + ')');
+      setStyle(element, 'margin-right', -Math.ceil(width * (1 - scale)) + 'px');
+      setStyle(element, 'margin-bottom', findBottomMargin(element));
+      resizeWatcher.observe(element);
+    }
+    function findBottomMargin(element) {
+      const { scale, gap } = scaledElements.get(element);
+      return gap - Math.floor(element.offsetHeight * (1 - scale)) + 'px';
+    }
+    // The height changes when pictures arrive or a list is opened. With the old margin the next box
+    // would lie on top of this one.
+    function updateScaledHeights() {
+      [...scaledElements.keys()].forEach((element) => {
+        const margin = findBottomMargin(element);
+        if (element.style.marginBottom !== margin) {
+          element.style.setProperty('margin-bottom', margin, 'important');
+        }
+      });
+    }
+    const resizeWatcher = new ResizeObserver(updateScaledHeights);
     function narrowContent(content, layoutWidth, zoom) {
       const contentBox = content.getBoundingClientRect();
       const layoutPerPixel = layoutWidth / contentBox.width;
@@ -1507,15 +1568,10 @@ html.ipv-land #ipv-sheet .item {
           return; // too far out: the whole window is scaled instead
         }
         const width = (rightEdge - rowBox.left) * layoutPerPixel;
-        const height = row.offsetHeight;
-        scaledElements.add(row);
         setStyle(row, 'max-width', 'none');
         setStyle(row, 'width', Math.ceil(width) + 'px');
         setStyle(row, 'box-sizing', 'border-box');
-        setStyle(row, 'transform-origin', '0 0');
-        setStyle(row, 'transform', 'scale(' + scale.toFixed(4) + ')');
-        setStyle(row, 'margin-right', -Math.ceil(width * (1 - scale)) + 'px');
-        setStyle(row, 'margin-bottom', -Math.floor(height * (1 - scale)) + 'px');
+        scaleElement(row, width, scale, 0);
       };
       const findInnerRight = (element) => {
         const computed = getComputedStyle(element);
@@ -1534,14 +1590,9 @@ html.ipv-land #ipv-sheet .item {
           return;
         }
         const width = table.offsetWidth;
-        const height = table.offsetHeight;
-        scaledElements.add(table);
         setStyle(table, 'max-width', 'none');
         setStyle(table, 'width', width + 'px');
-        setStyle(table, 'transform-origin', '0 0');
-        setStyle(table, 'transform', 'scale(' + scale.toFixed(4) + ')');
-        setStyle(table, 'margin-right', -Math.ceil(width * (1 - scale)) + 'px');
-        setStyle(table, 'margin-bottom', -Math.floor(height * (1 - scale)) + 'px');
+        scaleElement(table, width, scale, 0);
       };
       const narrowTable = (table) => {
         setStyle(table, 'width', '100%');
@@ -1551,7 +1602,8 @@ html.ipv-land #ipv-sheet .item {
         setStyle(table, 'margin-left', '0');
         setStyle(table, 'margin-right', '0');
         findAll('td, th, col', table).forEach((cell) => {
-          setStyle(cell, 'width', 'auto');
+          // the bars of a production table need room for the time that is written on them
+          setStyle(cell, 'width', cell.classList.contains('bar_cell') ? '45%' : 'auto');
           setStyle(cell, 'min-width', '0');
           if (cell.tagName !== 'COL') {
             setStyle(cell, 'white-space', 'normal');
@@ -1592,8 +1644,9 @@ html.ipv-land #ipv-sheet .item {
             }
             continue;
           }
-          const edge =
-            child.tagName === 'TABLE' ? Math.min(rightLimit, findInnerRight(parent)) : rightLimit;
+          const edge = /^(TABLE|TEXTAREA|SELECT)$/.test(child.tagName)
+            ? Math.min(rightLimit, findInnerRight(parent))
+            : rightLimit;
           if (childBox.width && childBox.right > edge + 1.5) {
             const computed = getComputedStyle(child);
             const tagName = child.tagName;
@@ -1605,7 +1658,7 @@ html.ipv-land #ipv-sheet .item {
             } else if (computed.position === 'absolute' || computed.position === 'fixed') {
               shrinkRow(child);
             } else if (computed.display !== 'inline') {
-              narrowBox(child, (rightLimit - childBox.left) * layoutPerPixel);
+              narrowBox(child, (edge - childBox.left) * layoutPerPixel);
             }
           }
           if (scaledElements.has(parent)) {
@@ -1620,47 +1673,64 @@ html.ipv-land #ipv-sheet .item {
           }
         }
       };
+      const shrink = (box, width) => {
+        const boxBounds = box.getBoundingClientRect();
+        if (boxBounds.width && !scaledElements.has(box)) {
+          shrinkBox(box, width, (rightLimit - boxBounds.left) * layoutPerPixel, zoom);
+        }
+      };
       const SLIDERS = '.sliderinput, [class*="slider"], [id^="slider"]';
       findAll('.contentBox01h', content).forEach((box) => {
-        if (
-          scaledElements.has(box) ||
-          !find(SLIDERS, box) ||
-          findAll('.contentBox01h', box).some((innerBox) => find(SLIDERS, innerBox))
-        ) {
-          return;
+        const isInnermost = !findAll('.contentBox01h', box).some((inner) => find(SLIDERS, inner));
+        if (find(SLIDERS, box) && isInnermost) {
+          shrink(box, BOX_WIDTH);
         }
-        const boxBounds = box.getBoundingClientRect();
-        if (boxBounds.width) {
-          shrinkSliderBox(box, (rightLimit - boxBounds.left) * layoutPerPixel, zoom);
-        }
+      });
+      PLACED_BOXES.forEach(([selector, width]) => {
+        findAll(selector).forEach((box) => shrink(box, width));
       });
       narrowChildren(content);
     }
     let fittedKey = '';
     let extraWidth = 1;
-    // Boxes built around a slider (workers, scientists, training): everything in them is placed by hand
-    // relative to the box, so the box keeps its 680px layout and is shrunk as one picture.
-    const SLIDER_BOX_WIDTH = 680;
-    function shrinkSliderBox(box, roomLeft, zoom) {
+    // Boxes in which everything is placed by hand for the desktop width: those built around a slider
+    // (workers, scientists, training) and the ones listed here. Narrowing them makes their parts lie on
+    // top of each other, so they keep the desktop layout and are shrunk as one picture.
+    const BOX_WIDTH = 680;
+    const PLACED_BOXES = [
+      ['#barbarianVillage .contentBox01h:has(.barbarianCityPortrait)', BOX_WIDTH],
+      ['#barbarianTruce .contentBox01h', BOX_WIDTH],
+      ['#buildingGround .contentBox01h', BOX_WIDTH],
+      ['#chronosForge .inner', 650],
+      ['#createColony', BOX_WIDTH],
+      ['#armyPreview', BOX_WIDTH],
+      ['.heliosConfig', BOX_WIDTH],
+      ['#tab_inventory', 845],
+      ['#js_MilitaryMovementsFleetMovements', BOX_WIDTH],
+      ['#militaryAdvisorDetailedReportView #battlefield', 905],
+      ['#pirateFortress .pirateHeader', 694],
+      ['#pirateFortress #tabCrew .contentBox01h', BOX_WIDTH],
+      ['#tab_researchAdvisor', BOX_WIDTH],
+      ['#shrineOfOlympus .gods', 694],
+      ['#townHall .contentBox01h', BOX_WIDTH],
+    ];
+    function shrinkBox(box, width, roomLeft, zoom) {
       box.classList.add('ipv-whole');
-      scaledElements.add(box);
-      setStyle(box, 'width', SLIDER_BOX_WIDTH + 'px');
+      setStyle(box, 'width', width + 'px');
       setStyle(box, 'max-width', 'none');
       setStyle(box, 'box-sizing', 'content-box');
-      if (roomLeft >= SLIDER_BOX_WIDTH) {
+      if (roomLeft >= width) {
+        scaledElements.set(box, { scale: 1, gap: 10 });
         setStyle(box, 'margin-left', 'auto');
         setStyle(box, 'margin-right', 'auto');
+        setStyle(box, 'margin-bottom', findBottomMargin(box));
         return;
       }
       // bigger text asked for: then it may scroll sideways
       const smallestScale = isSideways() ? 0 : [0, 0.75, 0.95, 0][sizeIndex] / zoom;
-      const scale = Math.min(1, Math.max(roomLeft / SLIDER_BOX_WIDTH, smallestScale));
-      const height = box.offsetHeight;
-      setStyle(box, 'transform-origin', '0 0');
-      setStyle(box, 'transform', 'scale(' + scale.toFixed(4) + ')');
+      const scale = Math.min(1, Math.max(roomLeft / width, smallestScale));
       setStyle(box, 'margin-left', '0');
-      setStyle(box, 'margin-right', -Math.ceil(SLIDER_BOX_WIDTH * (1 - scale)) + 'px');
-      setStyle(box, 'margin-bottom', 10 - Math.floor(height * (1 - scale)) + 'px');
+      scaleElement(box, width, scale, 10);
     }
     function fitContent(gameWindow, windowWidth, zoom) {
       const content = gameWindow && find('.mainContent', gameWindow);
@@ -1717,6 +1787,7 @@ html.ipv-land #ipv-sheet .item {
       if (sizeIndex !== 1 && sizeIndex !== 2 && gameWindow.scrollLeft) {
         gameWindow.scrollLeft = 0;
       }
+      updateScaledHeights();
       updateBackButton(gameWindow);
     }
     // A back button needs the place where the building picture would go.
