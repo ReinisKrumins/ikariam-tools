@@ -1522,8 +1522,16 @@ html.ipv .mainContent .contentBox01h:not(.ipv-whole) :is(.premiumOfferBox, .prem
 }
 /* Boxes go around their floating parts, or those push the next box aside. This rule must be weak
    (:where, no !important): the game hides boxes with display: none, and they have to stay hidden. */
-:where(html.ipv .mainContent :is(.ipv-whole, .contentBox01h div.premiumOfferBox, .contentBox01h div.premiumOffer)) {
+:where(html.ipv .mainContent :is(.contentBox01h, .ipv-whole, div.premiumOfferBox, div.premiumOffer)) {
   display: flow-root;
+}
+/* The folder buttons of the messages take two rows on a phone. Whatever is above the list gets as high
+   as they are, and the list starts under them. */
+html.ipv .mainContent :has(.filterEntry) {
+  height: auto !important;
+}
+:where(html.ipv .mainContent) .contentBox01h {
+  clear: both;
 }
 /* in the barbarian village the advertisement gets the size of the village on the island */
 html.ipv .mainContent .ihh-banner-link {

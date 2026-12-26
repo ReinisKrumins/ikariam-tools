@@ -7,6 +7,10 @@ The newest version is at the top. [How to update](docs/install-iphone.md#update-
 - **More** opens the inventory, the trade ships, the finances, the alliance chat and the events that are running. On the phone there was no way to open them.
 - With a Plus account, **Advisors** also lists the four overviews.
 
+## 1.10.1 (27 December 2026)
+
+- The folder buttons above the messages are no longer covered by the list below them.
+
 ## 1.10.0 (27 December 2026)
 
 - Phone View's own words are in all 27 languages that Ikariam's servers use. Before, there were only Latvian and English.
