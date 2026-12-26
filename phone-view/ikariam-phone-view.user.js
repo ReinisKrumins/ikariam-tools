@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.10.1
+// @version      1.11.0
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -24,7 +24,7 @@
   }
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.10.1';
+  const VERSION = '1.11.0';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -73,6 +73,14 @@
   const TEXTS = {
     // Arabic
     ar: {
+      goTo: 'الانتقال إلى الإحداثيات',
+      season: 'المظهر الموسمي',
+      friends: 'الأصدقاء',
+      editFriends: 'تعديل قائمة الأصدقاء',
+      inventory: 'المخزون',
+      ships: 'السفن التجارية',
+      finances: 'الميزانية',
+      chat: 'دردشة التحالف',
       ownName: 'العربية',
       language: 'اللغة',
       automatic: 'تلقائي',
@@ -108,6 +116,14 @@
     },
     // Bulgarian
     bg: {
+      goTo: 'Към координати',
+      season: 'Сезонен изглед',
+      friends: 'Приятели',
+      editFriends: 'Редактиране на приятелите',
+      inventory: 'Инвентар',
+      ships: 'Търговски кораби',
+      finances: 'Финанси',
+      chat: 'Чат на съюза',
       ownName: 'Български',
       language: 'Език',
       automatic: 'Автоматично',
@@ -143,6 +159,14 @@
     },
     // Czech
     cs: {
+      goTo: 'Přejít na souřadnice',
+      season: 'Sezónní vzhled',
+      friends: 'Přátelé',
+      editFriends: 'Upravit seznam přátel',
+      inventory: 'Inventář',
+      ships: 'Obchodní lodě',
+      finances: 'Finance',
+      chat: 'Alianční chat',
       ownName: 'Čeština',
       language: 'Jazyk',
       automatic: 'Automaticky',
@@ -178,6 +202,14 @@
     },
     // Danish
     da: {
+      goTo: 'Gå til koordinater',
+      season: 'Sæsonudseende',
+      friends: 'Venner',
+      editFriends: 'Rediger vennelisten',
+      inventory: 'Lager',
+      ships: 'Handelsskibe',
+      finances: 'Økonomi',
+      chat: 'Alliancechat',
       ownName: 'Dansk',
       language: 'Sprog',
       automatic: 'Automatisk',
@@ -213,6 +245,14 @@
     },
     // German
     de: {
+      goTo: 'Zu Koordinaten springen',
+      season: 'Saison-Aussehen',
+      friends: 'Freunde',
+      editFriends: 'Freundesliste bearbeiten',
+      inventory: 'Inventar',
+      ships: 'Handelsschiffe',
+      finances: 'Finanzen',
+      chat: 'Allianzchat',
       ownName: 'Deutsch',
       language: 'Sprache',
       automatic: 'Automatisch',
@@ -248,6 +288,14 @@
     },
     // Greek
     el: {
+      goTo: 'Μετάβαση σε συντεταγμένες',
+      season: 'Εποχική εμφάνιση',
+      friends: 'Φίλοι',
+      editFriends: 'Επεξεργασία λίστας φίλων',
+      inventory: 'Απόθεμα',
+      ships: 'Εμπορικά πλοία',
+      finances: 'Οικονομικά',
+      chat: 'Συνομιλία συμμαχίας',
       ownName: 'Ελληνικά',
       language: 'Γλώσσα',
       automatic: 'Αυτόματα',
@@ -283,6 +331,14 @@
     },
     // English
     en: {
+      goTo: 'Go to coordinates',
+      season: 'Seasonal look',
+      friends: 'Friends',
+      editFriends: 'Edit the friend list',
+      inventory: 'Inventory',
+      ships: 'Trade ships',
+      finances: 'Finances',
+      chat: 'Alliance chat',
       ownName: 'English',
       language: 'Language',
       automatic: 'Automatic',
@@ -318,6 +374,14 @@
     },
     // Spanish
     es: {
+      goTo: 'Ir a coordenadas',
+      season: 'Aspecto de temporada',
+      friends: 'Amigos',
+      editFriends: 'Editar la lista de amigos',
+      inventory: 'Inventario',
+      ships: 'Barcos mercantes',
+      finances: 'Finanzas',
+      chat: 'Chat de la alianza',
       ownName: 'Español',
       language: 'Idioma',
       automatic: 'Automático',
@@ -353,6 +417,14 @@
     },
     // Finnish
     fi: {
+      goTo: 'Siirry koordinaatteihin',
+      season: 'Kausiulkoasu',
+      friends: 'Ystävät',
+      editFriends: 'Muokkaa ystäväluetteloa',
+      inventory: 'Tavaraluettelo',
+      ships: 'Kauppalaivat',
+      finances: 'Talous',
+      chat: 'Liittouman chat',
       ownName: 'Suomi',
       language: 'Kieli',
       automatic: 'Automaattinen',
@@ -388,6 +460,14 @@
     },
     // French
     fr: {
+      goTo: 'Aller aux coordonnées',
+      season: 'Apparence saisonnière',
+      friends: 'Amis',
+      editFriends: "Modifier la liste d'amis",
+      inventory: 'Inventaire',
+      ships: 'Navires marchands',
+      finances: 'Finances',
+      chat: "Chat de l'alliance",
       ownName: 'Français',
       language: 'Langue',
       automatic: 'Automatique',
@@ -423,6 +503,14 @@
     },
     // Hebrew
     he: {
+      goTo: 'מעבר לקואורדינטות',
+      season: 'מראה עונתי',
+      friends: 'חברים',
+      editFriends: 'עריכת רשימת החברים',
+      inventory: 'מלאי',
+      ships: 'ספינות סחר',
+      finances: 'כספים',
+      chat: "צ'אט הברית",
       ownName: 'עברית',
       language: 'שפה',
       automatic: 'אוטומטי',
@@ -458,6 +546,14 @@
     },
     // Hungarian
     hu: {
+      goTo: 'Ugrás koordinátákra',
+      season: 'Szezonális megjelenés',
+      friends: 'Barátok',
+      editFriends: 'Barátlista szerkesztése',
+      inventory: 'Készlet',
+      ships: 'Kereskedőhajók',
+      finances: 'Pénzügyek',
+      chat: 'Szövetségi csevegés',
       ownName: 'Magyar',
       language: 'Nyelv',
       automatic: 'Automatikus',
@@ -493,6 +589,14 @@
     },
     // Italian
     it: {
+      goTo: 'Vai alle coordinate',
+      season: 'Aspetto stagionale',
+      friends: 'Amici',
+      editFriends: 'Modifica la lista amici',
+      inventory: 'Inventario',
+      ships: 'Navi mercantili',
+      finances: 'Finanze',
+      chat: "Chat dell'alleanza",
       ownName: 'Italiano',
       language: 'Lingua',
       automatic: 'Automatica',
@@ -528,6 +632,14 @@
     },
     // Lithuanian
     lt: {
+      goTo: 'Eiti į koordinates',
+      season: 'Sezoninė išvaizda',
+      friends: 'Draugai',
+      editFriends: 'Redaguoti draugų sąrašą',
+      inventory: 'Inventorius',
+      ships: 'Prekybos laivai',
+      finances: 'Finansai',
+      chat: 'Aljanso pokalbiai',
       ownName: 'Lietuvių',
       language: 'Kalba',
       automatic: 'Automatiškai',
@@ -563,6 +675,14 @@
     },
     // Latvian
     lv: {
+      goTo: 'Doties uz koordinātām',
+      season: 'Sezonas izskats',
+      friends: 'Draugi',
+      editFriends: 'Labot draugu sarakstu',
+      inventory: 'Inventārs',
+      ships: 'Tirdzniecības kuģi',
+      finances: 'Bilances',
+      chat: 'Alianses čats',
       ownName: 'Latviešu',
       language: 'Valoda',
       automatic: 'Automātiski',
@@ -598,6 +718,14 @@
     },
     // Dutch
     nl: {
+      goTo: 'Ga naar coördinaten',
+      season: 'Seizoensuiterlijk',
+      friends: 'Vrienden',
+      editFriends: 'Vriendenlijst bewerken',
+      inventory: 'Inventaris',
+      ships: 'Handelsschepen',
+      finances: 'Financiën',
+      chat: 'Alliantiechat',
       ownName: 'Nederlands',
       language: 'Taal',
       automatic: 'Automatisch',
@@ -633,6 +761,14 @@
     },
     // Norwegian
     no: {
+      goTo: 'Gå til koordinater',
+      season: 'Sesongutseende',
+      friends: 'Venner',
+      editFriends: 'Rediger vennelisten',
+      inventory: 'Inventar',
+      ships: 'Handelsskip',
+      finances: 'Økonomi',
+      chat: 'Alliansechat',
       ownName: 'Norsk',
       language: 'Språk',
       automatic: 'Automatisk',
@@ -668,6 +804,14 @@
     },
     // Polish
     pl: {
+      goTo: 'Przejdź do współrzędnych',
+      season: 'Wygląd sezonowy',
+      friends: 'Znajomi',
+      editFriends: 'Edytuj listę znajomych',
+      inventory: 'Ekwipunek',
+      ships: 'Statki handlowe',
+      finances: 'Finanse',
+      chat: 'Czat sojuszu',
       ownName: 'Polski',
       language: 'Język',
       automatic: 'Automatycznie',
@@ -703,6 +847,14 @@
     },
     // Portuguese
     pt: {
+      goTo: 'Ir para coordenadas',
+      season: 'Aparência sazonal',
+      friends: 'Amigos',
+      editFriends: 'Editar a lista de amigos',
+      inventory: 'Inventário',
+      ships: 'Navios mercantes',
+      finances: 'Finanças',
+      chat: 'Chat da aliança',
       ownName: 'Português',
       language: 'Idioma',
       automatic: 'Automático',
@@ -738,6 +890,14 @@
     },
     // Romanian
     ro: {
+      goTo: 'Mergi la coordonate',
+      season: 'Aspect sezonier',
+      friends: 'Prieteni',
+      editFriends: 'Editează lista de prieteni',
+      inventory: 'Inventar',
+      ships: 'Nave comerciale',
+      finances: 'Finanțe',
+      chat: 'Chatul alianței',
       ownName: 'Română',
       language: 'Limbă',
       automatic: 'Automat',
@@ -773,6 +933,14 @@
     },
     // Russian
     ru: {
+      goTo: 'Перейти к координатам',
+      season: 'Сезонное оформление',
+      friends: 'Друзья',
+      editFriends: 'Изменить список друзей',
+      inventory: 'Инвентарь',
+      ships: 'Торговые корабли',
+      finances: 'Финансы',
+      chat: 'Чат альянса',
       ownName: 'Русский',
       language: 'Язык',
       automatic: 'Автоматически',
@@ -808,6 +976,14 @@
     },
     // Slovak
     sk: {
+      goTo: 'Prejsť na súradnice',
+      season: 'Sezónny vzhľad',
+      friends: 'Priatelia',
+      editFriends: 'Upraviť zoznam priateľov',
+      inventory: 'Inventár',
+      ships: 'Obchodné lode',
+      finances: 'Financie',
+      chat: 'Aliančný chat',
       ownName: 'Slovenčina',
       language: 'Jazyk',
       automatic: 'Automaticky',
@@ -843,6 +1019,14 @@
     },
     // Slovenian
     sl: {
+      goTo: 'Pojdi na koordinate',
+      season: 'Sezonski videz',
+      friends: 'Prijatelji',
+      editFriends: 'Uredi seznam prijateljev',
+      inventory: 'Inventar',
+      ships: 'Trgovske ladje',
+      finances: 'Finance',
+      chat: 'Klepet zveze',
       ownName: 'Slovenščina',
       language: 'Jezik',
       automatic: 'Samodejno',
@@ -878,6 +1062,14 @@
     },
     // Serbian
     sr: {
+      goTo: 'Idi na koordinate',
+      season: 'Sezonski izgled',
+      friends: 'Prijatelji',
+      editFriends: 'Izmeni listu prijatelja',
+      inventory: 'Inventar',
+      ships: 'Trgovački brodovi',
+      finances: 'Finansije',
+      chat: 'Čet saveza',
       ownName: 'Srpski',
       language: 'Jezik',
       automatic: 'Automatski',
@@ -913,6 +1105,14 @@
     },
     // Swedish
     sv: {
+      goTo: 'Gå till koordinater',
+      season: 'Säsongsutseende',
+      friends: 'Vänner',
+      editFriends: 'Redigera vänlistan',
+      inventory: 'Lager',
+      ships: 'Handelsskepp',
+      finances: 'Ekonomi',
+      chat: 'Allianschatt',
       ownName: 'Svenska',
       language: 'Språk',
       automatic: 'Automatiskt',
@@ -948,6 +1148,14 @@
     },
     // Turkish
     tr: {
+      goTo: 'Koordinatlara git',
+      season: 'Mevsimlik görünüm',
+      friends: 'Arkadaşlar',
+      editFriends: 'Arkadaş listesini düzenle',
+      inventory: 'Envanter',
+      ships: 'Ticaret gemileri',
+      finances: 'Maliye',
+      chat: 'İttifak sohbeti',
       ownName: 'Türkçe',
       language: 'Dil',
       automatic: 'Otomatik',
@@ -983,6 +1191,14 @@
     },
     // Traditional Chinese
     zh: {
+      goTo: '前往座標',
+      season: '季節外觀',
+      friends: '好友',
+      editFriends: '編輯好友名單',
+      inventory: '物品欄',
+      ships: '商船',
+      finances: '財政',
+      chat: '聯盟聊天',
       ownName: '繁體中文',
       language: '語言',
       automatic: '自動',
@@ -1195,6 +1411,10 @@
       copy: 'M9 8h11v13H9zM15 8V3H4v13h5',
       update: 'M12 4v11M7 11l5 5 5-5M4 20h16',
       other: 'M12 4l8 8-8 8-8-8z',
+      chest: 'M4 10q0-5 5-5h6q5 0 5 5v9H4zM4 11h16M10 11v3h4v-3',
+      coins: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',
+      season: 'M12 3v18M4 7.5l16 9M20 7.5l-16 9',
+      event: 'M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3-5.6-3.1-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z',
     };
 
     /* ---------- desktop view: only a button to come back ---------- */
@@ -1972,14 +2192,60 @@ html.ipv-win #ipv-aa {
   justify-content: center;
   color: #7c4a1b;
 }
+#ipv-sheet .item .picture > img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
 #ipv-sheet .item .picture > span {
   flex: none;
   background-repeat: no-repeat;
 }
 #ipv-sheet .item small {
+  white-space: nowrap;
   font-size: 13px;
   font-weight: 600;
   color: #a3261b;
+}
+#ipv-sheet .coordinates {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  direction: ltr;
+  border-bottom: 1px solid #ead9ae;
+}
+#ipv-sheet .coordinates label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+#ipv-sheet .coordinates input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0 10px;
+  font-size: 18px;
+  color: #4a2a0c;
+  background: #fff;
+  border: 1px solid #b98947;
+  border-radius: 8px;
+}
+#ipv-sheet .coordinates button {
+  flex: none;
+  width: 52px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff6dc;
+  background: #7c4a1b;
+  border-radius: 8px;
 }
 #ipv-sheet .item.on {
   background: #efd39a;
@@ -2249,16 +2515,22 @@ html.ipv-land #ipv-sheet .item {
       world: 'layout/btn_world.jpg',
       advisors: 'minimized/tradeAdvisor.png',
     };
+    // One of the game's picture files, or a drawn symbol when the file is gone.
+    function loadPicture(path, symbolName) {
+      const image = make('img');
+      image.alt = '';
+      image.onerror = () => image.replaceWith(icon(ICONS[symbolName]));
+      image.src = '/cdn/all/both/' + path;
+      return image;
+    }
     function makeNavPicture(name) {
       const holder = make('span', 'nav-picture');
       if (!NAV_PICTURES[name]) {
         holder.appendChild(icon(ICONS[name]));
         return holder;
       }
-      const image = make('img', 'nav-' + name);
-      image.alt = '';
-      image.onerror = () => image.replaceWith(icon(ICONS[name]));
-      image.src = '/cdn/all/both/' + NAV_PICTURES[name];
+      const image = loadPicture(NAV_PICTURES[name], name);
+      image.className = 'nav-' + name;
       holder.appendChild(image);
       return holder;
     }
@@ -2416,19 +2688,20 @@ html.ipv-land #ipv-sheet .item {
     const PICTURE_SIZE = 44;
     // Shows the picture that the game has on one of its own elements, small enough for a list.
     // Many of them are one part of a larger picture, so size and position are copied as well.
-    // Returns nothing when the game shows no picture there.
-    function copyPicture(element) {
+    // Returns nothing when the game shows no picture there. A size in own is used where the element
+    // is larger than its picture.
+    function copyPicture(element, own = {}) {
       const style = element && getComputedStyle(element);
-      const width = style ? parseFloat(style.width) : 0;
-      const height = style ? parseFloat(style.height) : 0;
-      if (!width || !height || style.backgroundImage === 'none') {
+      const width = own.width || (style ? parseFloat(style.width) : 0);
+      const height = own.height || (style ? parseFloat(style.height) : 0);
+      if (!style || !width || !height || style.backgroundImage === 'none') {
         return null;
       }
       const picture = make('span');
       picture.style.width = width + 'px';
       picture.style.height = height + 'px';
       picture.style.backgroundImage = style.backgroundImage;
-      picture.style.backgroundPosition = style.backgroundPosition;
+      picture.style.backgroundPosition = own.width ? '0 0' : style.backgroundPosition;
       picture.style.backgroundSize = style.backgroundSize;
       const scale = Math.min(1, PICTURE_SIZE / width, PICTURE_SIZE / height);
       picture.style.transform = `scale(${scale.toFixed(4)})`;
@@ -2516,6 +2789,24 @@ html.ipv-land #ipv-sheet .item {
           );
         }
       });
+      addOverviews(body);
+    }
+    // With a Plus account each advisor has a second page, opened by a small plus beside the picture.
+    function addOverviews(body) {
+      const overviews = ADVISORS.map(([textName, advisor]) => ({
+        text: texts[textName],
+        advisorLink: document.getElementById('js_GlobalMenu_' + advisor),
+        link: document.getElementById('js_GlobalMenu_' + advisor + 'Premium'),
+      })).filter(
+        ({ advisorLink, link }) => link && advisorLink && /premium/i.test(advisorLink.className),
+      );
+      if (!overviews.length) {
+        return;
+      }
+      body.appendChild(make('h4', '', cleanText(overviews[0].link.title) || 'Plus'));
+      overviews.forEach(({ text, link }) =>
+        addItem(body, copyPicture(link) || icon(ICONS.advisors), text, () => press(link)),
+      );
     }
     // The game's top menu has only words, so its entries get a drawn symbol,
     // chosen by the entry's class or, when it has none, by the page it opens.
@@ -2530,6 +2821,7 @@ html.ipv-land #ipv-sheet .item {
       ['.logout', 'logout'],
       ['.version', 'version'],
       ['.serverTime', 'serverTime'],
+      ['.footerlinks li', 'advisors'],
       ['a[href*="view=avatarDetails"]', 'player'],
     ];
     function makeMenuPicture(menuItem) {
@@ -2557,8 +2849,143 @@ html.ipv-land #ipv-sheet .item {
         .sort((a, b) => TEXTS[a].ownName.localeCompare(TEXTS[b].ownName))
         .forEach((code) => addLanguage(code, TEXTS[code].ownName));
     }
+    const CHEST_SIZE = { width: 41, height: 44 };
+    // What the game opens from its top bar and right edge, which are hidden here.
+    function addHeaderItems(body) {
+      const addLink = (link, picture, text) => {
+        if (link && text) {
+          addItem(body, picture, text, () => press(link));
+        }
+      };
+      const inventoryLink = find('#header .inventory a');
+      addLink(
+        inventoryLink,
+        copyPicture(inventoryLink, CHEST_SIZE) || icon(ICONS.chest),
+        texts.inventory,
+      );
+      addLink(
+        find('#header .transporters a'),
+        loadPicture(ICON_PATHS.transport, 'ship'),
+        texts.ships,
+      );
+      addLink(find('#js_GlobalMenu_gold'), loadPicture(ICON_PATHS.gold, 'coins'), texts.finances);
+      const chatLink = find('#js_viewChat a');
+      addLink(chatLink, copyPicture(chatLink) || icon(ICONS.forum), texts.chat);
+      if (find('#js_viewFriends')) {
+        addItem(body, icon(ICONS.player), texts.friends, openFriendSheet);
+      }
+      const shopLink = find('#js_GlobalMenu_ambrosia');
+      addLink(shopLink, icon(ICONS.ambrosia), shopLink && cleanText(shopLink.textContent));
+    }
+    // Does the game itself show this? Boxes that only Phone View hides count as shown.
+    function isUsedByGame(element) {
+      for (let box = element; box && box !== document.body; box = box.parentElement) {
+        if (!/^(eventDiv|footer)$/.test(box.id) && getComputedStyle(box).display === 'none') {
+          return false;
+        }
+      }
+      return true;
+    }
+    // Notes such as "The wheel of the gods is waiting!" with the time that is left, and the links
+    // of the bar that the game shows during a joint battle.
+    function addEvents(body) {
+      findAll('#eventDiv .btnIngameCountdown')
+        .filter(isUsedByGame)
+        .forEach((eventNote) => {
+          const words = find('.ingameCountdownText', eventNote);
+          const parts = words ? Array.from(words.childNodes, (part) => part.textContent) : [];
+          const timeLeft = find('.ingameCountdown', eventNote);
+          if (cleanText(parts.join(' '))) {
+            addItem(
+              body,
+              icon(ICONS.event),
+              cleanText(parts.join(' ')),
+              () => press(eventNote),
+              timeLeft ? cleanText(timeLeft.textContent) : '',
+            );
+          }
+        });
+      findAll('.abyssalAmbushInfoBar a')
+        .filter((link) => isUsedByGame(link) && cleanText(link.textContent))
+        .forEach((link) =>
+          addItem(body, icon(ICONS.event), cleanText(link.textContent), () => press(link)),
+        );
+      const seasonLink = find('#eventDiv .js_eventLayoutToggle');
+      if (seasonLink && isUsedByGame(seasonLink)) {
+        addItem(body, icon(ICONS.season), texts.season, () => press(seasonLink));
+      }
+    }
+    // The friends at the right edge of the desktop page: a tap writes to one.
+    function openFriendSheet() {
+      const body = openSheet(texts.friends);
+      findAll('#js_viewFriends .friends li').forEach((slot) => {
+        const messageLink = find('.sendmsg', slot);
+        if (messageLink) {
+          const picture = copyPicture(find('.image', slot)) || icon(ICONS.player);
+          const name = cleanText((find('.name', slot) || {}).textContent);
+          const status = find('.activity', slot);
+          addItem(
+            body,
+            picture,
+            name || cleanText(messageLink.title),
+            () => press(messageLink),
+            status ? status.title : '',
+          );
+        }
+      });
+      const editLink = find('#js_viewFriends #toggleEdit');
+      if (editLink) {
+        addItem(body, icon(ICONS.notes), texts.editFriends, () => press(editLink));
+      }
+    }
+    // World map: the game's own fields for coordinates and its list of your islands.
+    function openCoordinateSheet() {
+      const body = openSheet(texts.goTo);
+      const gameFields = ['#inputXCoord', '#inputYCoord'].map((selector) => find(selector));
+      const form = make('form', 'coordinates');
+      const fields = gameFields.map((gameField, index) => {
+        const label = make('label', '', index ? 'Y' : 'X');
+        const field = make('input');
+        field.inputMode = 'numeric';
+        field.maxLength = 3;
+        field.value = gameField.value;
+        field.onfocus = () => field.select();
+        label.appendChild(field);
+        form.appendChild(label);
+        return field;
+      });
+      const goButton = make('button');
+      goButton.type = 'submit';
+      goButton.setAttribute('aria-label', texts.goTo);
+      goButton.appendChild(icon(ICONS.next));
+      form.appendChild(goButton);
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        if (fields.some((field) => !/^\d+$/.test(field.value.trim()))) {
+          return;
+        }
+        gameFields.forEach((gameField, index) => {
+          gameField.value = fields[index].value.trim();
+        });
+        closeSheet();
+        press(find('#mapCoordInput .submitButton'));
+      };
+      body.appendChild(form);
+      const islandList = find('#js_homeCitySelect');
+      Array.from(islandList ? islandList.options : []).forEach((option) =>
+        addItem(body, icon(ICONS.island), cleanText(option.textContent), () => {
+          islandList.value = option.value;
+          islandList.dispatchEvent(new Event('change', { bubbles: true }));
+        }),
+      );
+    }
     function openMoreSheet() {
       const body = openSheet(texts.more);
+      if (find('#inputXCoord') && find('#inputYCoord') && find('#mapCoordInput .submitButton')) {
+        addItem(body, icon(ICONS.world), texts.goTo, openCoordinateSheet);
+      }
+      addHeaderItems(body);
+      addEvents(body);
       const addMenu = (title, selector) => {
         const seen = new Set();
         const found = [];
@@ -2589,6 +3016,7 @@ html.ipv-land #ipv-sheet .item {
       };
       addMenu(texts.cityMenu, '#js_viewCityMenu li');
       addMenu(texts.gameMenu, '#GF_toolbar li');
+      addMenu('Gameforge', '#footer .footerlinks li');
       body.appendChild(make('h4', '', texts.view));
       addItem(body, icon(ICONS.desktop), texts.desktop, () => {
         store.set('off', '1');

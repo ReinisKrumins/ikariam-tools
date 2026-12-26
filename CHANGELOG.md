@@ -2,6 +2,12 @@
 
 The newest version is at the top. [How to update](docs/install-iphone.md#update-to-a-new-version).
 
+## 1.11.0 (27 December 2026)
+
+- **More** opens what the phone had no way to open: the inventory, the trade ships, the finances, the alliance chat, your friends, the shop, the events that are running, the switch for the seasonal look, and the rules and legal pages.
+- **More > Go to coordinates** on the island and the world map: type X and Y, or pick one of your islands.
+- With a Plus account, **Advisors** also lists the four overviews.
+
 ## 1.10.1 (27 December 2026)
 
 - The folder buttons above the messages are no longer covered by the list below them.
