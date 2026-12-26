@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.10.0
+// @version      1.11.0
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -24,7 +24,7 @@
   }
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.10.0';
+  const VERSION = '1.11.0';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -73,6 +73,10 @@
   const TEXTS = {
     // Arabic
     ar: {
+      inventory: 'المخزون',
+      ships: 'السفن التجارية',
+      finances: 'الميزانية',
+      chat: 'دردشة التحالف',
       ownName: 'العربية',
       language: 'اللغة',
       automatic: 'تلقائي',
@@ -108,6 +112,10 @@
     },
     // Bulgarian
     bg: {
+      inventory: 'Инвентар',
+      ships: 'Търговски кораби',
+      finances: 'Финанси',
+      chat: 'Чат на съюза',
       ownName: 'Български',
       language: 'Език',
       automatic: 'Автоматично',
@@ -143,6 +151,10 @@
     },
     // Czech
     cs: {
+      inventory: 'Inventář',
+      ships: 'Obchodní lodě',
+      finances: 'Finance',
+      chat: 'Alianční chat',
       ownName: 'Čeština',
       language: 'Jazyk',
       automatic: 'Automaticky',
@@ -178,6 +190,10 @@
     },
     // Danish
     da: {
+      inventory: 'Lager',
+      ships: 'Handelsskibe',
+      finances: 'Økonomi',
+      chat: 'Alliancechat',
       ownName: 'Dansk',
       language: 'Sprog',
       automatic: 'Automatisk',
@@ -213,6 +229,10 @@
     },
     // German
     de: {
+      inventory: 'Inventar',
+      ships: 'Handelsschiffe',
+      finances: 'Finanzen',
+      chat: 'Allianzchat',
       ownName: 'Deutsch',
       language: 'Sprache',
       automatic: 'Automatisch',
@@ -248,6 +268,10 @@
     },
     // Greek
     el: {
+      inventory: 'Απόθεμα',
+      ships: 'Εμπορικά πλοία',
+      finances: 'Οικονομικά',
+      chat: 'Συνομιλία συμμαχίας',
       ownName: 'Ελληνικά',
       language: 'Γλώσσα',
       automatic: 'Αυτόματα',
@@ -283,6 +307,10 @@
     },
     // English
     en: {
+      inventory: 'Inventory',
+      ships: 'Trade ships',
+      finances: 'Finances',
+      chat: 'Alliance chat',
       ownName: 'English',
       language: 'Language',
       automatic: 'Automatic',
@@ -318,6 +346,10 @@
     },
     // Spanish
     es: {
+      inventory: 'Inventario',
+      ships: 'Barcos mercantes',
+      finances: 'Finanzas',
+      chat: 'Chat de la alianza',
       ownName: 'Español',
       language: 'Idioma',
       automatic: 'Automático',
@@ -353,6 +385,10 @@
     },
     // Finnish
     fi: {
+      inventory: 'Tavaraluettelo',
+      ships: 'Kauppalaivat',
+      finances: 'Talous',
+      chat: 'Liittouman chat',
       ownName: 'Suomi',
       language: 'Kieli',
       automatic: 'Automaattinen',
@@ -388,6 +424,10 @@
     },
     // French
     fr: {
+      inventory: 'Inventaire',
+      ships: 'Navires marchands',
+      finances: 'Finances',
+      chat: "Chat de l'alliance",
       ownName: 'Français',
       language: 'Langue',
       automatic: 'Automatique',
@@ -423,6 +463,10 @@
     },
     // Hebrew
     he: {
+      inventory: 'מלאי',
+      ships: 'ספינות סחר',
+      finances: 'כספים',
+      chat: "צ'אט הברית",
       ownName: 'עברית',
       language: 'שפה',
       automatic: 'אוטומטי',
@@ -458,6 +502,10 @@
     },
     // Hungarian
     hu: {
+      inventory: 'Készlet',
+      ships: 'Kereskedőhajók',
+      finances: 'Pénzügyek',
+      chat: 'Szövetségi csevegés',
       ownName: 'Magyar',
       language: 'Nyelv',
       automatic: 'Automatikus',
@@ -493,6 +541,10 @@
     },
     // Italian
     it: {
+      inventory: 'Inventario',
+      ships: 'Navi mercantili',
+      finances: 'Finanze',
+      chat: "Chat dell'alleanza",
       ownName: 'Italiano',
       language: 'Lingua',
       automatic: 'Automatica',
@@ -528,6 +580,10 @@
     },
     // Lithuanian
     lt: {
+      inventory: 'Inventorius',
+      ships: 'Prekybos laivai',
+      finances: 'Finansai',
+      chat: 'Aljanso pokalbiai',
       ownName: 'Lietuvių',
       language: 'Kalba',
       automatic: 'Automatiškai',
@@ -563,6 +619,10 @@
     },
     // Latvian
     lv: {
+      inventory: 'Inventārs',
+      ships: 'Tirdzniecības kuģi',
+      finances: 'Bilances',
+      chat: 'Alianses čats',
       ownName: 'Latviešu',
       language: 'Valoda',
       automatic: 'Automātiski',
@@ -598,6 +658,10 @@
     },
     // Dutch
     nl: {
+      inventory: 'Inventaris',
+      ships: 'Handelsschepen',
+      finances: 'Financiën',
+      chat: 'Alliantiechat',
       ownName: 'Nederlands',
       language: 'Taal',
       automatic: 'Automatisch',
@@ -633,6 +697,10 @@
     },
     // Norwegian
     no: {
+      inventory: 'Inventar',
+      ships: 'Handelsskip',
+      finances: 'Økonomi',
+      chat: 'Alliansechat',
       ownName: 'Norsk',
       language: 'Språk',
       automatic: 'Automatisk',
@@ -668,6 +736,10 @@
     },
     // Polish
     pl: {
+      inventory: 'Ekwipunek',
+      ships: 'Statki handlowe',
+      finances: 'Finanse',
+      chat: 'Czat sojuszu',
       ownName: 'Polski',
       language: 'Język',
       automatic: 'Automatycznie',
@@ -703,6 +775,10 @@
     },
     // Portuguese
     pt: {
+      inventory: 'Inventário',
+      ships: 'Navios mercantes',
+      finances: 'Finanças',
+      chat: 'Chat da aliança',
       ownName: 'Português',
       language: 'Idioma',
       automatic: 'Automático',
@@ -738,6 +814,10 @@
     },
     // Romanian
     ro: {
+      inventory: 'Inventar',
+      ships: 'Nave comerciale',
+      finances: 'Finanțe',
+      chat: 'Chatul alianței',
       ownName: 'Română',
       language: 'Limbă',
       automatic: 'Automat',
@@ -773,6 +853,10 @@
     },
     // Russian
     ru: {
+      inventory: 'Инвентарь',
+      ships: 'Торговые корабли',
+      finances: 'Финансы',
+      chat: 'Чат альянса',
       ownName: 'Русский',
       language: 'Язык',
       automatic: 'Автоматически',
@@ -808,6 +892,10 @@
     },
     // Slovak
     sk: {
+      inventory: 'Inventár',
+      ships: 'Obchodné lode',
+      finances: 'Financie',
+      chat: 'Aliančný chat',
       ownName: 'Slovenčina',
       language: 'Jazyk',
       automatic: 'Automaticky',
@@ -843,6 +931,10 @@
     },
     // Slovenian
     sl: {
+      inventory: 'Inventar',
+      ships: 'Trgovske ladje',
+      finances: 'Finance',
+      chat: 'Klepet zveze',
       ownName: 'Slovenščina',
       language: 'Jezik',
       automatic: 'Samodejno',
@@ -878,6 +970,10 @@
     },
     // Serbian
     sr: {
+      inventory: 'Inventar',
+      ships: 'Trgovački brodovi',
+      finances: 'Finansije',
+      chat: 'Čet saveza',
       ownName: 'Srpski',
       language: 'Jezik',
       automatic: 'Automatski',
@@ -913,6 +1009,10 @@
     },
     // Swedish
     sv: {
+      inventory: 'Lager',
+      ships: 'Handelsskepp',
+      finances: 'Ekonomi',
+      chat: 'Allianschatt',
       ownName: 'Svenska',
       language: 'Språk',
       automatic: 'Automatiskt',
@@ -948,6 +1048,10 @@
     },
     // Turkish
     tr: {
+      inventory: 'Envanter',
+      ships: 'Ticaret gemileri',
+      finances: 'Maliye',
+      chat: 'İttifak sohbeti',
       ownName: 'Türkçe',
       language: 'Dil',
       automatic: 'Otomatik',
@@ -983,6 +1087,10 @@
     },
     // Traditional Chinese
     zh: {
+      inventory: '物品欄',
+      ships: '商船',
+      finances: '財政',
+      chat: '聯盟聊天',
       ownName: '繁體中文',
       language: '語言',
       automatic: '自動',
@@ -1195,6 +1303,9 @@
       copy: 'M9 8h11v13H9zM15 8V3H4v13h5',
       update: 'M12 4v11M7 11l5 5 5-5M4 20h16',
       other: 'M12 4l8 8-8 8-8-8z',
+      chest: 'M4 10q0-5 5-5h6q5 0 5 5v9H4zM4 11h16M10 11v3h4v-3',
+      coins: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',
+      event: 'M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3-5.6-3.1-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z',
     };
 
     /* ---------- desktop view: only a button to come back ---------- */
@@ -1964,11 +2075,17 @@ html.ipv-win #ipv-aa {
   justify-content: center;
   color: #7c4a1b;
 }
+#ipv-sheet .item .picture > img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
 #ipv-sheet .item .picture > span {
   flex: none;
   background-repeat: no-repeat;
 }
 #ipv-sheet .item small {
+  white-space: nowrap;
   font-size: 13px;
   font-weight: 600;
   color: #a3261b;
@@ -2241,16 +2358,22 @@ html.ipv-land #ipv-sheet .item {
       world: 'layout/btn_world.jpg',
       advisors: 'minimized/tradeAdvisor.png',
     };
+    // One of the game's picture files, or a drawn symbol when the file is gone.
+    function loadPicture(path, symbolName) {
+      const image = make('img');
+      image.alt = '';
+      image.onerror = () => image.replaceWith(icon(ICONS[symbolName]));
+      image.src = '/cdn/all/both/' + path;
+      return image;
+    }
     function makeNavPicture(name) {
       const holder = make('span', 'nav-picture');
       if (!NAV_PICTURES[name]) {
         holder.appendChild(icon(ICONS[name]));
         return holder;
       }
-      const image = make('img', 'nav-' + name);
-      image.alt = '';
-      image.onerror = () => image.replaceWith(icon(ICONS[name]));
-      image.src = '/cdn/all/both/' + NAV_PICTURES[name];
+      const image = loadPicture(NAV_PICTURES[name], name);
+      image.className = 'nav-' + name;
       holder.appendChild(image);
       return holder;
     }
@@ -2408,19 +2531,20 @@ html.ipv-land #ipv-sheet .item {
     const PICTURE_SIZE = 44;
     // Shows the picture that the game has on one of its own elements, small enough for a list.
     // Many of them are one part of a larger picture, so size and position are copied as well.
-    // Returns nothing when the game shows no picture there.
-    function copyPicture(element) {
+    // Returns nothing when the game shows no picture there. A size in own is used where the element
+    // is larger than its picture.
+    function copyPicture(element, own = {}) {
       const style = element && getComputedStyle(element);
-      const width = style ? parseFloat(style.width) : 0;
-      const height = style ? parseFloat(style.height) : 0;
-      if (!width || !height || style.backgroundImage === 'none') {
+      const width = own.width || (style ? parseFloat(style.width) : 0);
+      const height = own.height || (style ? parseFloat(style.height) : 0);
+      if (!style || !width || !height || style.backgroundImage === 'none') {
         return null;
       }
       const picture = make('span');
       picture.style.width = width + 'px';
       picture.style.height = height + 'px';
       picture.style.backgroundImage = style.backgroundImage;
-      picture.style.backgroundPosition = style.backgroundPosition;
+      picture.style.backgroundPosition = own.width ? '0 0' : style.backgroundPosition;
       picture.style.backgroundSize = style.backgroundSize;
       const scale = Math.min(1, PICTURE_SIZE / width, PICTURE_SIZE / height);
       picture.style.transform = `scale(${scale.toFixed(4)})`;
@@ -2508,6 +2632,24 @@ html.ipv-land #ipv-sheet .item {
           );
         }
       });
+      addOverviews(body);
+    }
+    // With a Plus account each advisor has a second page, opened by a small plus beside the picture.
+    function addOverviews(body) {
+      const overviews = ADVISORS.map(([textName, advisor]) => ({
+        text: texts[textName],
+        advisorLink: document.getElementById('js_GlobalMenu_' + advisor),
+        link: document.getElementById('js_GlobalMenu_' + advisor + 'Premium'),
+      })).filter(
+        ({ advisorLink, link }) => link && advisorLink && /premium/i.test(advisorLink.className),
+      );
+      if (!overviews.length) {
+        return;
+      }
+      body.appendChild(make('h4', '', cleanText(overviews[0].link.title) || 'Plus'));
+      overviews.forEach(({ text, link }) =>
+        addItem(body, copyPicture(link) || icon(ICONS.advisors), text, () => press(link)),
+      );
     }
     // The game's top menu has only words, so its entries get a drawn symbol,
     // chosen by the entry's class or, when it has none, by the page it opens.
@@ -2549,8 +2691,53 @@ html.ipv-land #ipv-sheet .item {
         .sort((a, b) => TEXTS[a].ownName.localeCompare(TEXTS[b].ownName))
         .forEach((code) => addLanguage(code, TEXTS[code].ownName));
     }
+    const CHEST_SIZE = { width: 41, height: 44 };
+    // What the game opens from its top bar and right edge, which are hidden here.
+    function addHeaderItems(body) {
+      const addLink = (link, picture, text) => {
+        if (link) {
+          addItem(body, picture, text, () => press(link));
+        }
+      };
+      const inventoryLink = find('#header .inventory a');
+      addLink(
+        inventoryLink,
+        copyPicture(inventoryLink, CHEST_SIZE) || icon(ICONS.chest),
+        texts.inventory,
+      );
+      addLink(
+        find('#header .transporters a'),
+        loadPicture(ICON_PATHS.transport, 'ship'),
+        texts.ships,
+      );
+      addLink(find('#js_GlobalMenu_gold'), loadPicture(ICON_PATHS.gold, 'coins'), texts.finances);
+      const chatLink = find('#js_viewChat a');
+      addLink(chatLink, copyPicture(chatLink) || icon(ICONS.forum), texts.chat);
+    }
+    // Notes such as "The wheel of the gods is waiting!" with the time that is left.
+    function addEvents(body) {
+      findAll('#eventDiv .btnIngameCountdown').forEach((eventNote) => {
+        const words = find('.ingameCountdownText', eventNote);
+        const text = words
+          ? cleanText(Array.from(words.childNodes, (part) => part.textContent).join(' '))
+          : '';
+        if (!text || getComputedStyle(eventNote).display === 'none') {
+          return;
+        }
+        const timeLeft = find('.ingameCountdown', eventNote);
+        addItem(
+          body,
+          icon(ICONS.event),
+          text,
+          () => press(eventNote),
+          timeLeft ? cleanText(timeLeft.textContent) : '',
+        );
+      });
+    }
     function openMoreSheet() {
       const body = openSheet(texts.more);
+      addHeaderItems(body);
+      addEvents(body);
       const addMenu = (title, selector) => {
         const seen = new Set();
         const found = [];
