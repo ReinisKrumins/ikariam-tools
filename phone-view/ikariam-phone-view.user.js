@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.12.0
+// @version      1.12.1
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -24,7 +24,7 @@
   }
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.12.0';
+  const VERSION = '1.12.1';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -1642,6 +1642,55 @@ html.ipv .mainContent :has(.filterEntry) {
 :where(html.ipv .mainContent) .contentBox01h {
   clear: both;
 }
+/* The video in the amphitheatre: as wide as the screen, or as high as it when the phone is on its side.
+   Safari passes the window's zoom on to the page inside a frame, and that page then draws the video too
+   small in its corner. So the frame's own zoom takes the window's zoom back. */
+html.ipv #cinema #playerBox :is(iframe, video) {
+  zoom: calc(1 / var(--ipv-z, 1));
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: calc((100vh - var(--ipv-top, 60px) - var(--ipv-bot, 0px) - 60px) * 16 / 9) !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  margin: 6px auto !important;
+}
+html.ipv #cinema #playerBox div:has(iframe, video) {
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+html.ipv #cinema #playerControls {
+  box-sizing: border-box;
+  width: auto !important;
+  margin: 0 !important;
+}
+/* what the game says after the video: under it, so that it's never cut off */
+html.ipv #cinema .playbox {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: auto !important;
+  margin: 10px !important;
+}
+html.ipv #cinema .theater_rewards_bg {
+  height: auto !important;
+  min-height: 0 !important;
+}
+/* A building that is being upgraded: its frame goes around the level, the time and the buttons */
+html.ipv .mainContent #upgradeInProgress.upgrading_box {
+  height: auto !important;
+  min-height: 50px;
+}
+:where(html.ipv .mainContent #upgradeInProgress.upgrading_box) {
+  display: flow-root;
+}
+html.ipv .mainContent #upgradeInProgress .isUpgrading {
+  margin-left: 6px !important;
+  margin-right: 6px !important;
+}
+html.ipv .mainContent #upgradeInProgress .isUpgrading:has(.buildingSpeedupButton) {
+  margin-right: 42px !important;
+}
 /* Trade routes: the state and its button take their own row, and the goods start under them */
 html.ipv .mainContent .tradeRouteBox .tradeRoute {
   height: auto !important;
@@ -1945,6 +1994,47 @@ html.ipv #sidebar .accordionTitle {
 html.ipv #sidebar .accordionContent > .dynamic {
   background: none !important;
   margin: 0 !important;
+}
+/* The game folds these boxes and remembers it. The drawer scrolls, so here they are always unfolded. */
+html.ipv #sidebar :is(.accordionContent, .accordionContent > .dynamic):not(:empty) {
+  display: block !important;
+  position: static !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  transform: none !important;
+}
+/* the five kinds of research: two beside each other, so that all fit on the screen */
+:where(html.ipv:not(.ipv-land) #sidebar #sidebarWidget:has(#researchAdvisorSidebar)) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8px;
+}
+html.ipv #sidebar #researchAdvisorSidebar ul {
+  width: 209px;
+  margin: 0 auto !important;
+}
+html.ipv:not(.ipv-land) #sidebar #researchAdvisorSidebar ul {
+  zoom: 0.88;
+}
+@media (max-width: 420px) {
+  html.ipv:not(.ipv-land) #sidebar #researchAdvisorSidebar ul {
+    zoom: 0.72;
+  }
+}
+/* the building queue: a wide row for each building, with buttons big enough for a finger */
+html.ipv #sidebar #constructionList :is(.amount, .countdown) {
+  width: auto !important;
+}
+html.ipv #sidebar #constructionList .abort {
+  position: relative;
+}
+html.ipv #sidebar #constructionList .abort::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
 }
 html.ipv #sidebar .indicator,
 html.ipv #sidebar .scroll_area,
@@ -3182,9 +3272,10 @@ html.ipv-land #ipv-sheet .item {
         if (found.length) {
           body.appendChild(make('h4', '', title));
         }
-        found.forEach(([picture, text, target]) =>
-          addItem(body, picture, text, () => press(target)),
-        );
+        found.forEach(([picture, text, target]) => {
+          const isQueue = /constructionList/.test(target.getAttribute('onclick'));
+          addItem(body, picture, text, () => (isQueue ? showBuildingQueue(target) : press(target)));
+        });
       };
       addMenu(texts.cityMenu, '#js_viewCityMenu li');
       addMenu(texts.gameMenu, '#GF_toolbar li');
@@ -3212,6 +3303,32 @@ html.ipv-land #ipv-sheet .item {
         );
       }
       body.appendChild(make('p', '', 'Ikariam Phone View ' + VERSION));
+    }
+
+    // The game's entry for the building queue switches it on and off, and the queue is in the drawer, which
+    // is closed at first. So look if it's there already, and open the drawer at it.
+    async function showBuildingQueue(gameEntry) {
+      const findQueue = () => find('#sidebar #constructionList');
+      const waitForQueue = async (time) => {
+        for (let waited = 0; !findQueue() && waited < time; waited += 100) {
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+        return !!findQueue();
+      };
+      if (!findQueue() && findOpenWindow()) {
+        closeWindow(); // the queue doesn't show beside every window
+        await waitForQueue(1000);
+      }
+      if (!findQueue()) {
+        press(gameEntry);
+        if (!(await waitForQueue(5000))) {
+          return;
+        }
+      }
+      fitPage();
+      openDrawer(true);
+      findQueue().closest('.accordionItem').scrollIntoView();
+      placeGrip();
     }
 
     /* ---------- game windows ---------- */
@@ -3824,8 +3941,15 @@ html.ipv-land #ipv-sheet .item {
       root.classList.toggle('ipv-side', hasSidebar);
       // a town tapped on the island opens its info at once; elsewhere the drawer starts closed
       const key = hasSidebar
-        ? cleanText(sidebar.textContent).replace(/\d/g, '').slice(0, 60) +
-          (gameWindow ? gameWindow.id : '')
+        ? cleanText(
+            document.body.id === 'island'
+              ? sidebar.textContent
+              : findAll('.accordionTitle', sidebar)
+                  .map((title) => title.textContent)
+                  .join(),
+          )
+            .replace(/\d/g, '')
+            .slice(0, 60) + (gameWindow ? gameWindow.id : '')
         : '';
       if (key !== sidebarKey) {
         sidebarKey = key;
@@ -3985,7 +4109,6 @@ html.ipv-land #ipv-sheet .item {
           middleY = savedMiddle.y;
         } else {
           moveMap(geometry, camera.scale, camera.x, camera.y);
-          saveMiddle(geometry);
           return;
         }
       } else {
@@ -4003,6 +4126,7 @@ html.ipv-land #ipv-sheet .item {
           middleY = (placeBox.top + placeBox.height / 2 - geometry.coverBox.top) / geometry.scale;
         }
       }
+      const hasTurned = !!camera.scale && !!savedMiddle && camera.view === savedMiddle.view;
       scale = limitScale(geometry, scale);
       moveMap(
         geometry,
@@ -4010,10 +4134,17 @@ html.ipv-land #ipv-sheet .item {
         geometry.viewWidth / 2 - geometry.baseX - middleX * scale,
         geometry.viewHeight / 2 - geometry.baseY - middleY * scale,
       );
-      saveMiddle(geometry);
+      if (hasTurned) {
+        // Near an edge the map can't show the same middle in both directions. Remember the one that was
+        // chosen, or the map would creep away each time the phone is turned.
+        savedMiddle.size = viewSize;
+      } else {
+        saveMiddle(geometry);
+      }
     }
     function saveMiddle(geometry) {
       savedMiddle = {
+        view: document.body.id,
         size: geometry.viewWidth + 'x' + geometry.viewHeight,
         x: (geometry.viewWidth / 2 - geometry.baseX - camera.x) / camera.scale,
         y: (geometry.viewHeight / 2 - geometry.baseY - camera.y) / camera.scale,
@@ -4337,9 +4468,13 @@ html.ipv-land #ipv-sheet .item {
 
     /* ---------- keep up with the game ---------- */
     let fitTimer = 0;
+    let fittedScreen = '';
+    const readScreen = () => innerWidth + 'x' + innerHeight;
     const fitSoon = () => {
       clearTimeout(fitTimer);
       fitTimer = setTimeout(() => {
+        fittedScreen = readScreen();
+        undoScrolling();
         fitPage();
         placeMap();
       }, 80);
@@ -4387,6 +4522,9 @@ html.ipv-land #ipv-sheet .item {
     setInterval(() => {
       setViewport();
       updateBars();
+      if (fittedScreen !== readScreen()) {
+        fitSoon(); // Safari tells about a turned phone before its own bars have their new size
+      }
     }, 1000);
     updateBars();
     fitPage();

@@ -2,6 +2,14 @@
 
 The newest version is at the top. [How to update](docs/install-iphone.md#update-to-a-new-version).
 
+## 1.12.1 (27 December 2026)
+
+- Every box in **Info & actions** is open: what the next level brings, and the building queue with its buttons for cancelling and speeding up. Before, all but the first could be only a title. The research advisor's five boxes stand two beside each other.
+- **More > Building queue** opens the queue. Before, it only switched it on or off in a drawer that stayed closed.
+- The box of a building that is being upgraded goes all the way around the level, the time and the buttons.
+- The videos in the amphitheatre are as wide as the screen, without the empty space around them.
+- Turning the phone: the map keeps its place when you turn there and back, and everything is measured again once Safari's own bars have settled.
+
 ## 1.12.0 (27 December 2026)
 
 - The security code (pirate fortress and wherever else the game asks for it): picture, field and button are as wide as the screen.
