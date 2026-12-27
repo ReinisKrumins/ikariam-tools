@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.11.0
+// @version      1.12.0
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -24,7 +24,7 @@
   }
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.11.0';
+  const VERSION = '1.12.0';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -1642,6 +1642,109 @@ html.ipv .mainContent :has(.filterEntry) {
 :where(html.ipv .mainContent) .contentBox01h {
   clear: both;
 }
+/* Trade routes: the state and its button take their own row, and the goods start under them */
+html.ipv .mainContent .tradeRouteBox .tradeRoute {
+  height: auto !important;
+  min-height: 42px;
+}
+:where(html.ipv .mainContent .tradeRouteBox .tradeRoute) {
+  display: flow-root;
+}
+html.ipv .mainContent .tradeRouteBox .tradeRoute .row_container.status {
+  clear: left;
+  margin-left: 40px;
+}
+html.ipv .mainContent .tradeRouteBox .tradeRoute .row_container:is(.save, .delete) {
+  width: auto !important;
+  padding: 8px 0 0 8px !important;
+}
+html.ipv .mainContent .tradeRouteBox .tradeRoute .select_container:is(.startCity, .endCity) select {
+  max-width: 177px !important;
+  font-size: 12px !important;
+}
+html.ipv .mainContent .tradeRouteBox .add_info .tradegood select {
+  max-width: 84px !important;
+  font-size: 11px !important;
+}
+/* The pirate fortress's scroll as wide as the window, with fewer players on it, instead of a small one */
+html.ipv #pirateFortress .pirateHeader {
+  width: auto !important;
+  margin: 0 !important;
+  background-size: 100% 100% !important;
+}
+html.ipv #pirateFortress .pirateHeader .resources {
+  left: 50px !important;
+  right: 50px !important;
+  width: auto !important;
+}
+html.ipv #pirateFortress .pirateHeader .resources .time {
+  left: 26% !important;
+}
+html.ipv #pirateFortress .pirateHeader .resources .pirateCrew {
+  left: 56% !important;
+}
+html.ipv #pirateFortress .pirateHeader .resources .pirateCrewBonus {
+  left: 80px !important;
+  right: auto !important;
+}
+html.ipv #pirateFortress .pirateHeader a.next {
+  left: 28px !important;
+}
+html.ipv #pirateFortress .pirateHeader a.previous {
+  right: 28px !important;
+}
+html.ipv #pirateFortress .pirateHeader .pirateHighscoreContainer {
+  left: 100px !important;
+  right: 100px !important;
+  width: auto !important;
+}
+/* The inventory: the chosen thing under the list, not beside it, so that both can be bigger */
+html.ipv #inventory .inventoryDetailsBox {
+  top: 0 !important;
+  left: 0 !important;
+  width: 572px !important;
+  margin-top: 10px !important;
+}
+html.ipv #inventory .inventoryDetailsBox .header {
+  background-size: 100% 100% !important;
+}
+/* The security code: picture, field and button under each other, as wide as the screen */
+html.ipv .mainContent .ipv-code-frame {
+  float: none !important;
+  position: static !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+html.ipv .mainContent .ipv-code {
+  float: none !important;
+  position: static !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 10px auto !important;
+}
+html.ipv .mainContent img.ipv-code {
+  height: auto !important;
+}
+html.ipv .mainContent :is(input, a, button).ipv-code {
+  height: 56px !important;
+  padding: 0 10px !important;
+  text-align: center !important;
+  font-size: 26px !important;
+}
+html.ipv .mainContent :is(a, button, [type='submit'], [type='button']).ipv-code {
+  line-height: 50px !important;
+}
+/* buying ships: trade ships and freighters stand under each other where there is no room for both */
+html.ipv .mainContent .buyTransporter {
+  height: auto !important;
+  min-height: 0 !important;
+  flex-wrap: wrap;
+  justify-content: center;
+}
 /* in the barbarian village the advertisement gets the size of the village on the island */
 html.ipv .mainContent .ihh-banner-link {
   display: block !important;
@@ -1883,6 +1986,75 @@ html.ipv :is(#popupMessage, #multiPopup) {
 html.ipv #popupMessage > .popupMessage {
   left: 0 !important;
   top: 0 !important;
+}
+
+/* The alliance chat takes the whole screen between the bars. fitChat sets the classes and the height. */
+html.ipv #chatWindow .ipv-chat-frame {
+  position: relative !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+html.ipv #chatWindow .ipv-chat-frame:not(tr, td, tbody, table) {
+  background-color: #f7e7c5;
+}
+html.ipv #chatWindow .ipv-chat-frame:is(tr, td, tbody, table) {
+  position: static !important;
+}
+html.ipv #chatWindow .chat_table {
+  width: 100% !important;
+  table-layout: auto !important;
+}
+html.ipv #chatWindow td:has(.chat_input, .message_chat:not(.userlist_chat)) {
+  width: 100% !important;
+}
+/* what the chat is for: above the messages, not behind them */
+html.ipv #chatWindow .chat_info {
+  position: static !important;
+  margin: 6px 0 !important;
+  padding: 6px 8px !important;
+}
+html.ipv.ipv-typing #chatWindow .chat_info {
+  display: none !important;
+}
+html.ipv #chatWindow .message_chat {
+  position: static !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: var(--ipv-chat, 200px) !important;
+  margin: 0 !important;
+  font-size: 15px !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+html.ipv #chatWindow .message_chat.userlist_chat {
+  width: 100px !important;
+  font-size: 13px !important;
+  overflow-x: hidden !important;
+}
+/* under 16px the iPhone zooms the page in as soon as you type */
+html.ipv #chatWindow .chat_input {
+  position: static !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 40px !important;
+  margin: 6px 0 !important;
+  font-size: 16px !important;
+}
+html.ipv #chatWindow .chat_send {
+  position: static !important;
+  height: 40px !important;
+  margin: 6px 0 6px 6px !important;
+}
+html.ipv #chatWindow .yui-resize-handle {
+  visibility: hidden !important;
 }
 
 /* own bars */
@@ -3044,7 +3216,7 @@ html.ipv-land #ipv-sheet .item {
 
     /* ---------- game windows ---------- */
     // layout width squeezed into the screen: smaller = bigger text
-    const LAYOUT_WIDTHS = [480, 400, 340, 640];
+    const LAYOUT_WIDTHS = [480, 400, 340, 560];
     let sizeIndex = clamp(parseInt(store.get('size', '0'), 10) || 0, 0, LAYOUT_WIDTHS.length - 1);
     sizeButton.onclick = () => {
       sizeIndex = (sizeIndex + 1) % LAYOUT_WIDTHS.length;
@@ -3062,6 +3234,7 @@ html.ipv-land #ipv-sheet .item {
     // The game gives its pictures, columns and tables fixed desktop widths. Whatever sticks out past
     // the right edge is narrowed, or moved under its neighbour when too little room is left beside it.
     let changedStyles = [];
+    let grownBoxes = new Set(); // made higher by growBoxes
     // how much smaller each scaled element is drawn, and the gap that is left under it
     let scaledElements = new Map();
     function setStyle(element, property, value) {
@@ -3085,6 +3258,7 @@ html.ipv-land #ipv-sheet .item {
         }
       }
       changedStyles = [];
+      grownBoxes = new Set();
       findAll('.ipv-whole').forEach((element) => element.classList.remove('ipv-whole'));
       resizeWatcher.disconnect();
       scaledElements = new Map();
@@ -3177,7 +3351,10 @@ html.ipv-land #ipv-sheet .item {
           setStyle(cell, 'min-width', '0');
           if (cell.tagName !== 'COL') {
             setStyle(cell, 'white-space', 'normal');
-            setStyle(cell, 'padding-left', '3px');
+            const { backgroundImage, backgroundRepeat } = getComputedStyle(cell);
+            if (backgroundImage === 'none' || backgroundRepeat !== 'no-repeat') {
+              setStyle(cell, 'padding-left', '3px');
+            } // else there is an icon at the left, and the padding keeps the text off it
             setStyle(cell, 'padding-right', '3px');
           }
         });
@@ -3204,8 +3381,8 @@ html.ipv-land #ipv-sheet .item {
           if (/^(SCRIPT|STYLE|OPTION|SVG)$/i.test(child.tagName)) {
             continue;
           }
-          if (scaledElements.has(child)) {
-            continue;
+          if (scaledElements.has(child) || child.matches('.pirateHighscoreContainer')) {
+            continue; // the row of players is longer than its frame on purpose
           }
           const childBox = child.getBoundingClientRect();
           if (/slider/i.test(child.id + ' ' + child.getAttribute('class'))) {
@@ -3275,10 +3452,9 @@ html.ipv-land #ipv-sheet .item {
       ['#createColony', BOX_WIDTH],
       ['#armyPreview', BOX_WIDTH],
       ['.heliosConfig', BOX_WIDTH],
-      ['#tab_inventory', 845],
+      ['#tab_inventory', 580],
       ['#js_MilitaryMovementsFleetMovements', BOX_WIDTH],
       ['#militaryAdvisorDetailedReportView #battlefield', 905],
-      ['#pirateFortress .pirateHeader', 694],
       ['#pirateFortress #tabCrew .contentBox01h', BOX_WIDTH],
       ['#tab_researchAdvisor', BOX_WIDTH],
       ['#shrineOfOlympus .gods', 694],
@@ -3301,6 +3477,22 @@ html.ipv-land #ipv-sheet .item {
       const scale = Math.min(1, Math.max(roomLeft / width, smallestScale));
       setStyle(box, 'margin-left', '0');
       scaleElement(box, width, scale, 10);
+    }
+    // The game sometimes asks for the code on a picture. It stays for the player to read and type.
+    function enlargeSecurityCode(content) {
+      const field = find('input[name="captcha" i], input[id*="captcha" i]', content);
+      const box = field && (field.closest('.contentBox01h') || field.closest('form'));
+      if (!box || !isShown(field)) {
+        return;
+      }
+      const picture = find('img[src*="captcha" i]', box) || find('img:not(.button img)', box);
+      const buttons = findAll('.button, [type="submit"], button', box);
+      [picture, field, ...buttons].filter(Boolean).forEach((part) => {
+        part.classList.add('ipv-code');
+        for (let frame = part.parentElement; frame !== box; frame = frame.parentElement) {
+          frame.classList.add('ipv-code-frame');
+        }
+      });
     }
     function fitContent(gameWindow, windowWidth, zoom) {
       const content = gameWindow && find('.mainContent', gameWindow);
@@ -3332,7 +3524,8 @@ html.ipv-land #ipv-sheet .item {
         windowWidth,
         zoom,
       ].join('|');
-      if (key !== fittedKey) {
+      // A window made smaller to fit in may have got other content, or its pictures: see again what it needs.
+      if (key !== fittedKey || extraWidth > 1) {
         const oldScroll = gameWindow ? gameWindow.scrollTop : 0;
         undoStyles();
         fittedKey = key;
@@ -3345,20 +3538,82 @@ html.ipv-land #ipv-sheet .item {
       if (!content) {
         return;
       }
-      for (let round = 0; round < 3; round++) {
+      enlargeSecurityCode(content);
+      // Below this the text can't be read, so what is still too wide scrolls sideways.
+      const mostExtra = Math.max(
+        1,
+        (isSideways() ? 1.7 * LAYOUT_WIDTHS[0] : 640) / (windowWidth / zoom),
+      );
+      let isCutOff = false;
+      for (let round = 0; ; round++) {
         applyZoom(extraWidth);
         narrowContent(content, Math.floor((windowWidth / zoom) * extraWidth), zoom / extraWidth);
         const overflow = gameWindow.scrollWidth / gameWindow.clientWidth;
         if (overflow < 1.01 || sizeIndex === 1 || sizeIndex === 2) {
           break; // bigger text was asked for: a wide table may scroll
         }
-        extraWidth = Math.min(1.7, extraWidth * overflow);
+        isCutOff = round === 2 || extraWidth === mostExtra;
+        if (isCutOff) {
+          break;
+        }
+        extraWidth = Math.min(mostExtra, extraWidth * overflow);
+        undoStyles(); // boxes made smaller for the narrower layout would stay too small
       }
-      if (sizeIndex !== 1 && sizeIndex !== 2 && gameWindow.scrollLeft) {
+      if (sizeIndex !== 1 && sizeIndex !== 2 && !isCutOff && gameWindow.scrollLeft) {
         gameWindow.scrollLeft = 0;
       }
       updateScaledHeights();
+      growBoxes(content);
       updateBackButton(gameWindow);
+    }
+    // Some boxes have a fixed height for the desktop. What takes more rows on a phone would stick out of
+    // the frame and lie on the next box, so such a box gets as high as what is in it.
+    function growBoxes(content) {
+      findAll('.contentBox01h', content).forEach((box) => {
+        if (
+          !box.offsetHeight ||
+          scaledElements.has(box) ||
+          box.closest('.ipv-whole') ||
+          getComputedStyle(box).overflowY !== 'visible'
+        ) {
+          return;
+        }
+        let missing = findMissingHeight(box);
+        if (grownBoxes.has(box) && missing < -12) {
+          box.style.removeProperty('min-height'); // there is less in it now
+          grownBoxes.delete(box);
+          missing = findMissingHeight(box);
+        }
+        if (missing > 3) {
+          setStyle(box, 'box-sizing', 'border-box');
+          setStyle(box, 'min-height', Math.ceil(box.offsetHeight + missing + 6) + 'px');
+          grownBoxes.add(box);
+        }
+      });
+    }
+    // How much higher a box has to be for what is in it, in the page's own pixels (before the zoom)
+    function findMissingHeight(box) {
+      const bounds = box.getBoundingClientRect();
+      return ((findLowestEdge(box) - bounds.bottom) * box.offsetHeight) / bounds.height;
+    }
+    // The bottom of the lowest thing that a box shows. Things placed by hand (pictures on a corner,
+    // tooltips) don't count.
+    function findLowestEdge(parent) {
+      let lowest = 0;
+      for (const child of parent.children) {
+        const { position, visibility, overflowY } = getComputedStyle(child);
+        const bounds = child.getBoundingClientRect();
+        if (position === 'absolute' || position === 'fixed' || visibility === 'hidden') {
+          continue;
+        }
+        if (bounds.width && bounds.height) {
+          lowest = Math.max(lowest, bounds.bottom);
+        }
+        if (overflowY === 'visible') {
+          lowest = Math.max(lowest, findLowestEdge(child));
+        }
+      }
+      return lowest;
     }
     // A back button needs the place where the building picture would go.
     function updateBackButton(gameWindow) {
@@ -3372,9 +3627,59 @@ html.ipv-land #ipv-sheet .item {
 
     /* ---------- pop-ups (news, offers, questions): shown whole, scaled to the screen ---------- */
     const popup = { y: 0, lowest: 0, highest: 0, element: null, move: null };
+    // The alliance chat is made for a mouse: a small box with fixed sizes. On a phone it takes the width of
+    // the screen, and the messages get the height that is left between the bars, or above the keyboard.
+    function fitChat() {
+      const chatWindow = find('#chatWindow');
+      const input = chatWindow && find('.chat_input', chatWindow);
+      const isOpen = !!input && [...findAll('*', chatWindow)].some(isShown);
+      root.classList.toggle('ipv-typing', isOpen && document.activeElement === input);
+      if (!chatWindow) {
+        return false;
+      }
+      chatWindow.classList.toggle('ipv-chat', isOpen);
+      if (!isOpen) {
+        return false;
+      }
+      findAll('.chat_input, .message_chat', chatWindow).forEach((part) => {
+        for (let frame = part.parentElement; frame !== chatWindow; frame = frame.parentElement) {
+          frame.classList.add('ipv-chat-frame');
+        }
+      });
+      const sideways = isSideways();
+      const left = sideways ? navBar.offsetWidth : 0;
+      const screen = window.visualViewport || { offsetTop: 0, height: innerHeight };
+      const top = Math.max(topBar.offsetHeight, screen.offsetTop);
+      const bottom = Math.min(
+        innerHeight - (sideways ? 0 : navBar.offsetHeight),
+        screen.offsetTop + screen.height,
+      );
+      chatWindow.style.setProperty('width', innerWidth - left + 'px', 'important');
+      chatWindow.style.setProperty('transform', writeTransform(left, top, 1), 'important');
+      // everything except the messages keeps its height
+      root.style.setProperty('--ipv-chat', '100px');
+      const frame = find('.ipv-chat-frame', chatWindow);
+      const messageHeight = Math.floor(100 + bottom - top - frame.getBoundingClientRect().height);
+      root.style.setProperty('--ipv-chat', Math.max(70, messageHeight) + 'px');
+      return true;
+    }
+    const fitOpenChat = () => {
+      if (find('#chatWindow.ipv-chat')) {
+        fitChat();
+      }
+    };
+    document.addEventListener('focusin', fitOpenChat);
+    document.addEventListener('focusout', () => setTimeout(fitOpenChat, 150)); // after a tap on a button
+    if (window.visualViewport) {
+      ['resize', 'scroll'].forEach((type) => visualViewport.addEventListener(type, fitOpenChat));
+    }
+
     function fitPopups() {
       popup.element = null;
-      findAll('#chatWindow, #avatarNotes, #multiPopup, #popupMessage').forEach((element) => {
+      const chatFits = fitChat();
+      findAll(
+        (chatFits ? '' : '#chatWindow, ') + '#avatarNotes, #multiPopup, #popupMessage',
+      ).forEach((element) => {
         const parts = findAll('*', element).filter(
           (part) => !/^(SCRIPT|STYLE|OPTION)$/.test(part.tagName),
         );

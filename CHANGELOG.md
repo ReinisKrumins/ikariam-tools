@@ -2,6 +2,17 @@
 
 The newest version is at the top. [How to update](docs/install-iphone.md#update-to-a-new-version).
 
+## 1.12.0 (27 December 2026)
+
+- The security code (pirate fortress and wherever else the game asks for it): picture, field and button are as wide as the screen.
+- A window that is too wide is no longer made so small that it can't be read. The smallest text size is a little bigger too.
+- The pirate fortress's scroll and the inventory use the full width; in the inventory the chosen thing is under the list.
+- The alliance chat takes the whole screen between the bars: the information, the messages, the members and the text field each have their own place, and the text field stays above the keyboard.
+- Trade routes: the lists show the whole city name, and the state, its button and the green tick stand together.
+- Buying trade ships: the ships and the table are in the middle, and the frame goes all the way around them.
+- Tables with a picture beside the text, such as the light bulbs in the embassy's member list, no longer show the picture on top of the text.
+- A box that has more in it than it was made for grows, so nothing sticks out at its bottom.
+
 ## 1.11.0 (27 December 2026)
 
 - **More** opens what the phone had no way to open: the inventory, the trade ships, the finances, the alliance chat, your friends, the shop, the events that are running, the switch for the seasonal look, and the rules and legal pages.
