@@ -46,6 +46,7 @@ python tests/test_phone_view_update.py
 python tests/test_window_fit.py
 python tests/test_languages.py
 python tests/test_hidden_parts.py
+python tests/test_building_names.py
 ```
 
 `test_phone_view.py` needs `tests/fixtures/game-page.html`, a stand-in page with the game's own styling. It isn't in git and must not be published. The others need no extra files. To use a Chromium you already have, put its path in the environment variable `CHROMIUM`.

@@ -2,6 +2,10 @@
 
 The newest version is at the top. [How to update](docs/install-iphone.md#update-to-a-new-version).
 
+## 1.14.0 (28 December 2026)
+
+- **More > Building names and levels** in the city writes each building's name and level on it. The game's own switch for this is missing from its phone version. The letters keep their size while you zoom, and your choice is remembered on the phone.
+
 ## 1.13.0 (28 December 2026)
 
 - Phone View looks for a new version every time you log in to a game world, and once an hour while you play. Before, it looked once a day, so it missed versions that came out soon after.
