@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.12.1
+// @version      1.12.2
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -24,7 +24,7 @@
   }
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.12.1';
+  const VERSION = '1.12.2';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -3648,7 +3648,8 @@ html.ipv-land #ipv-sheet .item {
         fittedKey = key;
         extraWidth = 1;
         applyZoom(1);
-        if (gameWindow) {
+        // setting it to the same value would still stop a list that is rolling on
+        if (gameWindow && gameWindow.scrollTop !== oldScroll) {
           gameWindow.scrollTop = oldScroll;
         }
       }
@@ -3716,7 +3717,7 @@ html.ipv-land #ipv-sheet .item {
     // The bottom of the lowest thing that a box shows. Things placed by hand (pictures on a corner,
     // tooltips) don't count.
     function findLowestEdge(parent) {
-      let lowest = 0;
+      let lowest = -Infinity; // places above the screen are below zero
       for (const child of parent.children) {
         const { position, visibility, overflowY } = getComputedStyle(child);
         const bounds = child.getBoundingClientRect();
@@ -4468,11 +4469,16 @@ html.ipv-land #ipv-sheet .item {
 
     /* ---------- keep up with the game ---------- */
     let fitTimer = 0;
+    let lastScrollTime = -Infinity; // of a game window
     let fittedScreen = '';
     const readScreen = () => innerWidth + 'x' + innerHeight;
     const fitSoon = () => {
       clearTimeout(fitTimer);
       fitTimer = setTimeout(() => {
+        if (performance.now() - lastScrollTime < 150) {
+          fitSoon(); // nothing may move under the finger: wait until the window stands still
+          return;
+        }
         fittedScreen = readScreen();
         undoScrolling();
         fitPage();
@@ -4519,6 +4525,15 @@ html.ipv-land #ipv-sheet .item {
       }
     };
     document.addEventListener('scroll', undoScrolling, { passive: true, capture: true });
+    document.addEventListener(
+      'scroll',
+      (event) => {
+        if (event.target.closest && event.target.closest('.mainContentBox')) {
+          lastScrollTime = performance.now();
+        }
+      },
+      { passive: true, capture: true },
+    );
     setInterval(() => {
       setViewport();
       updateBars();
