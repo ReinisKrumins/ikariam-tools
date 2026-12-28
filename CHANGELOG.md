@@ -2,6 +2,17 @@
 
 The newest version is at the top. [How to update](docs/install-iphone.md#update-to-a-new-version).
 
+## 1.13.0 (28 December 2026)
+
+- Phone View looks for a new version every time you log in to a game world, and once an hour while you play. Before, it looked once a day, so it missed versions that came out soon after.
+- The bottom of **More** shows your version and the newest one on GitHub. Opening **More** looks again. A question mark means GitHub couldn't be read.
+- **Copy diagnostics** says how the last look went.
+
+## 1.12.2 (28 December 2026)
+
+- Scrolling works again in long windows such as the barracks and the shipyard. Boxes above the part you were looking at kept growing, which pushed the list back down every second.
+- While a window is being scrolled, nothing in it is measured or moved until it stands still.
+
 ## 1.12.1 (27 December 2026)
 
 - Every box in **Info & actions** is open: what the next level brings, and the building queue with its buttons for cancelling and speeding up. Before, all but the first could be only a title. The research advisor's five boxes stand two beside each other.
