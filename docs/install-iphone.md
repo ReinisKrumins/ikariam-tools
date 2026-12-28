@@ -131,9 +131,9 @@ Updates don't install by themselves. To update, or to check without waiting for 
 2. Tap the cloud button at the top, then **Check Updates**.
 3. If Phone View is listed, tap **Update**, then reload the game.
 
-The version is at the bottom of **More**. If it is 1.6.0 or older, update once by opening the link from step 4 and tapping **Tap to re-install**. After that, the steps above work. The notice comes with version 1.7.0, so on older versions you have to check by yourself once.
+The version is at the bottom of **More**, with the newest one on GitHub beside it. If it is 1.6.0 or older, update once by opening the link from step 4 and tapping **Tap to re-install**. After that, the steps above work. The notice comes with version 1.7.0, so on older versions you have to check by yourself once.
 
-To find out about new versions, Phone View reads its own page on GitHub at most once a day for each game world you play. It sends nothing about you or your cities. As with any web request, GitHub can see your internet address and which game server's page it came from. If GitHub can't be reached, nothing is shown.
+To find out about new versions, Phone View reads its own page on GitHub when you log in to a game world, when you open **More**, and once an hour while you play. It sends nothing about you or your cities. As with any web request, GitHub can see your internet address and which game server's page it came from. If GitHub can't be reached, no notice is shown, and the bottom of **More** says **GitHub: ?**.
 
 ## If it doesn't work
 

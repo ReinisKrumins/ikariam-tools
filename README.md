@@ -56,7 +56,7 @@ python tests/test_hidden_parts.py
 2. Add the version to `CHANGELOG.md`.
 3. Merge to `main`.
 
-From 1.7.0, Phone View looks on GitHub once a day and shows a notice when `main` has a higher `@version`. People then update by hand in the Userscripts app. Without a higher number nobody gets the notice or is offered the update.
+Phone View looks on GitHub at login and once an hour while playing (once a day before 1.13.0), and shows a notice when `main` has a higher `@version`. People then update by hand in the Userscripts app. Without a higher number nobody gets the notice or is offered the update.
 
 ## Licence
 

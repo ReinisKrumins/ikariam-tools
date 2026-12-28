@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.12.2
-// @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub once a day for a new version.
+// @version      1.13.0
+// @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub for a new version when you log in.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
 // @updateURL    https://raw.githubusercontent.com/ReinisKrumins/ikariam-tools/main/phone-view/ikariam-phone-view.user.js
@@ -16,15 +16,15 @@
   'use strict';
   // Only rearranges what the game already shows. It sends the game no requests of its own,
   // has no timers that act in the game, and every action comes from your tap.
-  // Its one request goes to GitHub, at most once a day per game world: it reads this file's
-  // newest version number (see "new version?" below) and never installs anything itself.
+  // Its one request goes to GitHub, when you enter a game world, open More, or come back after an hour:
+  // it reads this file's newest version number (see "new version?" below) and never installs anything itself.
 
   if (window.top !== window.self) {
     return;
   }
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.12.2';
+  const VERSION = '1.13.0';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -3302,7 +3302,11 @@ html.ipv-land #ipv-sheet .item {
           findNewerVersion(),
         );
       }
-      body.appendChild(make('p', '', 'Ikariam Phone View ' + VERSION));
+      const versionLine = make('p');
+      versionLine.id = 'ipv-version';
+      body.appendChild(versionLine);
+      showVersion();
+      checkForUpdate(SHORTEST_WAIT);
     }
 
     // The game's entry for the building queue switches it on and off, and the queue is in the drawer, which
@@ -4346,7 +4350,10 @@ html.ipv-land #ipv-sheet .item {
           findAll('link[rel="stylesheet"]')
             .map((link) => (link.getAttribute('href') || '').split('/').pop().slice(0, 40))
             .join(' '),
-        'latest=' + (store.get('latest', '') || 'unknown'),
+        'latest=' +
+          (store.get('latest', '') || 'unknown') +
+          ' check=' +
+          store.get('result', 'never'),
         'box=' + JSON.stringify(camera.box),
         'missing=' +
           [
@@ -4400,7 +4407,8 @@ html.ipv-land #ipv-sheet .item {
       'https://raw.githubusercontent.com/' + REPO + '/main/phone-view/ikariam-phone-view.user.js';
     const GUIDE =
       'https://github.com/' + REPO + '/blob/main/docs/install-iphone.md#update-to-a-new-version';
-    const DAY = 24 * 60 * 60 * 1000;
+    const HOUR = 60 * 60 * 1000;
+    const SHORTEST_WAIT = 60 * 1000; // between two checks, however often the page is opened
     // the newest version seen, if it is newer than this one
     function findNewerVersion() {
       const latest = store.get('latest', '');
@@ -4439,15 +4447,25 @@ html.ipv-land #ipv-sheet .item {
       );
       document.body.appendChild(notice);
     }
-    async function checkForUpdate() {
+    // At the bottom of More: this version, and the one on GitHub ("?" when it couldn't be read).
+    function showVersion() {
+      const line = find('#ipv-version');
+      if (line) {
+        const latest = store.get('result', '') === 'ok' ? store.get('latest', '?') : '?';
+        line.textContent = 'Ikariam Phone View ' + VERSION + ' (GitHub: ' + latest + ')';
+      }
+    }
+    // Reads the published version, unless that was done less than "wait" milliseconds ago.
+    async function checkForUpdate(wait) {
       const now = Date.now();
-      if (document.hidden || Math.abs(now - store.get('checked', 0)) < DAY) {
+      if (document.hidden || Math.abs(now - store.get('checked', 0)) < wait) {
         return;
       }
-      store.set('checked', now); // before asking, so a failure also waits a day
+      store.set('checked', now); // before asking, so a failure waits too
       if (+store.get('checked', 0) !== now) {
         return; // nothing can be saved here: it would ask on every page
       }
+      let result = 'failed'; // offline, or blocked by the page
       try {
         const response = await fetch(LATEST, {
           credentials: 'omit',
@@ -4455,17 +4473,28 @@ html.ipv-land #ipv-sheet .item {
         });
         const match =
           response.ok && /^\/\/ @version\s+(\d+\.\d+\.\d+)\s*$/m.exec(await response.text());
+        result = match ? 'ok' : 'odd reply ' + response.status;
         if (match) {
           store.set('latest', match[1]);
-          showNotice();
         }
       } catch (error) {
-        /* offline or blocked */
+        /* the result says so */
       }
+      store.set('result', result);
+      showVersion();
+      showNotice();
     }
-    document.addEventListener('visibilitychange', checkForUpdate);
+    // Tells a page that forbids the request from a phone without network, for "Copy diagnostics".
+    document.addEventListener('securitypolicyviolation', (event) => {
+      if (event.blockedURI.startsWith('https://raw.githubusercontent.com')) {
+        setTimeout(() => store.set('result', 'blocked by the page'), 0);
+      }
+    });
+    // Logging in, or opening the game any other way, doesn't come from another page of this game world.
+    const isEntering = !document.referrer.startsWith(location.origin + '/');
+    document.addEventListener('visibilitychange', () => checkForUpdate(HOUR));
     showNotice();
-    checkForUpdate();
+    checkForUpdate(isEntering ? SHORTEST_WAIT : HOUR);
 
     /* ---------- keep up with the game ---------- */
     let fitTimer = 0;

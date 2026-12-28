@@ -81,7 +81,7 @@ async def main():
             assert not errors, (name, errors)
             return page, asked, errors
 
-        # a newer version: notice, one request a day, stays hidden once dismissed, still listed under More
+        # a newer version: notice, no second request within a minute, stays hidden once dismissed, still listed under More
         page, asked, errors = await open_game('newer', newer)
         assert newer in await page.evaluate(NOTICE)
         assert len(asked) == 1 and 'referer' not in asked[0] and 'cookie' not in asked[0]
@@ -100,10 +100,29 @@ async def main():
         await page.tap('#ipv-nav button >> nth=4')
         assert newer in await page.inner_text('#ipv-sheet')
         await page.screenshot(path=str(OUT / 'update-2.png'))
-        await page.evaluate("localStorage.setItem('ipv.checked', Date.now() - 25 * 60 * 60 * 1000)")
-        await page.reload()
-        await page.wait_for_timeout(400)
-        assert len(asked) == 2 and await page.evaluate(NOTICE) == '' and not errors
+        assert f'{VERSION} (GitHub: {newer})' in await page.inner_text('#ipv-version')
+        # logging in again asks again after a minute; going around in the game only after an hour
+        set_age = (
+            "(minutes) => localStorage.setItem('ipv.checked', Date.now() - minutes * 60 * 1000)"
+        )
+        lobby = 'https://lobby.ikariam.gameforge.com/'
+        world = 'https://s1-en.ikariam.gameforge.com/'
+        for minutes, referer, count in (
+            (2, lobby, 2),
+            (59, world, 2),
+            (61, world, 3),
+            (0.5, lobby, 3),
+        ):
+            await page.evaluate(set_age, minutes)
+            await page.goto(world + '?view=city', referer=referer)
+            await page.wait_for_timeout(400)
+            assert len(asked) == count, (minutes, referer, len(asked))
+        assert await page.evaluate(NOTICE) == '' and not errors
+        # More asks too
+        await page.evaluate(set_age, 2)
+        await page.tap('#ipv-nav button >> nth=4')
+        await page.wait_for_timeout(300)
+        assert len(asked) == 4
         # a later release than the dismissed one shows again
         await page.evaluate(f"localStorage.setItem('ipv.latest', '{major + 1}.0.0')")
         await page.reload()
@@ -130,6 +149,16 @@ async def main():
             await page.reload()
             await page.wait_for_timeout(300)
             assert len(asked) == (0 if csp else 1), name + ': asked again'
+            results = {
+                'no network': 'failed',
+                'odd reply': 'odd reply 200',
+                'blocked by the page': 'blocked by the page',
+            }
+            result = await page.evaluate("localStorage.getItem('ipv.result')")
+            assert result == results.get(name, 'ok'), (name, result)
+            await page.tap('#ipv-nav button >> nth=4')
+            shown = '?' if name in results else answer
+            assert f'(GitHub: {shown})' in await page.inner_text('#ipv-version'), name
             print(name + ': ok')
 
         page, asked, _ = await open_game(
