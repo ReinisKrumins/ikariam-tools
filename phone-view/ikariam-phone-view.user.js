@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.14.0
+// @version      1.14.1
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub for a new version when you log in.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -24,7 +24,7 @@
   }
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.14.0';
+  const VERSION = '1.14.1';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -2156,7 +2156,7 @@ html.ipv #chatWindow .ipv-chat-frame:not(tr, td, tbody, table) {
 html.ipv #chatWindow .ipv-chat-frame:is(tr, td, tbody, table) {
   position: static !important;
 }
-html.ipv #chatWindow .chat_table {
+html.ipv #chatWindow :is(.chat_table, table.ipv-chat-frame) {
   width: 100% !important;
   table-layout: auto !important;
 }
@@ -3845,15 +3845,45 @@ html.ipv-land #ipv-sheet .item {
         innerHeight - (sideways ? 0 : navBar.offsetHeight),
         screen.offsetTop + screen.height,
       );
-      chatWindow.style.setProperty('width', innerWidth - left + 'px', 'important');
-      chatWindow.style.setProperty('transform', writeTransform(left, top, 1), 'important');
+      const width = innerWidth - left;
+      const placeChat = (x, y, newWidth) => {
+        chatWindow.style.setProperty('width', newWidth + 'px', 'important');
+        chatWindow.style.setProperty('transform', writeTransform(x, y, 1), 'important');
+        return measureChat();
+      };
+      // The game may keep the chat in something that is moved itself, so the frame can end up beside the
+      // place that it was given: see where it is, and take back the difference.
+      const first = placeChat(left, top, width);
+      const isOff =
+        Math.abs(first.left - left) + Math.abs(first.top - top) + Math.abs(first.width - width) > 1;
+      const placed = isOff
+        ? placeChat(2 * left - first.left, 2 * top - first.top, 2 * width - first.width)
+        : first;
       // everything except the messages keeps its height
-      root.style.setProperty('--ipv-chat', '100px');
-      const frame = find('.ipv-chat-frame', chatWindow);
-      const messageHeight = Math.floor(100 + bottom - top - frame.getBoundingClientRect().height);
-      root.style.setProperty('--ipv-chat', Math.max(70, messageHeight) + 'px');
+      const oldHeight = parseFloat(root.style.getPropertyValue('--ipv-chat')) || 200;
+      const messageHeight = Math.max(70, Math.floor(oldHeight + bottom - top - placed.height));
+      if (messageHeight !== oldHeight) {
+        root.style.setProperty('--ipv-chat', messageHeight + 'px');
+      }
+      chatPlace = readChatPlace();
       return true;
     }
+    // The sides are those of the part that is painted: a table around it doesn't show.
+    function measureChat() {
+      const frames = findAll('#chatWindow .ipv-chat-frame');
+      const painted = frames.find((frame) => !/^(TABLE|TBODY|TR|TD)$/.test(frame.tagName));
+      const { top, height } = frames[0].getBoundingClientRect();
+      const { left, width } = (painted || frames[0]).getBoundingClientRect();
+      return { left, top, width, height };
+    }
+    let chatPlace = '';
+    const readChatPlace = () => {
+      if (!find('#chatWindow.ipv-chat .ipv-chat-frame')) {
+        return '';
+      }
+      const { left, top, width } = measureChat();
+      return [left, top, width].map(Math.round).join();
+    };
     const fitOpenChat = () => {
       if (find('#chatWindow.ipv-chat')) {
         fitChat();
@@ -4708,6 +4738,9 @@ html.ipv-land #ipv-sheet .item {
       setViewport();
       updateBars();
       updateNames();
+      if (readChatPlace() !== chatPlace) {
+        fitChat(); // the game has moved it
+      }
       if (fittedScreen !== readScreen()) {
         fitSoon(); // Safari tells about a turned phone before its own bars have their new size
       }

@@ -35,6 +35,54 @@ MEASURE = """() => Object.fromEntries(
   }))"""
 
 
+# The game can keep the chat in something that has been moved itself.
+MOVED = 'position:absolute;left:0;top:0;transform:translate(41px,-112px)'
+
+
+async def check_moved(browser, when):
+    page = await browser.new_page(
+        viewport={'width': 430, 'height': 739}, is_mobile=True, has_touch=True
+    )
+    await page.add_init_script(SCRIPT.read_text(encoding='utf-8'))
+    await page.route('**/*', answer)
+    await page.goto('https://s1-en.ikariam.gameforge.com/')
+    move = """(style) => {
+      const chat = document.querySelector('#chatWindow');
+      const wrapper = document.createElement('div');
+      wrapper.style.cssText = style;
+      chat.replaceWith(wrapper);
+      wrapper.append(chat); }"""
+    if when == 'before':
+        await page.evaluate(move, MOVED)
+    else:
+        await page.evaluate(move, 'position:absolute;left:0;top:0;transform:translate(0px,0px)')
+        await page.wait_for_timeout(700)
+        await page.evaluate(
+            "document.querySelector('#chatWindow').parentElement.style.transform = 'translate(41px,-112px)'"
+        )
+    if when == 'narrower':
+        await page.evaluate("document.querySelector('#chatWindow').style.paddingLeft = '41px'")
+    if when == 'table':
+        await page.evaluate(
+            """() => { const outer = document.querySelector('.outer');
+            outer.insertAdjacentHTML('beforebegin', '<table><tr><td style="padding-left:41px"></td></tr></table>');
+            outer.previousElementSibling.querySelector('td').append(outer); }"""
+        )
+    await page.wait_for_timeout(1500)
+    frame = await page.evaluate(
+        """() => { const box = document.querySelector('.outer').getBoundingClientRect();
+        const top = document.querySelector('#ipv-top').getBoundingClientRect().bottom;
+        const bottom = document.querySelector('#ipv-nav').getBoundingClientRect().top;
+        return [box.left, box.right, box.top - top, box.bottom - bottom]; }"""
+    )
+    wanted = [0, 430, 0, 0]
+    assert all(abs(is_at - should) <= 3 for is_at, should in zip(frame, wanted, strict=True)), (
+        'the chat is beside its place',
+        when,
+        frame,
+    )
+
+
 async def answer(route):
     if route.request.resource_type == 'document':
         await route.fulfill(body=PAGE, content_type='text/html')
@@ -86,7 +134,8 @@ async def main():
             assert not await page.locator('#messages').is_visible(), 'closed chat is shown'
 
         await asyncio.gather(
-            *(check(*screen) for screen in ((430, 739), (375, 630), (320, 560), (844, 340)))
+            *(check(*screen) for screen in ((430, 739), (375, 630), (320, 560), (844, 340))),
+            *(check_moved(browser, when) for when in ('before', 'later', 'narrower', 'table')),
         )
         await browser.close()
     print('OK')
