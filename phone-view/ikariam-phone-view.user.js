@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.13.0
+// @version      1.14.0
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub for a new version when you log in.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -24,7 +24,7 @@
   }
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.13.0';
+  const VERSION = '1.14.0';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -90,6 +90,7 @@
       advisors: 'المستشارون',
       more: 'المزيد',
       buildings: 'المباني',
+      buildingNames: 'أسماء المباني ومستوياتها',
       cities: 'مدني',
       trade: 'المدن والتجارة',
       military: 'الجيش',
@@ -133,6 +134,7 @@
       advisors: 'Съветници',
       more: 'Още',
       buildings: 'Сгради',
+      buildingNames: 'Имена и нива на сградите',
       cities: 'Моите градове',
       trade: 'Градове и търговия',
       military: 'Военни',
@@ -176,6 +178,7 @@
       advisors: 'Poradci',
       more: 'Více',
       buildings: 'Budovy',
+      buildingNames: 'Názvy a úrovně budov',
       cities: 'Moje města',
       trade: 'Města a obchod',
       military: 'Vojsko',
@@ -219,6 +222,7 @@
       advisors: 'Rådgivere',
       more: 'Mere',
       buildings: 'Bygninger',
+      buildingNames: 'Bygningers navne og niveauer',
       cities: 'Mine byer',
       trade: 'Byer og handel',
       military: 'Militær',
@@ -262,6 +266,7 @@
       advisors: 'Berater',
       more: 'Mehr',
       buildings: 'Gebäude',
+      buildingNames: 'Gebäudenamen und Stufen',
       cities: 'Meine Städte',
       trade: 'Städte und Handel',
       military: 'Militär',
@@ -305,6 +310,7 @@
       advisors: 'Σύμβουλοι',
       more: 'Άλλα',
       buildings: 'Κτίρια',
+      buildingNames: 'Ονόματα και επίπεδα κτιρίων',
       cities: 'Οι πόλεις μου',
       trade: 'Πόλεις και εμπόριο',
       military: 'Στρατός',
@@ -348,6 +354,7 @@
       advisors: 'Advisors',
       more: 'More',
       buildings: 'Buildings',
+      buildingNames: 'Building names and levels',
       cities: 'My cities',
       trade: 'Cities and trade',
       military: 'Military',
@@ -391,6 +398,7 @@
       advisors: 'Consejeros',
       more: 'Más',
       buildings: 'Edificios',
+      buildingNames: 'Nombres y niveles de edificios',
       cities: 'Mis ciudades',
       trade: 'Ciudades y comercio',
       military: 'Ejército',
@@ -434,6 +442,7 @@
       advisors: 'Neuvojat',
       more: 'Lisää',
       buildings: 'Rakennukset',
+      buildingNames: 'Rakennusten nimet ja tasot',
       cities: 'Omat kaupungit',
       trade: 'Kaupungit ja kauppa',
       military: 'Armeija',
@@ -477,6 +486,7 @@
       advisors: 'Conseillers',
       more: 'Plus',
       buildings: 'Bâtiments',
+      buildingNames: 'Noms et niveaux des bâtiments',
       cities: 'Mes villes',
       trade: 'Villes et commerce',
       military: 'Armée',
@@ -520,6 +530,7 @@
       advisors: 'יועצים',
       more: 'עוד',
       buildings: 'מבנים',
+      buildingNames: 'שמות ורמות של מבנים',
       cities: 'הערים שלי',
       trade: 'ערים ומסחר',
       military: 'צבא',
@@ -563,6 +574,7 @@
       advisors: 'Tanácsadók',
       more: 'Több',
       buildings: 'Épületek',
+      buildingNames: 'Épületek neve és szintje',
       cities: 'Városaim',
       trade: 'Városok és kereskedelem',
       military: 'Hadsereg',
@@ -606,6 +618,7 @@
       advisors: 'Consiglieri',
       more: 'Altro',
       buildings: 'Edifici',
+      buildingNames: 'Nomi e livelli degli edifici',
       cities: 'Le mie città',
       trade: 'Città e commercio',
       military: 'Esercito',
@@ -649,6 +662,7 @@
       advisors: 'Patarėjai',
       more: 'Daugiau',
       buildings: 'Pastatai',
+      buildingNames: 'Pastatų pavadinimai ir lygiai',
       cities: 'Mano miestai',
       trade: 'Miestai ir prekyba',
       military: 'Kariuomenė',
@@ -692,6 +706,7 @@
       advisors: 'Padomnieki',
       more: 'Vairāk',
       buildings: 'Ēkas',
+      buildingNames: 'Ēku nosaukumi un līmeņi',
       cities: 'Manas pilsētas',
       trade: 'Pilsētas un tirdzniecība',
       military: 'Militārais',
@@ -735,6 +750,7 @@
       advisors: 'Adviseurs',
       more: 'Meer',
       buildings: 'Gebouwen',
+      buildingNames: 'Namen en niveaus van gebouwen',
       cities: 'Mijn steden',
       trade: 'Steden en handel',
       military: 'Leger',
@@ -778,6 +794,7 @@
       advisors: 'Rådgivere',
       more: 'Mer',
       buildings: 'Bygninger',
+      buildingNames: 'Navn og nivå på bygninger',
       cities: 'Mine byer',
       trade: 'Byer og handel',
       military: 'Militær',
@@ -821,6 +838,7 @@
       advisors: 'Doradcy',
       more: 'Więcej',
       buildings: 'Budynki',
+      buildingNames: 'Nazwy i poziomy budynków',
       cities: 'Moje miasta',
       trade: 'Miasta i handel',
       military: 'Wojsko',
@@ -864,6 +882,7 @@
       advisors: 'Conselheiros',
       more: 'Mais',
       buildings: 'Edifícios',
+      buildingNames: 'Nomes e níveis dos edifícios',
       cities: 'Minhas cidades',
       trade: 'Cidades e comércio',
       military: 'Exército',
@@ -907,6 +926,7 @@
       advisors: 'Consilieri',
       more: 'Mai mult',
       buildings: 'Clădiri',
+      buildingNames: 'Numele și nivelurile clădirilor',
       cities: 'Orașele mele',
       trade: 'Orașe și comerț',
       military: 'Armată',
@@ -950,6 +970,7 @@
       advisors: 'Советники',
       more: 'Ещё',
       buildings: 'Здания',
+      buildingNames: 'Названия и уровни зданий',
       cities: 'Мои города',
       trade: 'Города и торговля',
       military: 'Армия',
@@ -993,6 +1014,7 @@
       advisors: 'Poradcovia',
       more: 'Viac',
       buildings: 'Budovy',
+      buildingNames: 'Názvy a úrovne budov',
       cities: 'Moje mestá',
       trade: 'Mestá a obchod',
       military: 'Vojsko',
@@ -1036,6 +1058,7 @@
       advisors: 'Svetovalci',
       more: 'Več',
       buildings: 'Zgradbe',
+      buildingNames: 'Imena in stopnje zgradb',
       cities: 'Moja mesta',
       trade: 'Mesta in trgovina',
       military: 'Vojska',
@@ -1079,6 +1102,7 @@
       advisors: 'Savetnici',
       more: 'Više',
       buildings: 'Zgrade',
+      buildingNames: 'Imena i nivoi zgrada',
       cities: 'Moji gradovi',
       trade: 'Gradovi i trgovina',
       military: 'Vojska',
@@ -1122,6 +1146,7 @@
       advisors: 'Rådgivare',
       more: 'Mer',
       buildings: 'Byggnader',
+      buildingNames: 'Byggnadernas namn och nivåer',
       cities: 'Mina städer',
       trade: 'Städer och handel',
       military: 'Militär',
@@ -1165,6 +1190,7 @@
       advisors: 'Danışmanlar',
       more: 'Diğer',
       buildings: 'Binalar',
+      buildingNames: 'Bina adları ve seviyeleri',
       cities: 'Şehirlerim',
       trade: 'Şehirler ve ticaret',
       military: 'Ordu',
@@ -1208,6 +1234,7 @@
       advisors: '顧問',
       more: '更多',
       buildings: '建築',
+      buildingNames: '建築名稱與等級',
       cities: '我的城市',
       trade: '城市與貿易',
       military: '軍事',
@@ -1408,6 +1435,7 @@
       version: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v6M12 7.5v.01',
       serverTime: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 3',
       desktop: 'M3 4h18v12H3zM12 16v4M8 20h8',
+      names: 'M3 5h18v10h-6l-3 4-3-4H3zM7 10h10',
       copy: 'M9 8h11v13H9zM15 8V3H4v13h5',
       update: 'M12 4v11M7 11l5 5 5-5M4 20h16',
       other: 'M12 4l8 8-8 8-8-8z',
@@ -1454,6 +1482,36 @@ html.ipv #container {
   height: 100% !important;
   margin: 0 !important;
   overflow: hidden !important;
+}
+/* names of the buildings in the city; the letters stay the same size while the map is zoomed */
+html.ipv #locations .cityScroll {
+  display: none !important;
+}
+#ipv-names {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 600;
+  pointer-events: none;
+}
+#ipv-names > div {
+  position: absolute;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 160px;
+  padding: 0.1em 0.4em;
+  transform: translateX(-50%);
+  border: 0.1em solid #a8743a;
+  border-radius: 0.4em;
+  background: rgba(253, 243, 215, 0.92);
+  color: #4a2a0c;
+  font: 600 calc(10.5px / max(var(--ipv-scale, 1), 0.42))/1.1 -apple-system, sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#ipv-names b {
+  color: #a3261b;
+  font-weight: 800;
 }
 /* moved away, not removed: their buttons and numbers are still used */
 html.ipv #header,
@@ -3246,6 +3304,17 @@ html.ipv-land #ipv-sheet .item {
       if (find('#inputXCoord') && find('#inputYCoord') && find('#mapCoordInput .submitButton')) {
         addItem(body, icon(ICONS.world), texts.goTo, openCoordinateSheet);
       }
+      if (document.body.id === 'city') {
+        const areShown = areNamesShown();
+        addItem(
+          body,
+          icon(ICONS.names),
+          texts.buildingNames,
+          toggleNames,
+          areShown && '\u2713',
+          areShown,
+        );
+      }
       addHeaderItems(body);
       addEvents(body);
       const addMenu = (title, selector) => {
@@ -3254,9 +3323,9 @@ html.ipv-land #ipv-sheet .item {
         findAll(selector).forEach((menuItem) => {
           if (
             getComputedStyle(menuItem).display === 'none' ||
-            find('#setCityBuildingsDraggable', menuItem)
+            find('#setCityBuildingsDraggable, #toggleBuildingInfos', menuItem)
           ) {
-            return; // hidden by the game / needs a mouse
+            return; // hidden by the game / needs a mouse / building names have an entry of our own
           }
           const link = find('a', menuItem) || menuItem;
           const named = find('.namebox, .name', menuItem);
@@ -4082,6 +4151,9 @@ html.ipv-land #ipv-sheet .item {
         geometry.height,
         geometry.viewHeight,
       );
+      if (camera.scale !== scale) {
+        camera.cover.style.setProperty('--ipv-scale', scale); // keeps the building names readable
+      }
       camera.scale = scale;
       camera.cover.style.setProperty(
         'transform',
@@ -4154,6 +4226,75 @@ html.ipv-land #ipv-sheet .item {
         x: (geometry.viewWidth / 2 - geometry.baseX - camera.x) / camera.scale,
         y: (geometry.viewHeight / 2 - geometry.baseY - camera.y) / camera.scale,
       };
+    }
+
+    /* ---------- building names ---------- */
+    // The game can write the names on the city, but its phone version leaves out the switch for it,
+    // and its letters are too small there. So we write our own, from what the buildings are called
+    // on the page. Without a choice of the player's, they follow the game's setting.
+    function areNamesShown() {
+      const model = window.ikariam && window.ikariam.model;
+      const isOnInGame = !!model && +model.buildingNamesActive === 1;
+      return store.get('names', isOnInGame ? '1' : '0') === '1';
+    }
+    function toggleNames() {
+      store.set('names', areNamesShown() ? '0' : '1');
+      updateNames();
+    }
+    function readBuildingNames() {
+      const names = [];
+      findAll('#locations .building[id^="position"]').forEach((building) => {
+        const link = find('a[id^="js_CityPosition"]', building);
+        const title = cleanText(link && link.title);
+        if (!title || building.matches('.buildingGround, .lockedPosition')) {
+          return;
+        }
+        const [, name, level] = title.match(/^(.*\S)\s*\((\d+)\)$/) || [null, title, ''];
+        const position = building.id.replace('position', 'js_CityPosition');
+        // the time left, the place in the building queue, or a ship being loaded
+        const hasSign = ['Countdown', 'PortCountdown'].some((sign) =>
+          find(`#${position + sign}.timetofinish`),
+        );
+        const left = building.offsetLeft + building.offsetWidth / 2;
+        const top = building.offsetTop + (hasSign ? NAME_TOP_UNDER_SIGN : NAME_TOP);
+        names.push({ name, level, left, top });
+      });
+      return names;
+    }
+    // where the game writes its own names, and right under the signs it puts there
+    const NAME_TOP = 35;
+    const NAME_TOP_UNDER_SIGN = 60;
+    let writtenNames = '';
+    function updateNames() {
+      const places = document.body.id === 'city' && find('#locations');
+      let layer = find('#ipv-names');
+      if (!places || !areNamesShown()) {
+        if (layer) {
+          layer.remove();
+        }
+        return;
+      }
+      const names = readBuildingNames();
+      const newNames = JSON.stringify(names);
+      if (layer && layer.parentElement === places && newNames === writtenNames) {
+        return;
+      }
+      writtenNames = newNames;
+      if (layer) {
+        layer.remove();
+      }
+      layer = make('div');
+      layer.id = 'ipv-names';
+      names.forEach(({ name, level, left, top }) => {
+        const label = make('div', '', name);
+        if (level) {
+          label.append(' ', make('b', '', level));
+        }
+        label.style.left = left + 'px';
+        label.style.top = top + 'px';
+        layer.appendChild(label);
+      });
+      places.appendChild(layer);
     }
     let touchPoints = null;
     let hasMoved = false;
@@ -4566,6 +4707,7 @@ html.ipv-land #ipv-sheet .item {
     setInterval(() => {
       setViewport();
       updateBars();
+      updateNames();
       if (fittedScreen !== readScreen()) {
         fitSoon(); // Safari tells about a turned phone before its own bars have their new size
       }
@@ -4573,6 +4715,7 @@ html.ipv-land #ipv-sheet .item {
     updateBars();
     fitPage();
     placeMap();
+    updateNames();
     setTimeout(fitSoon, 600);
   }
 })();
