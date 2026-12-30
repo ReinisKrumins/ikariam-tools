@@ -2,6 +2,16 @@
 
 The newest version is at the top. [How to update](docs/install-iphone.md#update-to-a-new-version).
 
+## 1.14.2 (30 December 2026)
+
+- Joint battle against a sea monster: the line that leads into the fight looks like a big button. In the game it is plain text. The window has its name in the title bar.
+- The shop is as wide as the screen, and nothing is cut off at its right side.
+- Options > IP sharing: the offer and the list of partners are under each other.
+
+## 1.14.1 (30 December 2026)
+
+- The alliance chat fills the screen again. It could stand too far to the right and too high, so the members and the button for sending were cut off, and the title was behind the bars.
+
 ## 1.14.0 (28 December 2026)
 
 - **More > Building names and levels** in the city writes each building's name and level on it. The game's own switch for this is missing from its phone version. The letters keep their size while you zoom, and your choice is remembered on the phone.
