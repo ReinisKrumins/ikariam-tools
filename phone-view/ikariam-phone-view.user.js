@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ikariam Phone View
 // @namespace    ikariam-phone-view
-// @version      1.14.1
+// @version      1.14.2
 // @description  Phone layout for Ikariam: bars that fit the screen, drag and pinch map, full-width windows. Layout only, it never plays for you. Looks on GitHub for a new version when you log in.
 // @match        https://*.ikariam.gameforge.com/*
 // @exclude      https://lobby.ikariam.gameforge.com/*
@@ -24,7 +24,7 @@
   }
   // If several copies are installed, only the newest runs. The early marker also stops copies
   // older than 1.4, which give up when they find it.
-  const VERSION = '1.14.1';
+  const VERSION = '1.14.2';
   const rank = VERSION.split('.').reduce((total, part) => total * 1000 + +part, 0);
   let html;
   let isOldCopyRunning;
@@ -1607,14 +1607,20 @@ html.ipv .mainContentBox > .mainHeader {
 }
 html.ipv .mainContentBox > .mainHeader h3 {
   float: none !important;
+  box-sizing: border-box !important;
   width: auto !important;
   height: auto !important;
+  min-height: 38px !important;
   margin: 0 !important;
   padding: 9px 52px !important;
   font-size: 17px !important;
   line-height: 20px !important;
   text-align: center;
   white-space: normal;
+}
+/* some windows leave their title bar empty: nameWindow finds a name in the window */
+html.ipv .mainContentBox > .mainHeader h3[data-ipv-name]::before {
+  content: attr(data-ipv-name);
 }
 html.ipv .mainContentBox > .mainHeader .close {
   display: none !important;
@@ -1623,8 +1629,10 @@ html.ipv .mainContentBox .mainContentScroll {
   position: static !important;
   width: auto !important;
   height: auto !important;
+  min-height: 0 !important;
   max-height: none !important;
   overflow: visible !important;
+  background: none !important;
 }
 html.ipv .mainContentBox .scroll_area,
 html.ipv .mainContentBox .scroll_disabled,
@@ -1844,6 +1852,56 @@ html.ipv .mainContent :is(input, a, button).ipv-code {
 }
 html.ipv .mainContent :is(a, button, [type='submit'], [type='button']).ipv-code {
   line-height: 50px !important;
+}
+/* The joint battle against a sea monster: the way into the fight is a line of plain text in the game,
+   and easy to miss. Here it looks like the button that it is. */
+html.ipv #abyssalAmbush .event_center .event_right_block {
+  box-sizing: border-box;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 15px;
+}
+html.ipv #abyssalAmbush .event_monster_fight_now.ipv-fight,
+html.ipv #abyssalAmbush .event_monster_fight_now a.ipv-fight {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 12px 0 !important;
+  padding: 14px 10px !important;
+  border: 3px double #5d4c2f !important;
+  border-top-color: #c9a584 !important;
+  border-left-color: #c9a584 !important;
+  background: #eccf8e !important;
+  color: #542c0f !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 24px !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+/* IP sharing: the offer and the partners under each other, so that both lists have room */
+html.ipv #optionsIPSharing .mainContent .bright_box {
+  float: none !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+}
+:where(html.ipv #optionsIPSharing .mainContent :is(table, tbody, tr, td):has(.bright_box)) {
+  display: block;
+}
+html.ipv #optionsIPSharing .mainContent :is(table, tbody, tr, td):has(.bright_box) {
+  width: auto !important;
+}
+html.ipv #optionsIPSharing .mainContent .bright_box table {
+  width: 100% !important;
+}
+html.ipv #optionsIPSharing .mainContent .bright_box th {
+  white-space: nowrap !important;
+}
+/* the shop is a page of its own with a fixed width: it is made smaller as a whole */
+:where(html.ipv .mainContent #tab_zShop iframe) {
+  display: block;
 }
 /* buying ships: trade ships and freighters stand under each other where there is no room for both */
 html.ipv .mainContent .buyTransporter {
@@ -3649,6 +3707,8 @@ html.ipv-land #ipv-sheet .item {
       ['#tab_researchAdvisor', BOX_WIDTH],
       ['#shrineOfOlympus .gods', 694],
       ['#townHall .contentBox01h', BOX_WIDTH],
+      ['.mainContentBoxZShopSmall #tab_zShop iframe', 750],
+      ['.mainContentBoxZShopBig #tab_zShop iframe', 1036],
     ];
     function shrinkBox(box, width, roomLeft, zoom) {
       box.classList.add('ipv-whole');
@@ -3667,6 +3727,21 @@ html.ipv-land #ipv-sheet .item {
       const scale = Math.min(1, Math.max(roomLeft / width, smallestScale));
       setStyle(box, 'margin-left', '0');
       scaleElement(box, width, scale, 10);
+    }
+    function nameWindow(gameWindow) {
+      const title = find('.mainHeader h3', gameWindow);
+      if (!title) {
+        return;
+      }
+      const nameLine = cleanText(title.textContent)
+        ? null
+        : find('.event_monster_name', gameWindow);
+      const name = nameLine ? cleanText(nameLine.textContent) : '';
+      if (!name) {
+        title.removeAttribute('data-ipv-name');
+      } else if (title.dataset.ipvName !== name) {
+        title.dataset.ipvName = name;
+      }
     }
     // The game sometimes asks for the code on a picture. It stays for the player to read and type.
     function enlargeSecurityCode(content) {
@@ -3730,6 +3805,14 @@ html.ipv-land #ipv-sheet .item {
         return;
       }
       enlargeSecurityCode(content);
+      nameWindow(gameWindow);
+      findAll('#abyssalAmbush .event_monster_fight_now', content).forEach((line) => {
+        const link =
+          line.matches('a, button, [onclick]') || line.closest('a') ? line : find('a', line);
+        if (link) {
+          link.classList.add('ipv-fight');
+        }
+      });
       // Below this the text can't be read, so what is still too wide scrolls sideways.
       const mostExtra = Math.max(
         1,
